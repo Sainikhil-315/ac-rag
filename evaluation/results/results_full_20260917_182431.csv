@@ -1,0 +1,6 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+105,full,"According to Table 4, which ablation has the lowest reported faithfulness?",factual,0.3,0,2,2,True,10.335,,0.000546,4,0.1481,0.1786,0.2,0.0,0.0,0.1053
+45,full,How are figures made searchable in the described system?,factual,0.3,0,4,4,True,7.202,,0.00107,4,0.2909,0.1657,0.2,0.0,0.1379,0.1589
+24,full,Which five dimensions are used by self-reflection?,factual,0.3,0,4,4,True,6.905,,0.000866,4,0.2982,0.0873,0.2,0.0,0.0,0.1171
+53,full,How does the retry mechanism preserve bounded execution?,analytical,0.4,2,11,11,,19.048,Max retries exhausted without a passing answer.,0.000359,2,0.0,0.0768,0.2,0.0,0.087,0.0728
+38,full,How does context refinement prepare evidence for generation?,analytical,0.4,0,8,8,True,12.109,,0.001008,4,0.2494,0.1841,0.2,0.0,0.0667,0.14

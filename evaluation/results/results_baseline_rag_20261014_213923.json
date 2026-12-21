@@ -1,0 +1,1540 @@
+[
+  {
+    "id": 131,
+    "config": "baseline_rag",
+    "query": "How is the final output of multi-head attention computed from the h parallel attention heads, in terms of concatenation and projection?",
+    "reference_answer": "The outputs of the h parallel attention heads (each of dimension d_v) are concatenated together, and the concatenated result is then multiplied by an output projection matrix W^O to produce the final output, which has dimension d_model.",
+    "generated_answer": "The final output of multi-head attention is computed by concatenating the outputs of the h parallel attention heads and then projecting this concatenated output through a learned linear transformation. Specifically, the attention function is performed in parallel on different projected versions of the queries, keys, and values, yielding dv-dimensional outputs for each head, which are then concatenated and linearly transformed .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "74721fce322b",
+      "6cc84f45eeba",
+      "03f53dd829db",
+      "1e8885f123d2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 15.764,
+    "metrics": {
+      "faithfulness": 0.6678,
+      "answer_relevance": 0.8443,
+      "completeness": 1.0,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.2941,
+      "composite": 0.6112
+    },
+    "token_usage": {
+      "total_tokens": 8945,
+      "prompt_tokens": 8147,
+      "completion_tokens": 798,
+      "total_cost_usd": 0.001547,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How is the final output of multi-head attention computed from the h parallel attention heads, in terms of concatenation and projection?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How is the final output of multi-head attention computed from the h parallel attention heads, in terms of concatenation and projection?",
+          "rewritten_query": "How is the final output of multi-head attention computed from the h parallel attention heads, specifically in terms of concatenation and projection?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the computation process involving multiple steps, but does not involve complex reasoning or multiple documents.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.35,
+          "dense_weight": 0.65
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How is the final output of multi-head attention computed from the h parallel attention heads, specifically in terms of concatenation and projection?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "ablation_skip": true,
+          "context_chars": 6205
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How is the final output of multi-head attention computed from the h parallel attention heads, in terms of concatenation and projection?",
+          "context_chars": 6205,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 434,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 431,
+          "num_claims": 5
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 5,
+          "docs_count": 4,
+          "total_claims": 5,
+          "supported_claims": 5
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Explain the process of concatenating the outputs from h parallel attention heads in multi-head attention.",
+        "requirement_type": "procedure",
+        "priority": "high",
+        "keywords": [
+          "multi-head attention",
+          "concatenation",
+          "attention heads"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Describe the projection step that follows the concatenation of attention head outputs in multi-head attention.",
+        "requirement_type": "procedure",
+        "priority": "high",
+        "keywords": [
+          "multi-head attention",
+          "projection",
+          "attention heads"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The final output of multi-head attention is computed by concatenating the outputs of the h parallel attention heads.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The concatenated output of the h parallel attention heads is projected through a learned linear transformation.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The attention function is performed in parallel on different projected versions of the queries, keys, and values.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "Each attention head yields dv-dimensional outputs.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C5",
+        "text": "The outputs of the h parallel attention heads are concatenated before the linear transformation.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that the outputs of the projected versions of queries, keys, and values are performed in parallel, confirming that the final output is computed by concatenating the outputs of the h parallel attention heads."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the concatenated output of the h parallel attention heads is projected through a learned linear transformation."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the attention function is performed in parallel on different projected versions of the queries, keys, and values."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence indicates that each attention head yields dv-dimensional outputs."
+      },
+      {
+        "claim_id": "C5",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the outputs of the h parallel attention heads are concatenated before the linear transformation."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.35,
+      "dense_weight": 0.65
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=3 | section=Multi-Head Attention | chunk=74721fce322b | score=1.000 | modality=text]\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n\u221adk .\n3.2.2\nMulti-Head Attention\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q \u00b7 k = Pdk\ni=1 qiki, has mean 0 and variance dk.\n4\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=5 | section=Why Self-Attention | chunk=6cc84f45eeba | score=1.000 | modality=text]\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi \u2208Rd, such as a hidden\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=0 | section=Unknown | chunk=03f53dd829db | score=1.000 | modality=text]\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\u2020Work performed while at Google Brain.\n\u2021Work performed while at Google Research.\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\narXiv:1706.03762v7  [cs.CL]  2 Aug 2023\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=11 | section=Unknown | chunk=1e8885f123d2 | score=1.000 | modality=text]\n[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated\ncorpus of english: The penn treebank. Computational linguistics, 19(2):313\u2013330, 1993.\n[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In\nProceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152\u2013159. ACL, June 2006.\n[27] Ankur Parikh, Oscar T\u00e4ckstr\u00f6m, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention\nmodel. In Empirical Methods in Natural Language Processing, 2016.\n[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive\nsummarization. arXiv preprint arXiv:1705.04304, 2017.\n[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,\nand interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433\u2013440. ACL, July\n2006.\n[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv\npreprint arXiv:1608.05859, 2016.\n[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\nwith subword units. arXiv preprint arXiv:1508.07909, 2015.\n[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,\nand Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.\n[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-\nnov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929\u20131958, 2014.\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440\u20132448. Curran Associates,\nInc., 2015."
+  },
+  {
+    "id": 132,
+    "config": "baseline_rag",
+    "query": "How does the maximum path length between any two positions differ across self-attention, recurrent, and convolutional layers, and why does this matter for learning long-range dependencies?",
+    "reference_answer": "Self-attention connects all positions with a constant number of operations, O(1) path length. Recurrent layers require O(n) sequential operations to connect distant positions. Convolutional layers require a stack of O(n/k) layers (or O(log_k(n)) for dilated convolutions) to connect two positions that are far apart. A shorter maximum path length between any two positions makes it easier for the network to learn long-range dependencies, since the signal has to traverse fewer layers.",
+    "generated_answer": "The maximum path length between any two positions differs significantly across layer types: - In self-attention layers, the maximum path length is O(1), meaning all positions are connected with a constant number of sequential operations. - In recurrent layers, the maximum path length is O(n), which indicates that the connections depend on the sequence length. - In convolutional layers, the maximum path length is O(logk(n)), where k is the kernel size, suggesting that the path length increases with the number of layers needed to connect all input and output positions. This difference is crucial for learning long-range dependencies because shorter paths (as in self-attention) facilitate easier learning of these dependencies compared to longer paths (as in recurrent layers) .",
+    "intent": "comparative",
+    "complexity_score": 0.7,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "ccc4bfedda13",
+      "02a9ed578df0",
+      "6cc84f45eeba",
+      "1e8885f123d2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 19.912,
+    "metrics": {
+      "faithfulness": 0.5686,
+      "answer_relevance": 0.8443,
+      "completeness": 1.0,
+      "context_utilisation": 0.5,
+      "rouge_l": 0.3069,
+      "composite": 0.644
+    },
+    "token_usage": {
+      "total_tokens": 11237,
+      "prompt_tokens": 9876,
+      "completion_tokens": 1361,
+      "total_cost_usd": 0.002221,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How does the maximum path length between any two positions differ across self-attention, recurrent, and convolutional layers, and why does this matter for learning long-range dependencies?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does the maximum path length between any two positions differ across self-attention, recurrent, and convolutional layers, and why does this matter for learning long-range dependencies?",
+          "rewritten_query": "How does the maximum path length between any two positions differ across self-attention, recurrent, and convolutional layers, and why is this difference important for learning long-range dependencies?",
+          "intent": "comparative",
+          "complexity_score": 0.7,
+          "complexity_reason": "The query requires comparing the maximum path lengths in different neural network architectures and explaining the implications for learning dependencies, which involves multi-hop reasoning.",
+          "num_sub_queries": 4,
+          "num_requirements": 4
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.7,
+          "intent": "comparative",
+          "k": 12,
+          "fetch_k": 36,
+          "lambda_mult": 0.3,
+          "modality_filter": "text",
+          "use_multi_query": true,
+          "retrieval_depth": "deep",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the maximum path length between any two positions differ across self-attention, recurrent, and convolutional layers, and why is this difference important for learning long-range dependencies?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": true,
+          "num_sub_queries": 4,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 4
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "ablation_skip": true,
+          "context_chars": 8300
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does the maximum path length between any two positions differ across self-attention, recurrent, and convolutional layers, and why does this matter for learning long-range dependencies?",
+          "context_chars": 8300,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            3
+          ],
+          "answer_chars": 793,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 783,
+          "num_claims": 7
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 7,
+          "docs_count": 4,
+          "total_claims": 7,
+          "supported_claims": 7
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Define the maximum path length in self-attention layers.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "maximum path length",
+          "self-attention layers"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Define the maximum path length in recurrent layers.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "maximum path length",
+          "recurrent layers"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Define the maximum path length in convolutional layers.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "maximum path length",
+          "convolutional layers"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R4",
+        "requirement": "Explain why the difference in maximum path lengths is important for learning long-range dependencies.",
+        "requirement_type": "analytical",
+        "priority": "high",
+        "keywords": [
+          "long-range dependencies",
+          "importance of path length"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "In self-attention layers, the maximum path length is O(1).",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "In recurrent layers, the maximum path length is O(n).",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "In convolutional layers, the maximum path length is O(logk(n)), where k is the kernel size.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "Shorter paths in self-attention layers facilitate easier learning of long-range dependencies compared to longer paths in recurrent layers.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R4"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C5",
+        "text": "The maximum path length in recurrent layers indicates that the connections depend on the sequence length.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C6",
+        "text": "The maximum path length in convolutional layers suggests that the path length increases with the number of layers needed to connect all input and output positions.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C7",
+        "text": "The difference in maximum path lengths is crucial for learning long-range dependencies.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R4"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that the maximum path length for self-attention is O(1)."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the maximum path length in recurrent layers is O(n)."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the maximum path length in convolutional layers is O(logk(n))."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence indicates that shorter paths in self-attention layers facilitate learning long-range dependencies better than longer paths in recurrent layers."
+      },
+      {
+        "claim_id": "C5",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence shows that the maximum path length in recurrent layers is O(n), indicating dependence on the sequence length."
+      },
+      {
+        "claim_id": "C6",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E2"
+        ],
+        "reason": "The evidence explains that the maximum path length in convolutional layers increases with the number of layers needed to connect all input and output positions."
+      },
+      {
+        "claim_id": "C7",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence states that the difference in maximum path lengths affects the ability to learn long-range dependencies."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 12,
+      "fetch_k": 36,
+      "lambda_mult": 0.3,
+      "modality_filter": "text",
+      "use_multi_query": true,
+      "retrieval_depth": "deep",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=5 | section=Layer Type | chunk=ccc4bfedda13 | score=1.000 | modality=text]\nTable 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.\nLayer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 \u00b7 d)\nO(1)\nO(1)\nRecurrent\nO(n \u00b7 d2)\nO(n)\nO(n)\nConvolutional\nO(k \u00b7 n \u00b7 d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r \u00b7 n \u00b7 d)\nO(1)\nO(n/r)\n3.5\nPositional Encoding\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\nIn this work, we use sine and cosine functions of different frequencies:\nPE(pos,2i) = sin(pos/100002i/dmodel)\nPE(pos,2i+1) = cos(pos/100002i/dmodel)\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2\u03c0 to 10000 \u00b7 2\u03c0. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=6 | section=Training | chunk=02a9ed578df0 | score=1.000 | modality=text]\nlength n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k \u00b7 n \u00b7 d + n \u00b7 d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=5 | section=Why Self-Attention | chunk=6cc84f45eeba | score=1.000 | modality=text]\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi \u2208Rd, such as a hidden\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=11 | section=Unknown | chunk=1e8885f123d2 | score=1.000 | modality=text]\n[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated\ncorpus of english: The penn treebank. Computational linguistics, 19(2):313\u2013330, 1993.\n[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In\nProceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152\u2013159. ACL, June 2006.\n[27] Ankur Parikh, Oscar T\u00e4ckstr\u00f6m, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention\nmodel. In Empirical Methods in Natural Language Processing, 2016.\n[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive\nsummarization. arXiv preprint arXiv:1705.04304, 2017.\n[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,\nand interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433\u2013440. ACL, July\n2006.\n[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv\npreprint arXiv:1608.05859, 2016.\n[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\nwith subword units. arXiv preprint arXiv:1508.07909, 2015.\n[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,\nand Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.\n[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-\nnov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929\u20131958, 2014.\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440\u20132448. Curran Associates,\nInc., 2015."
+  },
+  {
+    "id": 133,
+    "config": "baseline_rag",
+    "query": "Where is residual dropout applied during training of the Transformer, beyond just within each sub-layer's output?",
+    "reference_answer": "Residual dropout is applied to the output of each sub-layer before it is added to the sub-layer input and normalized. In addition, dropout is also applied to the sums of the embeddings and the positional encodings in both the encoder and decoder stacks.",
+    "generated_answer": "Residual dropout is applied to the sums of the embeddings and the positional encodings in both the encoder and decoder stacks, in addition to being applied to the output of each sub-layer before it is added to the sub-layer input and normalized .",
+    "intent": "factual",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "a6cd243389e8",
+      "93c3b9e6e31a",
+      "21a7e810320c",
+      "1e8885f123d2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 12.927,
+    "metrics": {
+      "faithfulness": 0.4077,
+      "answer_relevance": 0.7532,
+      "completeness": 1.0,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.4944,
+      "composite": 0.5811
+    },
+    "token_usage": {
+      "total_tokens": 10233,
+      "prompt_tokens": 9454,
+      "completion_tokens": 779,
+      "total_cost_usd": 0.001885,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "Where is residual dropout applied during training of the Transformer, beyond just within each sub-layer's output?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Where is residual dropout applied during training of the Transformer, beyond just within each sub-layer's output?",
+          "rewritten_query": "In the training of the Transformer model, where else is residual dropout applied besides within the output of each sub-layer?",
+          "intent": "factual",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires identifying specific locations of residual dropout application in the Transformer architecture, which involves some reasoning about the model's structure.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "factual",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.5,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "In the training of the Transformer model, where else is residual dropout applied besides within the output of each sub-layer?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "ablation_skip": true,
+          "context_chars": 7112
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "Where is residual dropout applied during training of the Transformer, beyond just within each sub-layer's output?",
+          "context_chars": 7112,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            2
+          ],
+          "answer_chars": 249,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 246,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 4,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the locations in the Transformer architecture where residual dropout is applied.",
+        "requirement_type": "fact",
+        "priority": "high",
+        "keywords": [
+          "residual dropout",
+          "Transformer",
+          "training",
+          "sub-layer"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Explain the purpose of applying residual dropout in the Transformer model.",
+        "requirement_type": "definition",
+        "priority": "medium",
+        "keywords": [
+          "residual dropout",
+          "Transformer",
+          "purpose"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Residual dropout is applied to the sums of the embeddings and the positional encodings in both the encoder and decoder stacks.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Residual dropout is applied to the output of each sub-layer before it is added to the sub-layer input and normalized.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Residual dropout is applied in both the encoder and decoder stacks of the Transformer architecture.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E2"
+        ],
+        "reason": "The evidence explicitly states that residual dropout is applied to the sums of the embeddings and the positional encodings in both the encoder and decoder stacks."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E2"
+        ],
+        "reason": "The evidence explicitly confirms that residual dropout is applied to the output of each sub-layer before it is added to the sub-layer input and normalized."
+      },
+      {
+        "claim_id": "C3",
+        "status": "PARTIALLY_SUPPORTED",
+        "support_score": 0.8,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E2"
+        ],
+        "reason": "The evidence supports that residual dropout is applied in both the encoder and decoder stacks, but does not explicitly confirm its application in both stacks as a singular statement."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 6,
+      "fetch_k": 18,
+      "lambda_mult": 0.5,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=8 | section=English Constituency Parsing | chunk=a6cd243389e8 | score=1.000 | modality=text]\nresults to the base model.\n6.3\nEnglish Constituency Parsing\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].\nWe trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.\nWe performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we\n9\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=7 | section=Model | chunk=93c3b9e6e31a | score=1.000 | modality=text]\nTable 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\nModel\nBLEU\nTraining Cost (FLOPs)\nEN-DE\nEN-FR\nEN-DE\nEN-FR\nByteNet [18]\n23.75\nDeep-Att + PosUnk [39]\n39.2\n1.0 \u00b7 1020\nGNMT + RL [38]\n24.6\n39.92\n2.3 \u00b7 1019\n1.4 \u00b7 1020\nConvS2S [9]\n25.16\n40.46\n9.6 \u00b7 1018\n1.5 \u00b7 1020\nMoE [32]\n26.03\n40.56\n2.0 \u00b7 1019\n1.2 \u00b7 1020\nDeep-Att + PosUnk Ensemble [39]\n40.4\n8.0 \u00b7 1020\nGNMT + RL Ensemble [38]\n26.30\n41.16\n1.8 \u00b7 1020\n1.1 \u00b7 1021\nConvS2S Ensemble [9]\n26.36\n41.29\n7.7 \u00b7 1019\n1.2 \u00b7 1021\nTransformer (base model)\n27.3\n38.1\n3.3 \u00b7 1018\nTransformer (big)\n28.4\n41.8\n2.3 \u00b7 1019\nResidual Dropout\nWe apply dropout [33] to the output of each sub-layer, before it is added to the\nsub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPdrop = 0.1.\nLabel Smoothing\nDuring training, we employed label smoothing of value \u03f5ls = 0.1 [36]. This\nhurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.\n6\nResults\n6.1\nMachine Translation\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big)\nin Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0\nBLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is\nlisted in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model\nsurpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0,\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=7 | section=Model Variations | chunk=21a7e810320c | score=1.000 | modality=text]\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\ndropout rate Pdrop = 0.1, instead of 0.3.\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which\nwere written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We\nused beam search with a beam size of 4 and length penalty \u03b1 = 0.6 [38]. These hyperparameters\nwere chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].\nTable 2 summarizes our results and compares our translation quality and training costs to other model\narchitectures from the literature. We estimate the number of floating point operations used to train a\nmodel by multiplying the training time, the number of GPUs used, and an estimate of the sustained\nsingle-precision floating-point capacity of each GPU 5.\n6.2\nModel Variations\nTo evaluate the importance of different components of the Transformer, we varied our base model\nin different ways, measuring the change in performance on English-to-German translation on the\n5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.\n8\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=11 | section=Unknown | chunk=1e8885f123d2 | score=1.000 | modality=text]\n[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated\ncorpus of english: The penn treebank. Computational linguistics, 19(2):313\u2013330, 1993.\n[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In\nProceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152\u2013159. ACL, June 2006.\n[27] Ankur Parikh, Oscar T\u00e4ckstr\u00f6m, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention\nmodel. In Empirical Methods in Natural Language Processing, 2016.\n[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive\nsummarization. arXiv preprint arXiv:1705.04304, 2017.\n[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,\nand interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433\u2013440. ACL, July\n2006.\n[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv\npreprint arXiv:1608.05859, 2016.\n[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\nwith subword units. arXiv preprint arXiv:1508.07909, 2015.\n[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,\nand Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.\n[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-\nnov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929\u20131958, 2014.\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440\u20132448. Curran Associates,\nInc., 2015."
+  },
+  {
+    "id": 134,
+    "config": "baseline_rag",
+    "query": "In the encoder-decoder attention sub-layer, where do the queries, keys, and values come from, and how does this differ from the encoder's self-attention sub-layer?",
+    "reference_answer": "In the encoder-decoder attention sub-layer, queries come from the previous decoder layer, while the keys and values come from the output of the encoder, allowing every position in the decoder to attend over all positions in the input sequence. This differs from the encoder's self-attention sub-layer, where the queries, keys, and values all come from the same place, the output of the previous layer in the encoder.",
+    "generated_answer": "In the encoder-decoder attention sub-layer, the queries come from the decoder, while the keys and values come from the encoder's output. This differs from the encoder's self-attention sub-layer, where the queries, keys, and values all originate from the encoder's own output .",
+    "intent": "comparative",
+    "complexity_score": 0.6,
+    "retry_count": 0,
+    "docs_retrieved": 6,
+    "docs_after_validation": 6,
+    "retrieved_chunk_ids": [
+      "74721fce322b",
+      "02a9ed578df0",
+      "a6cd243389e8",
+      "37c62e169acf",
+      "ccc4bfedda13",
+      "93c3b9e6e31a"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 14.305,
+    "metrics": {
+      "faithfulness": 0.4963,
+      "answer_relevance": 0.8794,
+      "completeness": 1.0,
+      "context_utilisation": 0.1667,
+      "rouge_l": 0.6833,
+      "composite": 0.6451
+    },
+    "token_usage": {
+      "total_tokens": 12677,
+      "prompt_tokens": 11703,
+      "completion_tokens": 974,
+      "total_cost_usd": 0.002263,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "In the encoder-decoder attention sub-layer, where do the queries, keys, and values come from, and how does this differ from the encoder's self-attention sub-layer?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "In the encoder-decoder attention sub-layer, where do the queries, keys, and values come from, and how does this differ from the encoder's self-attention sub-layer?",
+          "rewritten_query": "In the encoder-decoder attention sub-layer of a transformer model, where do the queries, keys, and values originate from, and how does this differ from the self-attention sub-layer of the encoder?",
+          "intent": "comparative",
+          "complexity_score": 0.6,
+          "complexity_reason": "The query requires understanding the sources of queries, keys, and values in two different contexts and comparing them.",
+          "num_sub_queries": 2,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.6,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "In the encoder-decoder attention sub-layer of a transformer model, where do the queries, keys, and values originate from, and how does this differ from the self-attention sub-layer of the encoder?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 2,
+          "retry_count": 0,
+          "docs_retrieved": 6
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 6,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 6,
+          "ablation_skip": true,
+          "context_chars": 10795
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "In the encoder-decoder attention sub-layer, where do the queries, keys, and values come from, and how does this differ from the encoder's self-attention sub-layer?",
+          "context_chars": 10795,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 279,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 276,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 6,
+          "total_claims": 4,
+          "supported_claims": 0
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 6,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C2",
+              "claim_id_1": "C1",
+              "claim_id_2": "C2",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C1 states that queries come from the decoder, while C2 states that keys and values come from the encoder's output, which is consistent with the attention mechanism. However, if C1 is true, it does not contradict C2, but it does imply a specific structure that must be true for both claims to hold. Therefore, there is no direct contradiction here.",
+              "resolution_status": "resolved_by_authority"
+            }
+          ]
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the sources of queries, keys, and values in the encoder-decoder attention sub-layer.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "encoder-decoder attention",
+          "queries",
+          "keys",
+          "values"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Explain the differences between the encoder-decoder attention sub-layer and the encoder's self-attention sub-layer.",
+        "requirement_type": "comparison",
+        "priority": "critical",
+        "keywords": [
+          "encoder self-attention",
+          "differences",
+          "encoder-decoder attention"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "In the encoder-decoder attention sub-layer, the queries come from the decoder.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "In the encoder-decoder attention sub-layer, the keys and values come from the encoder's output.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "In the encoder's self-attention sub-layer, the queries, keys, and values all originate from the encoder's own output.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "The encoder-decoder attention sub-layer differs from the encoder's self-attention sub-layer in the sources of queries, keys, and values.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "UNSUPPORTED",
+        "support_score": 0.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [],
+        "reason": "The evidence does not provide information about the sources of queries in the encoder-decoder attention sub-layer."
+      },
+      {
+        "claim_id": "C2",
+        "status": "UNSUPPORTED",
+        "support_score": 0.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [],
+        "reason": "The evidence does not specify the sources of keys and values in the encoder-decoder attention sub-layer."
+      },
+      {
+        "claim_id": "C3",
+        "status": "UNSUPPORTED",
+        "support_score": 0.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [],
+        "reason": "The evidence does not confirm the sources of queries, keys, and values in the encoder's self-attention sub-layer."
+      },
+      {
+        "claim_id": "C4",
+        "status": "UNSUPPORTED",
+        "support_score": 0.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [],
+        "reason": "The evidence does not compare the sources of queries, keys, and values between the encoder-decoder attention sub-layer and the encoder's self-attention sub-layer."
+      }
+    ],
+    "contradictions": [
+      {
+        "id": "C1_C2",
+        "claim_id_1": "C1",
+        "claim_id_2": "C2",
+        "evidence_id_1": "E1",
+        "evidence_id_2": "E1",
+        "conflict_description": "C1 states that queries come from the decoder, while C2 states that keys and values come from the encoder's output, which is consistent with the attention mechanism. However, if C1 is true, it does not contradict C2, but it does imply a specific structure that must be true for both claims to hold. Therefore, there is no direct contradiction here.",
+        "resolution_status": "resolved_by_authority"
+      }
+    ],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=3 | section=Multi-Head Attention | chunk=74721fce322b | score=1.000 | modality=text]\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n\u221adk .\n3.2.2\nMulti-Head Attention\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q \u00b7 k = Pdk\ni=1 qiki, has mean 0 and variance dk.\n4\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=6 | section=Training | chunk=02a9ed578df0 | score=1.000 | modality=text]\nlength n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k \u00b7 n \u00b7 d + n \u00b7 d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=8 | section=English Constituency Parsing | chunk=a6cd243389e8 | score=1.000 | modality=text]\nresults to the base model.\n6.3\nEnglish Constituency Parsing\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].\nWe trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.\nWe performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we\n9\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=0 | section=Provided proper attribution is provided, Google hereby grants permission to | chunk=37c62e169acf | score=1.000 | modality=text]\nProvided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217\u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser\u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217\u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\n\n---\n\n[SOURCE 5 | file=attention_is_all_you_need.pdf | page=5 | section=Layer Type | chunk=ccc4bfedda13 | score=1.000 | modality=text]\nTable 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.\nLayer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 \u00b7 d)\nO(1)\nO(1)\nRecurrent\nO(n \u00b7 d2)\nO(n)\nO(n)\nConvolutional\nO(k \u00b7 n \u00b7 d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r \u00b7 n \u00b7 d)\nO(1)\nO(n/r)\n3.5\nPositional Encoding\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\nIn this work, we use sine and cosine functions of different frequencies:\nPE(pos,2i) = sin(pos/100002i/dmodel)\nPE(pos,2i+1) = cos(pos/100002i/dmodel)\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2\u03c0 to 10000 \u00b7 2\u03c0. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\n\n---\n\n[SOURCE 6 | file=attention_is_all_you_need.pdf | page=7 | section=Model | chunk=93c3b9e6e31a | score=1.000 | modality=text]\nTable 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\nModel\nBLEU\nTraining Cost (FLOPs)\nEN-DE\nEN-FR\nEN-DE\nEN-FR\nByteNet [18]\n23.75\nDeep-Att + PosUnk [39]\n39.2\n1.0 \u00b7 1020\nGNMT + RL [38]\n24.6\n39.92\n2.3 \u00b7 1019\n1.4 \u00b7 1020\nConvS2S [9]\n25.16\n40.46\n9.6 \u00b7 1018\n1.5 \u00b7 1020\nMoE [32]\n26.03\n40.56\n2.0 \u00b7 1019\n1.2 \u00b7 1020\nDeep-Att + PosUnk Ensemble [39]\n40.4\n8.0 \u00b7 1020\nGNMT + RL Ensemble [38]\n26.30\n41.16\n1.8 \u00b7 1020\n1.1 \u00b7 1021\nConvS2S Ensemble [9]\n26.36\n41.29\n7.7 \u00b7 1019\n1.2 \u00b7 1021\nTransformer (base model)\n27.3\n38.1\n3.3 \u00b7 1018\nTransformer (big)\n28.4\n41.8\n2.3 \u00b7 1019\nResidual Dropout\nWe apply dropout [33] to the output of each sub-layer, before it is added to the\nsub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPdrop = 0.1.\nLabel Smoothing\nDuring training, we employed label smoothing of value \u03f5ls = 0.1 [36]. This\nhurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.\n6\nResults\n6.1\nMachine Translation\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big)\nin Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0\nBLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is\nlisted in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model\nsurpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0,\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used"
+  },
+  {
+    "id": 135,
+    "config": "baseline_rag",
+    "query": "What two sub-layers make up each layer of the encoder, and how are they each wrapped with residual connections and normalization?",
+    "reference_answer": "Each encoder layer has two sub-layers: a multi-head self-attention mechanism, and a simple, position-wise fully connected feed-forward network. A residual connection is employed around each of the two sub-layers, followed by layer normalization, so the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself.",
+    "generated_answer": "The two sub-layers that make up each layer of the encoder are a multi-head self-attention mechanism and a position-wise fully connected feed-forward network. Each of these sub-layers is wrapped with a residual connection followed by layer normalization .",
+    "intent": "analytical",
+    "complexity_score": 0.6,
+    "retry_count": 0,
+    "docs_retrieved": 5,
+    "docs_after_validation": 5,
+    "retrieved_chunk_ids": [
+      "6cc84f45eeba",
+      "74721fce322b",
+      "aea7205cf4f6",
+      "07933990adb0",
+      "03f53dd829db"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 13.27,
+    "metrics": {
+      "faithfulness": 0.4491,
+      "answer_relevance": 0.754,
+      "completeness": 1.0,
+      "context_utilisation": 0.4,
+      "rouge_l": 0.4906,
+      "composite": 0.6187
+    },
+    "token_usage": {
+      "total_tokens": 9448,
+      "prompt_tokens": 8743,
+      "completion_tokens": 705,
+      "total_cost_usd": 0.001658,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What two sub-layers make up each layer of the encoder, and how are they each wrapped with residual connections and normalization?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What two sub-layers make up each layer of the encoder, and how are they each wrapped with residual connections and normalization?",
+          "rewritten_query": "What are the two sub-layers that make up each layer of the encoder in a neural network, and how are these sub-layers wrapped with residual connections and normalization?",
+          "intent": "analytical",
+          "complexity_score": 0.6,
+          "complexity_reason": "The query requires an explanation of the structure of the encoder layers and the mechanisms of residual connections and normalization, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.6,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.35,
+          "dense_weight": 0.65
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two sub-layers that make up each layer of the encoder in a neural network, and how are these sub-layers wrapped with residual connections and normalization?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 5
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 5,
+          "requirements_in": 3
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 5,
+          "ablation_skip": true,
+          "context_chars": 7210
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What two sub-layers make up each layer of the encoder, and how are they each wrapped with residual connections and normalization?",
+          "context_chars": 7210,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            2,
+            4
+          ],
+          "answer_chars": 260,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 254,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 5,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 5,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the two sub-layers that constitute each layer of the encoder.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "encoder",
+          "sub-layers"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Explain how residual connections are applied to the sub-layers in the encoder.",
+        "requirement_type": "procedure",
+        "priority": "high",
+        "keywords": [
+          "residual connections",
+          "encoder",
+          "sub-layers"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Describe the normalization process used in the encoder layers.",
+        "requirement_type": "procedure",
+        "priority": "high",
+        "keywords": [
+          "normalization",
+          "encoder",
+          "sub-layers"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Each layer of the encoder consists of a multi-head self-attention mechanism.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Each layer of the encoder consists of a position-wise fully connected feed-forward network.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Each sub-layer in the encoder is wrapped with a residual connection followed by layer normalization.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2",
+          "R3"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E2"
+        ],
+        "reason": "The evidence states that the encoder layers utilize a multi-head attention mechanism."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E4"
+        ],
+        "reason": "The evidence confirms that each layer of the encoder includes a position-wise fully connected feed-forward network."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E4"
+        ],
+        "reason": "The evidence explicitly states that each sub-layer in the encoder is wrapped with a residual connection followed by layer normalization."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.35,
+      "dense_weight": 0.65
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=5 | section=Why Self-Attention | chunk=6cc84f45eeba | score=1.000 | modality=text]\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi \u2208Rd, such as a hidden\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=3 | section=Multi-Head Attention | chunk=74721fce322b | score=1.000 | modality=text]\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n\u221adk .\n3.2.2\nMulti-Head Attention\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q \u00b7 k = Pdk\ni=1 qiki, has mean 0 and variance dk.\n4\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=11 | section=Unknown | chunk=aea7205cf4f6 | score=1.000 | modality=text]\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440\u20132448. Curran Associates,\nInc., 2015.\n[35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural\nnetworks. In Advances in Neural Information Processing Systems, pages 3104\u20133112, 2014.\n[36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna.\nRethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.\n[37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In\nAdvances in Neural Information Processing Systems, 2015.\n[38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang\nMacherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google\u2019s neural machine\ntranslation system: Bridging the gap between human and machine translation. arXiv preprint\narXiv:1609.08144, 2016.\n[39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with\nfast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.\n[40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate\nshift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume\n1: Long Papers), pages 434\u2013443. ACL, August 2013.\n12\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=6 | section=Hardware and Schedule | chunk=07933990adb0 | score=1.000 | modality=text]\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece\nvocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training\nbatch contained a set of sentence pairs containing approximately 25000 source tokens and 25000\ntarget tokens.\n5.2\nHardware and Schedule\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the\nbottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps\n(3.5 days).\n5.3\nOptimizer\nWe used the Adam optimizer [20] with \u03b21 = 0.9, \u03b22 = 0.98 and \u03f5 = 10\u22129. We varied the learning\nrate over the course of training, according to the formula:\nlrate = d\u22120.5\nmodel \u00b7 min(step_num\u22120.5, step_num \u00b7 warmup_steps\u22121.5)\n(3)\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.\n5.4\nRegularization\nWe employ three types of regularization during training:\n7\n\n---\n\n[SOURCE 5 | file=attention_is_all_you_need.pdf | page=0 | section=Unknown | chunk=03f53dd829db | score=1.000 | modality=text]\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\u2020Work performed while at Google Brain.\n\u2021Work performed while at Google Research.\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\narXiv:1706.03762v7  [cs.CL]  2 Aug 2023"
+  }
+]

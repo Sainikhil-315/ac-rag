@@ -1,0 +1,2 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+61,baseline_rag,How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?,comparative,0.4,0,8,8,,16.04,,0.001492,5,0.6159,0.8388,0.6,0.125,0.2985,0.4956

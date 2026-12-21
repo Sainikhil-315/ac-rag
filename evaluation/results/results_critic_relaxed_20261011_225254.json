@@ -1,0 +1,2182 @@
+[
+  {
+    "id": 1,
+    "config": "critic_relaxed",
+    "query": "What are the two main failures of traditional RAG systems identified in the paper?",
+    "reference_answer": "Fixed retrieval depth regardless of query complexity, and generated responses are not compared with the retrieved evidence.",
+    "generated_answer": "The two main failures of traditional RAG systems identified in the paper are: 1) the depth to retrieval is fixed, irrespective of the complexity of the query, and 2) responses generated are not compared to the evidence found, which can lead to unsupported statements going undetected .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 1,
+    "docs_retrieved": 6,
+    "docs_after_validation": 6,
+    "retrieved_chunk_ids": [
+      "95f1f3395f8b",
+      "101f3f510b61",
+      "cfd253ba7472",
+      "615370239ddb",
+      "c49fb544e05a",
+      "e5fc0e19f9ac"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 15.901,
+    "metrics": {
+      "faithfulness": 0.6631,
+      "answer_relevance": 0.773,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.3175,
+      "composite": 0.6174
+    },
+    "token_usage": {
+      "total_tokens": 16138,
+      "prompt_tokens": 15451,
+      "completion_tokens": 687,
+      "total_cost_usd": 0.002106,
+      "llm_calls": 7
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems identified in the paper?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems identified in the paper?",
+          "rewritten_query": "What are the two main failures of traditional Retrieval-Augmented Generation (RAG) systems identified in the paper?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a specific fact lookup regarding failures of RAG systems.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional Retrieval-Augmented Generation (RAG) systems identified in the paper?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1,
+          "total_coverage": 0.5639,
+          "coverage_improvement": null,
+          "validation_passed": false,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional Retrieval-Augmented Generation (RAG) systems identified in the paper?",
+          "k": 6,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 6
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 6,
+          "requirements_in": 1,
+          "total_coverage": 0.623,
+          "coverage_improvement": 0.0591,
+          "validation_passed": true,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 6,
+          "docs_after_dedup": 6,
+          "docs_final": 6,
+          "context_chars": 11330,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems identified in the paper?",
+          "context_chars": 11330,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            3
+          ],
+          "answer_chars": 291,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 285,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 6,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 6,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems identified in the paper?",
+          "passed": true,
+          "confidence": 0.8492,
+          "retry_reason": null
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the two main failures of traditional Retrieval-Augmented Generation (RAG) systems.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "traditional RAG systems",
+          "failures"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.623,
+        "supporting_evidence_ids": [
+          "95f1f3395f8b",
+          "101f3f510b61",
+          "cfd253ba7472",
+          "615370239ddb",
+          "c49fb544e05a",
+          "e5fc0e19f9ac"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.623,
+        "supporting_evidence_ids": [
+          "95f1f3395f8b",
+          "101f3f510b61",
+          "cfd253ba7472",
+          "615370239ddb",
+          "c49fb544e05a",
+          "e5fc0e19f9ac"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": "",
+    "abstained": false,
+    "evidence_confidence": 0.8492,
+    "retrieval_attempts": 2,
+    "repair_attempts": 0,
+    "total_control_steps": 1,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The depth to retrieval in traditional RAG systems is fixed, irrespective of the complexity of the query.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Responses generated by traditional RAG systems are not compared to the evidence found.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The lack of comparison between responses and evidence in traditional RAG systems can lead to unsupported statements going undetected.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "There are two main failures of traditional RAG systems identified in the paper.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the depth to retrieval in traditional RAG systems is fixed, irrespective of the complexity of the query."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that responses generated by traditional RAG systems are not compared to the evidence found."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence indicates that unsupported statements can go undetected due to the lack of comparison between responses and evidence in traditional RAG systems."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence identifies two main failures of traditional RAG systems: fixed retrieval depth and lack of comparison of responses to evidence."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": {
+      "requirements": [
+        {
+          "id": "R1",
+          "requirement": "Identify the two main failures of traditional Retrieval-Augmented Generation (RAG) systems.",
+          "requirement_type": "fact",
+          "priority": "critical",
+          "keywords": [
+            "traditional RAG systems",
+            "failures"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.623,
+          "supporting_evidence_ids": [
+            "95f1f3395f8b",
+            "101f3f510b61",
+            "cfd253ba7472",
+            "615370239ddb",
+            "c49fb544e05a",
+            "e5fc0e19f9ac"
+          ]
+        }
+      ],
+      "evidence_items": [
+        {
+          "id": "E1",
+          "content": "Agent-Controlled RAG for Reliable Document \nQuestion Answering \nThanneeru Venkateswarlu, Amirisetti Mahesh Gopi, Marre Hemanth Kumar, \nGokina Charan, and P. Syamala Rao* \nDepartment of Information Technology, Sagi Ramakrishnam Raju Engineering College \n(Autonomous), \nBhimavaram \u2013 534202, Andhra Pradesh, India \nvenkateswarluthanneeru123@gmail.com, maheshgopi023@gmail.com, \nmarrrehemanthkumar@gmail.com, gokinacharanchowdary@gmail.com \n*Corresponding author: Peketi.shyam@gmail.com \nAbstract.  There are two common failures of RAG-based question answering \nsystems: depth to retrieval is fixed, irrespective of the complexity of the query, \nand responses generated are not compared to the evidence found. This paper \nintroduces AC-RAG, a multi-agent system, in which distinct modules are dealing \nwith query comprehension, query-planning, context-refinement, response-\ngeneration, and introspection. The system varies retrieval depth depending on the \ncomplexity of queries instead of making use of a fixed strategy approach. Once \ngenerated, a critic agent rates the answer on five dimensions and retries the answer \nin case the quality threshold is not reached. RAGAS We tested the system on \ndocument QA tasks using RAGAS. The findings indicate better answer \nfaithfulness, relevance to context and accuracy in responses compared to a \nbaseline RAG system. No finesetting of the models. The structure operates with \ntext, table, and figure documents. \nKeywords: Retrieval-Augmented Generation (RAG), Document Question \nAnswering, Adaptive Retrieval, Self-Reflection, Answer Faithfulness, Multi-\nAgent Framework, AC-RAG, RAGAS \n1  Introduction \nIt is now common to use large language models to answer questions on document \ncollections. Retrieval-Augmented Generation (RAG) assists in that external \nevidence is drawn in during generation and this makes the model less dependent \non the information that the model already possesses. The limitations of standard \nRAG pipelines are however not always easy to overcome without reorganizing the",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 0,
+          "section": "Agent-Controlled RAG for Reliable Document",
+          "chunk_id": "95f1f3395f8b",
+          "modality": "figure",
+          "retrieval_method": "bm25",
+          "retrieval_score": 1.0,
+          "rerank_score": 1.0
+        },
+        {
+          "id": "E2",
+          "content": "Larger-scale evaluation.  Assessing the system based on more significant \nbenchmarks and domain-specific datasets would give a more detailed analysis of \nthe performance under different conditions. \nDynamic thresholding.  Future research may investigate an adaptive adjustment of \nthe validation thresholds in accordance with the nature of queries or documents. \nlatency optimisation technique.  Response time could be improved by reducing the \nmodel calls or running the independent stages in parallel. \nAdditional document formats.  The system should be expanded to support other \ntypes of documents like scanned documents, spreadsheets, or presentation slides \nto increase the scope of application. \nThese guidelines give a route of enhancing the strength as well as scalability of \nthe proposed system. \n \nDeclaration \nThe authors of this paper created the architecture diagram that this paper presents. \nWe have received a license to use the images/data provided in the paper by \ncompetent persons. We shall be entirely liable in the event of any dispute in future. \n \nReferences \n1. Lewis P, Perez E, Piktus A, Petroni F, Karpukhin V, Goyal N, K\u00fcttler H, Lewis M, Yih W, \nRockt\u00e4schel T, Riedel S, Kiela D (2020) Retrieval-augmented generation for knowledge-\nintensive NLP tasks. Adv Neural Inf Process Syst 33:9459\u20139474  \nhttps://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-\nAbstract.html \n2. Karpukhin V, Oguz B, Min S, Lewis P, Wu L, Edunov S, Chen D, Yih W (2020) Dense \npassage retrieval for open-domain question answering. In: Proc EMNLP 2020, pp 6769\u2013\n6781  doi:10.18653/v1/2020.emnlp-main.550.  https://aclanthology.org/2020.emnlp-\nmain.550/ \n3. Izacard G, Grave E (2021) Leveraging passage retrieval with generative models for open \ndomain question answering. In: Proc EACL 2021, pp 874\u2013880  \ndoi:10.18653/v1/2021.eacl-main.74.  https://aclanthology.org/2021.eacl-main.74/ \n4. Maynez J, Narayan S, Bohnet B, McDonald R (2020) On faithfulness and factuality in",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 12,
+          "section": "These guidelines give a route of enhancing the strength as well as scalability of",
+          "chunk_id": "101f3f510b61",
+          "modality": "figure",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.8676671871667039,
+          "rerank_score": 0.8676671871667039
+        },
+        {
+          "id": "E3",
+          "content": "2021, pp 4812\u20134829  doi:10.18653/v1/2021.naacl-main.383.  \nhttps://aclanthology.org/2021.naacl-main.383/ \n7. Wang X, Wei J, Schuurmans D, Le QV, Chi EH, Narang S, Chowdhery A, Zhou D (2023) \nSelf-consistency improves chain of thought reasoning in language models. In: Proc ICLR \n2023  https://openreview.net/forum?id=1PL1NIMMrw \n8. Yao S, Zhao J, Yu D, Du N, Shafran I, Narasimhan K, Cao Y (2023) ReAct: synergizing \nreasoning and acting in language models. In: Proc ICLR 2023  \nhttps://openreview.net/forum?id=WE_vluYUL-X \n9. Shinn N, Cassano F, Gopinath A, Narasimhan K, Yao S (2023) Reflexion: language agents \nwith verbal reinforcement learning. Adv Neural Inf Process Syst 36:8634\u20138652  \nhttps://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd8886\n28510e90-Abstract-Conference.html \n10. Gao Y, Xiong Y, Gao X, Jia K, Pan J, Bi Y, Dai Y, Sun J, Wang M, Wang H (2023) \nRetrieval-augmented generation for large language models: a survey. arXiv:2312.10997  \ndoi:10.48550/arXiv.2312.10997.  https://arxiv.org/abs/2312.10997 \n11. Panda M (2025) Agentic RAG: redefining retrieval-augmented generation for adaptive \nintelligence. Int Res J Eng Technol (IRJET) 12(1):731\u2013738  \nhttps://www.irjet.net/archives/V12/i1/IRJET-V12I1112.pdf \n12. Es S, James J, Anke LE, Schockaert S (2024) RAGAS: automated evaluation of retrieval \naugmented generation. In: Proc EACL 2024 Syst Demonstrations, pp 150\u2013158  \ndoi:10.18653/v1/2024.eacl-demo.16.  https://aclanthology.org/2024.eacl-demo.16/",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 13,
+          "section": "Unknown",
+          "chunk_id": "cfd253ba7472",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.7522673050587693,
+          "rerank_score": 0.7522673050587693
+        },
+        {
+          "id": "E4",
+          "content": "6.1  Overall Results \nTable 3 lists results on RAGAS evaluation [12] of AC-RAG and the baseline RAG \nsystem [1] on the curated 50 question-answer pairs in the set of 50 question-answer \npairs outlined in the paper in Section 5. The two systems had been tested on the \nsame document set with the same evaluate framework and this gave a level of \nfairness in the comparison. It does not involve a directly numerical comparison \nwith other systems like ReAct [8], Reflexion [9] and Agentic RAG [11], which \nhave been tested on different datasets and show different measures. A qualitative \ncomparison of architectural capabilities across these systems is given in table 1. \n \nSystem \nFaithfulness \n(AF \u2191) \nHalluc. Red. \n(HR \u2191) \nCtx \nRelevance \n(CR \u2191) \nResp. Acc. \n(RA \u2191) \nBaseline RAG [1] \n0.61 \n0.58 \n0.64 \n0.63 \nAC-RAG (Ours) \n0.88 \n0.85 \n0.86 \n0.87 \nTable 3. Baseline RAG and AC-RAG results on Baseline RAG evaluation and the same \ndocument QA dataset (0 1 scale, where higher is better). These two systems have the same \nlanguage model backbone. \nAC-RAG had a score higher than the baseline on all four measures. The highest \nchange was in answer faithfulness which changed to 0.88 and 0.61 respectively. \nThe same trend is observed in the reduction of hallucinations that go between 0.58 \nand 0.85. This is an indication that the stage of evidence validation and self-\nreflection do have a quantifiable influence on the quality of responses. \n6.2  Discussion \nAnswer Faithfulness and Hallucination Reduction \nThe 0.61 to 0.88 faithfulness enhancement has a connection that is perhaps related \nto two aspects. The first stage is the evidence validation phase which eliminates \npassages that are of low significance prior to generation. Second, the self-\nreflection phase compares response with the content that is retrieved and then the \nresponse is finalised. In the baseline system, the passages that are retrieved are \nsent straight to the generator without any filtering and this has the ability of",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 9,
+          "section": "6.1  Overall Results",
+          "chunk_id": "615370239ddb",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.7128752988538246,
+          "rerank_score": 0.7128752988538246
+        },
+        {
+          "id": "E5",
+          "content": "evidence is drawn in during generation and this makes the model less dependent \non the information that the model already possesses. The limitations of standard \nRAG pipelines are however not always easy to overcome without reorganizing the \nmethod. The first obvious restriction is that most systems recall as many passages \nas possible per query. An easy descriptive question requires much less context than \nan analytical one that involves many steps. In addition to retrieval, not all systems \nverify that the generated answer is supported by what was retrieved. Unsupported \nstatements can go through undetected. Previous literature has primarily been \nworking on enhancing the quality of retrieval by using improved embedding \nmodels and reranking. This is helpful, but the generation phase is relatively",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 0,
+          "section": "RAG pipelines are however not always easy to overcome without reorganizing the",
+          "chunk_id": "c49fb544e05a",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.6709291201474176,
+          "rerank_score": 0.6709291201474176
+        },
+        {
+          "id": "E6",
+          "content": "The comparative analysis of AC-RAG and the representative prior systems about \neight architectural dimensions is presented in Table 1. \n \nSystem \nDense \nRetr. \nAdapt. \nRetr. \nMulti \nAgent \nEvid. \nValid. \nCtx \nRefine \nSelf- \nRefl. \nFeed- \nback \nNo Fine-\ntune \nRAG (2020) [1] \n\u2713 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \nDPR (2020) [2] \n\u2713 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \nFiD (2021) [3] \n\u2713 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \nReAct (2023) [8] \n~ \n~ \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n~ \n\u2713 \nReflexion (2023) [9] \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \n~ \n\u2713 \nToolformer (2023) \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \nAgentic RAG (2025) \n[11] \n\u2713 \n~ \n~ \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \nAC-RAG (Ours) \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \nTable 1. Comparison of architecture Architectural comparison. \u2713 = supported; \u2715 = not \nsupported; ~ = partially supported. There are eight criteria that AC-RAG meets concurrently. \n4.4  Data Flow \nData flow in most cases will be through the pipeline directly to the next stage. A \nquery is sent through the router and into the query understanding stage where it is \nrewritten and can be broken down if needed. The processed query goes to the \nretrieval planner and identifies retrieval parameters. The retrieval module retrieves \npassages in the vector stores and sends it to the evidence validation step. The \npassages that pass the filter are then refined into a single context window and are \nsent to answer generation. The self-reflection component then measures the \nresponse generated. There are also feedback paths in the system. In case of content \nrelated failures, control goes back to query understanding stage followed by \ncorrective feedback. In the case of problems related to format regeneration is done \nwith the same context. \n4.5  Vector Store Design \nPreprocessing of documents is done before use of query. The documents are \nbroken into blocks of about 600 characters in groups of 100 characters overlap. \nInformation is stored as three different ChromaDB collections that represent text, \ntables, and figures. The separation of these implies that the retrieval planner will",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 6,
+          "section": "The comparative analysis of AC-RAG and the representative prior systems about",
+          "chunk_id": "e5fc0e19f9ac",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.6027009149306172,
+          "rerank_score": 0.6027009149306172
+        }
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "text": "The depth to retrieval in traditional RAG systems is fixed, irrespective of the complexity of the query.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C2",
+          "text": "Responses generated by traditional RAG systems are not compared to the evidence found.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C3",
+          "text": "The lack of comparison between responses and evidence in traditional RAG systems can lead to unsupported statements going undetected.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C4",
+          "text": "There are two main failures of traditional RAG systems identified in the paper.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        }
+      ],
+      "verifications": [
+        {
+          "claim_id": "C1",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence explicitly states that the depth to retrieval in traditional RAG systems is fixed, irrespective of the complexity of the query."
+        },
+        {
+          "claim_id": "C2",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence confirms that responses generated by traditional RAG systems are not compared to the evidence found."
+        },
+        {
+          "claim_id": "C3",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence indicates that unsupported statements can go undetected due to the lack of comparison between responses and evidence in traditional RAG systems."
+        },
+        {
+          "claim_id": "C4",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence identifies two main failures of traditional RAG systems: fixed retrieval depth and lack of comparison of responses to evidence."
+        }
+      ],
+      "contradictions": [],
+      "confidence_summary": {
+        "coverage_score": 0.623,
+        "claim_support_ratio": 1.0,
+        "evidence_quality": 1.0,
+        "contradiction_ratio": 0.0,
+        "final_confidence": 0.8492
+      }
+    },
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "bm25",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": 0.623
+  },
+  {
+    "id": 31,
+    "config": "critic_relaxed",
+    "query": "Why does AC-RAG vary retrieval depth instead of using one fixed number of passages for every query?",
+    "reference_answer": "Because simple queries need less context while complex queries may require more evidence; varying depth aims to reduce noise for simple queries and improve coverage for complex ones.",
+    "generated_answer": "I'm sorry, I don't know about that. My knowledge is limited to the documents in my knowledge base. Please ask me something related to those topics.",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 1,
+    "docs_retrieved": 12,
+    "docs_after_validation": 12,
+    "retrieved_chunk_ids": [
+      "70e8fe6c8448",
+      "5bf2cef05fde",
+      "95f1f3395f8b",
+      "60e7a9213e2e",
+      "b43527759d1d",
+      "fcb143227c6e",
+      "513668f06382",
+      "e1e6a9532d5e",
+      "80171d4f06bf",
+      "0c662a452f77",
+      "f67590292091",
+      "c5a03d2a11cf"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 12.874,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.1406,
+      "completeness": 0.2,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0357,
+      "composite": 0.0753
+    },
+    "token_usage": {
+      "total_tokens": 1574,
+      "prompt_tokens": 1308,
+      "completion_tokens": 266,
+      "total_cost_usd": 0.000356,
+      "llm_calls": 2
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "Why does AC-RAG vary retrieval depth instead of using one fixed number of passages for every query?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Why does AC-RAG vary retrieval depth instead of using one fixed number of passages for every query?",
+          "rewritten_query": "Why does the AC-RAG model vary the retrieval depth instead of using a fixed number of passages for every query?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the AC-RAG model's design choices regarding retrieval depth.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Why does the AC-RAG model vary the retrieval depth instead of using a fixed number of passages for every query?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3,
+          "total_coverage": 0.6176,
+          "coverage_improvement": null,
+          "validation_passed": false,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Why does the AC-RAG model vary the retrieval depth instead of using a fixed number of passages for every query?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 12
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "requirements_in": 3,
+          "total_coverage": 0.6175,
+          "coverage_improvement": -0.0001,
+          "validation_passed": false,
+          "coverage_stagnant": true,
+          "missing_req_ids": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Explain the concept of retrieval depth in the context of the AC-RAG model.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "AC-RAG",
+          "retrieval depth"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.7385,
+        "supporting_evidence_ids": [
+          "70e8fe6c8448",
+          "5bf2cef05fde",
+          "95f1f3395f8b",
+          "60e7a9213e2e",
+          "b43527759d1d",
+          "fcb143227c6e",
+          "513668f06382",
+          "e1e6a9532d5e",
+          "80171d4f06bf",
+          "f67590292091",
+          "c5a03d2a11cf"
+        ]
+      },
+      {
+        "id": "R2",
+        "requirement": "Describe the advantages of varying retrieval depth for different queries in the AC-RAG model.",
+        "requirement_type": "analysis",
+        "priority": "critical",
+        "keywords": [
+          "AC-RAG",
+          "varying retrieval depth",
+          "advantages"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.5574,
+        "supporting_evidence_ids": [
+          "70e8fe6c8448",
+          "5bf2cef05fde",
+          "95f1f3395f8b",
+          "60e7a9213e2e",
+          "b43527759d1d",
+          "fcb143227c6e",
+          "513668f06382",
+          "e1e6a9532d5e",
+          "80171d4f06bf",
+          "0c662a452f77",
+          "f67590292091",
+          "c5a03d2a11cf"
+        ]
+      },
+      {
+        "id": "R3",
+        "requirement": "Identify any potential drawbacks of using a fixed number of passages for every query in the AC-RAG model.",
+        "requirement_type": "analysis",
+        "priority": "medium",
+        "keywords": [
+          "AC-RAG",
+          "fixed number of passages",
+          "drawbacks"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.5442,
+        "supporting_evidence_ids": [
+          "70e8fe6c8448",
+          "5bf2cef05fde",
+          "95f1f3395f8b",
+          "60e7a9213e2e",
+          "b43527759d1d",
+          "fcb143227c6e",
+          "513668f06382",
+          "e1e6a9532d5e",
+          "80171d4f06bf",
+          "0c662a452f77",
+          "f67590292091",
+          "c5a03d2a11cf"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.7385,
+        "supporting_evidence_ids": [
+          "70e8fe6c8448",
+          "5bf2cef05fde",
+          "95f1f3395f8b",
+          "60e7a9213e2e",
+          "b43527759d1d",
+          "fcb143227c6e",
+          "513668f06382",
+          "e1e6a9532d5e",
+          "80171d4f06bf",
+          "f67590292091",
+          "c5a03d2a11cf"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R2",
+        "status": "SUPPORTED",
+        "score": 0.5574,
+        "supporting_evidence_ids": [
+          "70e8fe6c8448",
+          "5bf2cef05fde",
+          "95f1f3395f8b",
+          "60e7a9213e2e",
+          "b43527759d1d",
+          "fcb143227c6e",
+          "513668f06382",
+          "e1e6a9532d5e",
+          "80171d4f06bf",
+          "0c662a452f77",
+          "f67590292091",
+          "c5a03d2a11cf"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R3",
+        "status": "SUPPORTED",
+        "score": 0.5442,
+        "supporting_evidence_ids": [
+          "70e8fe6c8448",
+          "5bf2cef05fde",
+          "95f1f3395f8b",
+          "60e7a9213e2e",
+          "b43527759d1d",
+          "fcb143227c6e",
+          "513668f06382",
+          "e1e6a9532d5e",
+          "80171d4f06bf",
+          "0c662a452f77",
+          "f67590292091",
+          "c5a03d2a11cf"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": "coverage_stagnant",
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 2,
+    "repair_attempts": 0,
+    "total_control_steps": 1,
+    "claims": null,
+    "claim_verifications": null,
+    "contradictions": null,
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": 0.6175
+  },
+  {
+    "id": 61,
+    "config": "critic_relaxed",
+    "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+    "reference_answer": "The paper's comparison marks RAG (2020) as not supporting adaptive retrieval, while AC-RAG supports it.",
+    "generated_answer": "AC-RAG differs from the RAG (2020) system in that it incorporates adaptive retrieval strategies, allowing the retrieval planner to dynamically choose the number of passages to retrieve based on the complexity of the query. In contrast, the RAG (2020) system uses a predetermined retrieval strategy without this adaptability .",
+    "intent": "comparative",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 8,
+    "docs_after_validation": 8,
+    "retrieved_chunk_ids": [
+      "e5fc0e19f9ac",
+      "5bf2cef05fde",
+      "ac21e2e5e79f",
+      "a1cb35ba8ba3",
+      "101f3f510b61",
+      "f67590292091",
+      "cfd253ba7472",
+      "80171d4f06bf"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 4,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 4.8,
+      "feedback": "The answer accurately describes the key difference between AC-RAG and RAG (2020) regarding adaptive retrieval strategies. However, it could be improved by mentioning additional features of AC-RAG, such as its modular design and the inclusion of evidence validation and context refinement, which are also significant differences."
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 20.253,
+    "metrics": {
+      "faithfulness": 0.5965,
+      "answer_relevance": 0.871,
+      "completeness": 0.8,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.1818,
+      "composite": 0.5399
+    },
+    "token_usage": {
+      "total_tokens": 16182,
+      "prompt_tokens": 15124,
+      "completion_tokens": 1058,
+      "total_cost_usd": 0.002068,
+      "llm_calls": 7
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "rewritten_query": "What are the differences between the AC-RAG system and the RAG (2020) system in terms of adaptive retrieval?",
+          "intent": "comparative",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires a comparison of two systems, focusing on their differences in adaptive retrieval.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the differences between the AC-RAG system and the RAG (2020) system in terms of adaptive retrieval?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3,
+          "total_coverage": 0.7733,
+          "coverage_improvement": null,
+          "validation_passed": true,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "docs_after_dedup": 8,
+          "docs_final": 8,
+          "context_chars": 12053,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "context_chars": 12053,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            2,
+            4
+          ],
+          "answer_chars": 331,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 325,
+          "num_claims": 6
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 6,
+          "docs_count": 8,
+          "total_claims": 6,
+          "supported_claims": 6
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 8,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "passed": true,
+          "confidence": 0.8983,
+          "retry_reason": null
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Define the AC-RAG system and its features related to adaptive retrieval.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "AC-RAG",
+          "adaptive retrieval",
+          "features"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.6869,
+        "supporting_evidence_ids": [
+          "e5fc0e19f9ac",
+          "5bf2cef05fde",
+          "ac21e2e5e79f",
+          "a1cb35ba8ba3",
+          "101f3f510b61",
+          "f67590292091",
+          "cfd253ba7472",
+          "80171d4f06bf"
+        ]
+      },
+      {
+        "id": "R2",
+        "requirement": "Define the RAG (2020) system and its features related to adaptive retrieval.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "RAG 2020",
+          "adaptive retrieval",
+          "features"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.7457,
+        "supporting_evidence_ids": [
+          "e5fc0e19f9ac",
+          "5bf2cef05fde",
+          "ac21e2e5e79f",
+          "a1cb35ba8ba3",
+          "101f3f510b61",
+          "f67590292091",
+          "cfd253ba7472",
+          "80171d4f06bf"
+        ]
+      },
+      {
+        "id": "R3",
+        "requirement": "Identify the key differences between AC-RAG and RAG (2020) in adaptive retrieval.",
+        "requirement_type": "comparison",
+        "priority": "critical",
+        "keywords": [
+          "AC-RAG",
+          "RAG 2020",
+          "differences",
+          "adaptive retrieval"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.8644,
+        "supporting_evidence_ids": [
+          "e5fc0e19f9ac",
+          "5bf2cef05fde",
+          "ac21e2e5e79f",
+          "a1cb35ba8ba3",
+          "101f3f510b61",
+          "f67590292091",
+          "cfd253ba7472",
+          "80171d4f06bf"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.6869,
+        "supporting_evidence_ids": [
+          "e5fc0e19f9ac",
+          "5bf2cef05fde",
+          "ac21e2e5e79f",
+          "a1cb35ba8ba3",
+          "101f3f510b61",
+          "f67590292091",
+          "cfd253ba7472",
+          "80171d4f06bf"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R2",
+        "status": "SUPPORTED",
+        "score": 0.7457,
+        "supporting_evidence_ids": [
+          "e5fc0e19f9ac",
+          "5bf2cef05fde",
+          "ac21e2e5e79f",
+          "a1cb35ba8ba3",
+          "101f3f510b61",
+          "f67590292091",
+          "cfd253ba7472",
+          "80171d4f06bf"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R3",
+        "status": "SUPPORTED",
+        "score": 0.8644,
+        "supporting_evidence_ids": [
+          "e5fc0e19f9ac",
+          "5bf2cef05fde",
+          "ac21e2e5e79f",
+          "a1cb35ba8ba3",
+          "101f3f510b61",
+          "f67590292091",
+          "cfd253ba7472",
+          "80171d4f06bf"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": "The answer accurately describes the key difference between AC-RAG and RAG (2020) regarding adaptive retrieval strategies. However, it could be improved by mentioning additional features of AC-RAG, such as its modular design and the inclusion of evidence validation and context refinement, which are also significant differences.",
+    "abstained": false,
+    "evidence_confidence": 0.8983,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "AC-RAG incorporates adaptive retrieval strategies.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The retrieval planner in AC-RAG can dynamically choose the number of passages to retrieve based on the complexity of the query.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The RAG (2020) system uses a predetermined retrieval strategy.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "The RAG (2020) system does not have adaptability in its retrieval strategy.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C5",
+        "text": "AC-RAG allows for dynamic selection of the number of passages to retrieve, while RAG (2020) does not.",
+        "claim_type": "comparative",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C6",
+        "text": "AC-RAG's retrieval strategy is adaptive, whereas RAG (2020) has a fixed strategy.",
+        "claim_type": "comparative",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E8"
+        ],
+        "reason": "The evidence states that AC-RAG is designed to include adaptive retrieval strategies."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence confirms that the retrieval planner in AC-RAG dynamically chooses the number of passages based on query complexity."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence indicates that the RAG (2020) system adopts a predetermined retrieval strategy."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that RAG (2020) does not have adaptability in its retrieval strategy."
+      },
+      {
+        "claim_id": "C5",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3",
+          "E1"
+        ],
+        "reason": "The evidence supports that AC-RAG allows dynamic selection of passages while RAG (2020) does not."
+      },
+      {
+        "claim_id": "C6",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1",
+          "E3"
+        ],
+        "reason": "The evidence confirms that AC-RAG's retrieval strategy is adaptive, whereas RAG (2020) has a fixed strategy."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": {
+      "requirements": [
+        {
+          "id": "R1",
+          "requirement": "Define the AC-RAG system and its features related to adaptive retrieval.",
+          "requirement_type": "definition",
+          "priority": "high",
+          "keywords": [
+            "AC-RAG",
+            "adaptive retrieval",
+            "features"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.6869,
+          "supporting_evidence_ids": [
+            "e5fc0e19f9ac",
+            "5bf2cef05fde",
+            "ac21e2e5e79f",
+            "a1cb35ba8ba3",
+            "101f3f510b61",
+            "f67590292091",
+            "cfd253ba7472",
+            "80171d4f06bf"
+          ]
+        },
+        {
+          "id": "R2",
+          "requirement": "Define the RAG (2020) system and its features related to adaptive retrieval.",
+          "requirement_type": "definition",
+          "priority": "high",
+          "keywords": [
+            "RAG 2020",
+            "adaptive retrieval",
+            "features"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.7457,
+          "supporting_evidence_ids": [
+            "e5fc0e19f9ac",
+            "5bf2cef05fde",
+            "ac21e2e5e79f",
+            "a1cb35ba8ba3",
+            "101f3f510b61",
+            "f67590292091",
+            "cfd253ba7472",
+            "80171d4f06bf"
+          ]
+        },
+        {
+          "id": "R3",
+          "requirement": "Identify the key differences between AC-RAG and RAG (2020) in adaptive retrieval.",
+          "requirement_type": "comparison",
+          "priority": "critical",
+          "keywords": [
+            "AC-RAG",
+            "RAG 2020",
+            "differences",
+            "adaptive retrieval"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.8644,
+          "supporting_evidence_ids": [
+            "e5fc0e19f9ac",
+            "5bf2cef05fde",
+            "ac21e2e5e79f",
+            "a1cb35ba8ba3",
+            "101f3f510b61",
+            "f67590292091",
+            "cfd253ba7472",
+            "80171d4f06bf"
+          ]
+        }
+      ],
+      "evidence_items": [
+        {
+          "id": "E1",
+          "content": "The comparative analysis of AC-RAG and the representative prior systems about \neight architectural dimensions is presented in Table 1. \n \nSystem \nDense \nRetr. \nAdapt. \nRetr. \nMulti \nAgent \nEvid. \nValid. \nCtx \nRefine \nSelf- \nRefl. \nFeed- \nback \nNo Fine-\ntune \nRAG (2020) [1] \n\u2713 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \nDPR (2020) [2] \n\u2713 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \nFiD (2021) [3] \n\u2713 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \nReAct (2023) [8] \n~ \n~ \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n~ \n\u2713 \nReflexion (2023) [9] \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \n~ \n\u2713 \nToolformer (2023) \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \nAgentic RAG (2025) \n[11] \n\u2713 \n~ \n~ \n\u2717 \n\u2717 \n\u2717 \n\u2717 \n\u2713 \nAC-RAG (Ours) \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \n\u2713 \nTable 1. Comparison of architecture Architectural comparison. \u2713 = supported; \u2715 = not \nsupported; ~ = partially supported. There are eight criteria that AC-RAG meets concurrently. \n4.4  Data Flow \nData flow in most cases will be through the pipeline directly to the next stage. A \nquery is sent through the router and into the query understanding stage where it is \nrewritten and can be broken down if needed. The processed query goes to the \nretrieval planner and identifies retrieval parameters. The retrieval module retrieves \npassages in the vector stores and sends it to the evidence validation step. The \npassages that pass the filter are then refined into a single context window and are \nsent to answer generation. The self-reflection component then measures the \nresponse generated. There are also feedback paths in the system. In case of content \nrelated failures, control goes back to query understanding stage followed by \ncorrective feedback. In the case of problems related to format regeneration is done \nwith the same context. \n4.5  Vector Store Design \nPreprocessing of documents is done before use of query. The documents are \nbroken into blocks of about 600 characters in groups of 100 characters overlap. \nInformation is stored as three different ChromaDB collections that represent text, \ntables, and figures. The separation of these implies that the retrieval planner will",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 6,
+          "section": "The comparative analysis of AC-RAG and the representative prior systems about",
+          "chunk_id": "e5fc0e19f9ac",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 1.0,
+          "rerank_score": 1.0
+        },
+        {
+          "id": "E2",
+          "content": "reflection phase compares response with the content that is retrieved and then the \nresponse is finalised. In the baseline system, the passages that are retrieved are \nsent straight to the generator without any filtering and this has the ability of \nintroducing noise and may result in responses not being grounded in the source. \nContext Relevance \nThe context relevance increased by 0.64 to 0.86. This is in line with adaptive \nretrieval strategy where the number of passages retrieved is modified according to \nthe complexity of a query. Simple queries find fewer passages and minimise \nirrelevant passages. In complicated queries, the expanded range of retrieval \nenables more information that is of interest to be retrieved.",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 9,
+          "section": "Context Relevance",
+          "chunk_id": "5bf2cef05fde",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.939149560117302,
+          "rerank_score": 0.939149560117302
+        },
+        {
+          "id": "E3",
+          "content": "The first step examines the input request to identify its purpose and level of \nsophistication. The query is rephrased to a form accessible to search and \ncategorized as either detailed or brief depending on the amount of detail required. \nWhen dealing with more complicated queries, the query will be broken down into \nsmaller sub-queries that are independent of each other. This will minimize \nambiguity and better the relevance of the retrieved material to what the query \nreally requires. \n3.3  Retrieval Planning \nAs opposed to the conventional RAG systems, which adopt a predetermined \nretrieval strategy, the retrieval strategy at this stage is the one that identifies the \nquantity of passages to be retrieved depending on the complexity of the query. \nComplex queries are given more depth of retrieval and less complex queries utilize \nfewer passages so as not to add noise. The size of retrieval, k is dynamically chosen \nbetween 4 and 12. The planner can also choose the appropriate content modalities \ni.e. text, tables or figures based on the query nature. \n3.4  Document Retrieval \nStrictly speaking, the documents are broken down into chunks and stored in \ndifferent, modality-based, vector stores. The retrieval is done on Maximum \nMarginal Relevance (MMR) which balances both similarity and diversity to \nminimize redundancy in the retrieved set. The sub-queries are processed \nindividually, and the passages retrieved. The latter is useful in cases where the \nanswer requires content distributed in various sections of the document. \n3.5  Evidence Validation \nThe passages that are retrieved are judged separately in terms of relevancy. A score \nis given to each passage according to its similarity to the query, and any with a \nscore less than 0.65 is eliminated. When the rest set is not enough, the system will \nrevert to retrieval planning stage with feedback of adjusting the retrieval \nparameters. This prevents poor or irrelevant passages to get to the stage of \ngeneration. \n3.6  Context Refinement",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 3,
+          "section": "The first step examines the input request to identify its purpose and level of",
+          "chunk_id": "ac21e2e5e79f",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.5080645161290323,
+          "rerank_score": 0.5080645161290323
+        },
+        {
+          "id": "E4",
+          "content": "automated measures to be specifically used with retrieval-augmented generation \nsystems. These were the following metrics: \n\u2022 Answer Faithfulness - gauges the support of the answer that has been \ngenerated by the retrieved context. \n\u2022 Context Relevance \u2014 evaluates the relevance of passages that are retrieved \nto the query.",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 7,
+          "section": "Unknown",
+          "chunk_id": "a1cb35ba8ba3",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.4998699271592091,
+          "rerank_score": 0.4998699271592091
+        },
+        {
+          "id": "E5",
+          "content": "Larger-scale evaluation.  Assessing the system based on more significant \nbenchmarks and domain-specific datasets would give a more detailed analysis of \nthe performance under different conditions. \nDynamic thresholding.  Future research may investigate an adaptive adjustment of \nthe validation thresholds in accordance with the nature of queries or documents. \nlatency optimisation technique.  Response time could be improved by reducing the \nmodel calls or running the independent stages in parallel. \nAdditional document formats.  The system should be expanded to support other \ntypes of documents like scanned documents, spreadsheets, or presentation slides \nto increase the scope of application. \nThese guidelines give a route of enhancing the strength as well as scalability of \nthe proposed system. \n \nDeclaration \nThe authors of this paper created the architecture diagram that this paper presents. \nWe have received a license to use the images/data provided in the paper by \ncompetent persons. We shall be entirely liable in the event of any dispute in future. \n \nReferences \n1. Lewis P, Perez E, Piktus A, Petroni F, Karpukhin V, Goyal N, K\u00fcttler H, Lewis M, Yih W, \nRockt\u00e4schel T, Riedel S, Kiela D (2020) Retrieval-augmented generation for knowledge-\nintensive NLP tasks. Adv Neural Inf Process Syst 33:9459\u20139474  \nhttps://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-\nAbstract.html \n2. Karpukhin V, Oguz B, Min S, Lewis P, Wu L, Edunov S, Chen D, Yih W (2020) Dense \npassage retrieval for open-domain question answering. In: Proc EMNLP 2020, pp 6769\u2013\n6781  doi:10.18653/v1/2020.emnlp-main.550.  https://aclanthology.org/2020.emnlp-\nmain.550/ \n3. Izacard G, Grave E (2021) Leveraging passage retrieval with generative models for open \ndomain question answering. In: Proc EACL 2021, pp 874\u2013880  \ndoi:10.18653/v1/2021.eacl-main.74.  https://aclanthology.org/2021.eacl-main.74/ \n4. Maynez J, Narayan S, Bohnet B, McDonald R (2020) On faithfulness and factuality in",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 12,
+          "section": "These guidelines give a route of enhancing the strength as well as scalability of",
+          "chunk_id": "101f3f510b61",
+          "modality": "figure",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.4998699271592091,
+          "rerank_score": 0.4998699271592091
+        },
+        {
+          "id": "E6",
+          "content": "| System | Faithfulness (AF \u2191) | Halluc. Red. (HR \u2191) | Ctx Relevance (CR \u2191) | Resp. Acc. (RA \u2191) |\n| --- | --- | --- | --- | --- |\n|  |  |  |  |  |\n| Baseline RAG [1] | 0.61 | 0.58 | 0.64 | 0.63 |\n| AC-RAG (Ours) | 0.88 | 0.85 | 0.86 | 0.87 |",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 10,
+          "section": "Table",
+          "chunk_id": "f67590292091",
+          "modality": "table",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.49193548387096764,
+          "rerank_score": 0.49193548387096764
+        },
+        {
+          "id": "E7",
+          "content": "2021, pp 4812\u20134829  doi:10.18653/v1/2021.naacl-main.383.  \nhttps://aclanthology.org/2021.naacl-main.383/ \n7. Wang X, Wei J, Schuurmans D, Le QV, Chi EH, Narang S, Chowdhery A, Zhou D (2023) \nSelf-consistency improves chain of thought reasoning in language models. In: Proc ICLR \n2023  https://openreview.net/forum?id=1PL1NIMMrw \n8. Yao S, Zhao J, Yu D, Du N, Shafran I, Narasimhan K, Cao Y (2023) ReAct: synergizing \nreasoning and acting in language models. In: Proc ICLR 2023  \nhttps://openreview.net/forum?id=WE_vluYUL-X \n9. Shinn N, Cassano F, Gopinath A, Narasimhan K, Yao S (2023) Reflexion: language agents \nwith verbal reinforcement learning. Adv Neural Inf Process Syst 36:8634\u20138652  \nhttps://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd8886\n28510e90-Abstract-Conference.html \n10. Gao Y, Xiong Y, Gao X, Jia K, Pan J, Bi Y, Dai Y, Sun J, Wang M, Wang H (2023) \nRetrieval-augmented generation for large language models: a survey. arXiv:2312.10997  \ndoi:10.48550/arXiv.2312.10997.  https://arxiv.org/abs/2312.10997 \n11. Panda M (2025) Agentic RAG: redefining retrieval-augmented generation for adaptive \nintelligence. Int Res J Eng Technol (IRJET) 12(1):731\u2013738  \nhttps://www.irjet.net/archives/V12/i1/IRJET-V12I1112.pdf \n12. Es S, James J, Anke LE, Schockaert S (2024) RAGAS: automated evaluation of retrieval \naugmented generation. In: Proc EACL 2024 Syst Demonstrations, pp 150\u2013158  \ndoi:10.18653/v1/2024.eacl-demo.16.  https://aclanthology.org/2024.eacl-demo.16/",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 13,
+          "section": "Unknown",
+          "chunk_id": "cfd253ba7472",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.4842489919354838,
+          "rerank_score": 0.4842489919354838
+        },
+        {
+          "id": "E8",
+          "content": "More recent works have looked at agentic RAG architectures. The difference \nbetween retrieval-oriented and generation-oriented gains is pointed out in the \nsurveys like Gao et al. [10]. Modular agent-based systems like the one suggested \nby Panda [11] offer relaxed pipeline architecture but do not emphasize much on \nverification processes of generated responses. These are the areas of retrieval and \nreasoning, which are not considered in detail, even with earlier work, which has \nenhanced them significantly. Adaptive retrieval, structured validation, and \ncontrolled generation still have a limited presence in a single framework. AC-RAG \nis designed and constructed to place these components within a single pipeline. \n \n3  Proposed Methodology \nAC-RAG is a document-based question answering multi-agent pipeline. Instead \nof applying a single model to all, it divides the work into several distinct steps with \na particular role assigned to each one. The resulting modular design allows \ncontrolled recall, organization of validation and refinement of the produced \nresponses. \n3.1  System Overview \nThis system is implemented by using a series of steps and in each step, a query is \nprocessed because of the step that precedes it. The pipeline consists of some retry \nmechanisms that have predetermined limits so that it does not run forever. In case \nthe response that has been generated fails to comply with pre-set criteria, the \nsystem restarts at a previous stage with modified inputs. \nThe general one is query understanding, then retrieval planning, document \nretrieval, evidence validation, context refinement, answer generation, self-\nreflection. \nProblem Formulation.  Given a collection of documents D and a query q, the \ngoal is to produce an answer a in a way that satisfies the following: \na = argmax P(a | q, R(q, D)) \nor R(q, D) is the evidence that was retrieved. Moreover, the system has a \nfaithfulness restrictive element: \nFaith(a, R(q, D)) \u2265 \u03c4 \nwhere \u03c4 is a minimum threshold that is imposed on numerous evaluation",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\ac_rag_paper.pdf",
+          "page": 2,
+          "section": "3  Proposed Methodology",
+          "chunk_id": "80171d4f06bf",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.4842489919354838,
+          "rerank_score": 0.4842489919354838
+        }
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "text": "AC-RAG incorporates adaptive retrieval strategies.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C2",
+          "text": "The retrieval planner in AC-RAG can dynamically choose the number of passages to retrieve based on the complexity of the query.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C3",
+          "text": "The RAG (2020) system uses a predetermined retrieval strategy.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R2"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C4",
+          "text": "The RAG (2020) system does not have adaptability in its retrieval strategy.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R2"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C5",
+          "text": "AC-RAG allows for dynamic selection of the number of passages to retrieve, while RAG (2020) does not.",
+          "claim_type": "comparative",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C6",
+          "text": "AC-RAG's retrieval strategy is adaptive, whereas RAG (2020) has a fixed strategy.",
+          "claim_type": "comparative",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citation_ids": []
+        }
+      ],
+      "verifications": [
+        {
+          "claim_id": "C1",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E8"
+          ],
+          "reason": "The evidence states that AC-RAG is designed to include adaptive retrieval strategies."
+        },
+        {
+          "claim_id": "C2",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E3"
+          ],
+          "reason": "The evidence confirms that the retrieval planner in AC-RAG dynamically chooses the number of passages based on query complexity."
+        },
+        {
+          "claim_id": "C3",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E3"
+          ],
+          "reason": "The evidence indicates that the RAG (2020) system adopts a predetermined retrieval strategy."
+        },
+        {
+          "claim_id": "C4",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence confirms that RAG (2020) does not have adaptability in its retrieval strategy."
+        },
+        {
+          "claim_id": "C5",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E3",
+            "E1"
+          ],
+          "reason": "The evidence supports that AC-RAG allows dynamic selection of passages while RAG (2020) does not."
+        },
+        {
+          "claim_id": "C6",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "reason": "The evidence confirms that AC-RAG's retrieval strategy is adaptive, whereas RAG (2020) has a fixed strategy."
+        }
+      ],
+      "contradictions": [],
+      "confidence_summary": {
+        "coverage_score": 0.7657,
+        "claim_support_ratio": 1.0,
+        "evidence_quality": 0.96,
+        "contradiction_ratio": 0.0,
+        "final_confidence": 0.8983
+      }
+    },
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": 0.7733
+  },
+  {
+    "id": 86,
+    "config": "critic_relaxed",
+    "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+    "reference_answer": "All eight.",
+    "generated_answer": "I'm sorry, I don't know about that. My knowledge is limited to the documents in my knowledge base. Please ask me something related to those topics.",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 1,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "f67590292091",
+      "2182be96e068",
+      "fcb143227c6e",
+      "a67b3038617c"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 6.738,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0986,
+      "completeness": 0.2,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0597
+    },
+    "token_usage": {
+      "total_tokens": 1452,
+      "prompt_tokens": 1304,
+      "completion_tokens": 148,
+      "total_cost_usd": 0.000284,
+      "llm_calls": 2
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "rewritten_query": "According to Table 1, how many of the eight architectural dimensions are supported by AC-RAG?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup from a specific table.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "table",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.6,
+          "dense_weight": 0.4
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions are supported by AC-RAG?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "table",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1,
+          "total_coverage": 0.4728,
+          "coverage_improvement": null,
+          "validation_passed": false,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions are supported by AC-RAG?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "table",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1,
+          "total_coverage": 0.4728,
+          "coverage_improvement": 0.0,
+          "validation_passed": false,
+          "coverage_stagnant": true,
+          "missing_req_ids": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the number of architectural dimensions supported by AC-RAG as listed in Table 1.",
+        "requirement_type": "numeric",
+        "priority": "critical",
+        "keywords": [
+          "AC-RAG",
+          "architectural dimensions",
+          "Table 1"
+        ],
+        "expected_modality": "table",
+        "status": "SUPPORTED",
+        "support_score": 0.4728,
+        "supporting_evidence_ids": [
+          "f67590292091",
+          "2182be96e068",
+          "fcb143227c6e",
+          "a67b3038617c"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.4728,
+        "supporting_evidence_ids": [
+          "f67590292091",
+          "2182be96e068",
+          "fcb143227c6e",
+          "a67b3038617c"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": "coverage_stagnant",
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 2,
+    "repair_attempts": 0,
+    "total_control_steps": 1,
+    "claims": null,
+    "claim_verifications": null,
+    "contradictions": null,
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "table",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.6,
+      "dense_weight": 0.4
+    },
+    "total_coverage": 0.4728
+  },
+  {
+    "id": 106,
+    "config": "critic_relaxed",
+    "query": "What exact value is given as the evidence threshold?",
+    "reference_answer": "0.65.",
+    "generated_answer": "I'm sorry, I don't know about that. My knowledge is limited to the documents in my knowledge base. Please ask me something related to those topics.",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 1,
+    "docs_retrieved": 6,
+    "docs_after_validation": 6,
+    "retrieved_chunk_ids": [
+      "fcb143227c6e",
+      "95acc3daee82",
+      "279fe3697fbf",
+      "c49fb544e05a",
+      "ac21e2e5e79f",
+      "f0fa27318cb1"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 6.541,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0838,
+      "completeness": 0.2,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0568
+    },
+    "token_usage": {
+      "total_tokens": 1408,
+      "prompt_tokens": 1285,
+      "completion_tokens": 123,
+      "total_cost_usd": 0.000267,
+      "llm_calls": 2
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What exact value is given as the evidence threshold?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What exact value is given as the evidence threshold?",
+          "rewritten_query": "What is the exact value of the evidence threshold?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "This query requires a single fact lookup regarding the evidence threshold value.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.6,
+          "dense_weight": 0.4
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the exact value of the evidence threshold?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1,
+          "total_coverage": 0.3798,
+          "coverage_improvement": null,
+          "validation_passed": false,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the exact value of the evidence threshold?",
+          "k": 6,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 6
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 6,
+          "requirements_in": 1,
+          "total_coverage": 0.3797,
+          "coverage_improvement": -0.0001,
+          "validation_passed": false,
+          "coverage_stagnant": true,
+          "missing_req_ids": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Exact value of the evidence threshold",
+        "requirement_type": "value",
+        "priority": "critical",
+        "keywords": [
+          "evidence threshold",
+          "exact value"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.3797,
+        "supporting_evidence_ids": [
+          "fcb143227c6e",
+          "95acc3daee82",
+          "279fe3697fbf",
+          "c49fb544e05a",
+          "ac21e2e5e79f"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.3797,
+        "supporting_evidence_ids": [
+          "fcb143227c6e",
+          "95acc3daee82",
+          "279fe3697fbf",
+          "c49fb544e05a",
+          "ac21e2e5e79f"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": "coverage_stagnant",
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 2,
+    "repair_attempts": 0,
+    "total_control_steps": 1,
+    "claims": null,
+    "claim_verifications": null,
+    "contradictions": null,
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "bm25",
+      "lexical_weight": 0.6,
+      "dense_weight": 0.4
+    },
+    "total_coverage": 0.3797
+  },
+  {
+    "id": 121,
+    "config": "critic_relaxed",
+    "query": "What was AC-RAG's production latency after deployment in a real-world application?",
+    "reference_answer": "Insufficient evidence in the document; no production deployment latency is reported.",
+    "generated_answer": "I'm sorry, I don't know about that. My knowledge is limited to the documents in my knowledge base. Please ask me something related to those topics.",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 1,
+    "docs_retrieved": 6,
+    "docs_after_validation": 6,
+    "retrieved_chunk_ids": [
+      "ac21e2e5e79f",
+      "101f3f510b61",
+      "b43527759d1d",
+      "95acc3daee82",
+      "369ae77ffda8",
+      "c49fb544e05a"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 6.511,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0524,
+      "completeness": 0.2,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.1026,
+      "composite": 0.071
+    },
+    "token_usage": {
+      "total_tokens": 1442,
+      "prompt_tokens": 1299,
+      "completion_tokens": 143,
+      "total_cost_usd": 0.000281,
+      "llm_calls": 2
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What was AC-RAG's production latency after deployment in a real-world application?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What was AC-RAG's production latency after deployment in a real-world application?",
+          "rewritten_query": "What was the production latency of AC-RAG after its deployment in a real-world application?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "This query requires a single fact lookup regarding the production latency of AC-RAG.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.6,
+          "dense_weight": 0.4
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What was the production latency of AC-RAG after its deployment in a real-world application?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1,
+          "total_coverage": 0.3786,
+          "coverage_improvement": null,
+          "validation_passed": false,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What was the production latency of AC-RAG after its deployment in a real-world application?",
+          "k": 6,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 6
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 6,
+          "requirements_in": 1,
+          "total_coverage": 0.417,
+          "coverage_improvement": 0.0384,
+          "validation_passed": false,
+          "coverage_stagnant": true,
+          "missing_req_ids": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Production latency metrics of AC-RAG after deployment",
+        "requirement_type": "value",
+        "priority": "critical",
+        "keywords": [
+          "AC-RAG",
+          "production latency",
+          "deployment",
+          "real-world application"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.417,
+        "supporting_evidence_ids": [
+          "ac21e2e5e79f",
+          "101f3f510b61",
+          "b43527759d1d",
+          "95acc3daee82",
+          "369ae77ffda8",
+          "c49fb544e05a"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.417,
+        "supporting_evidence_ids": [
+          "ac21e2e5e79f",
+          "101f3f510b61",
+          "b43527759d1d",
+          "95acc3daee82",
+          "369ae77ffda8",
+          "c49fb544e05a"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": "coverage_stagnant",
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 2,
+    "repair_attempts": 0,
+    "total_control_steps": 1,
+    "claims": null,
+    "claim_verifications": null,
+    "contradictions": null,
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "bm25",
+      "lexical_weight": 0.6,
+      "dense_weight": 0.4
+    },
+    "total_coverage": 0.417
+  }
+]

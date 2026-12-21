@@ -1,0 +1,177 @@
+[
+  {
+    "id": 86,
+    "config": "full",
+    "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+    "reference_answer": "All eight.",
+    "generated_answer": "AC-RAG supports all eight architectural dimensions as indicated in Table 1, where it is marked with a check (\u2713) for each dimension: Dense Retrieval, Adaptive Retrieval, Multi-Agent, Evidence Validation, Context Refinement, Self-Reflection, Feed-back, and No Fine-tune .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "f67590292091",
+      "2182be96e068",
+      "fcb143227c6e",
+      "a67b3038617c"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 13.605,
+    "metrics": {
+      "faithfulness": 0.6419,
+      "answer_relevance": 0.7695,
+      "completeness": 1.0,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.0952,
+      "composite": 0.5513
+    },
+    "token_usage": {
+      "total_tokens": 9273,
+      "prompt_tokens": 8702,
+      "completion_tokens": 571,
+      "total_cost_usd": 0.001158,
+      "llm_calls": 7
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "rewritten_query": "According to Table 1, how many of the eight architectural dimensions are supported by AC-RAG?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup from a specific table.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "table",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.6,
+          "dense_weight": 0.4
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions are supported by AC-RAG?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "table",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1,
+          "total_coverage": 0.4728,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "docs_after_dedup": 4,
+          "docs_final": 4,
+          "context_chars": 2344,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "context_chars": 2344,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 272,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 269,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 4,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "passed": true,
+          "confidence": 0.7891,
+          "retry_reason": null
+        }
+      }
+    ]
+  }
+]

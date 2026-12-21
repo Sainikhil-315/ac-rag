@@ -1,0 +1,48 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+1,low_k,What are the two main failures of traditional RAG systems mentioned in the paper?,factual,0.3,0,4,4,True,15.502,,0.002012,6,0.66,0.7734,1.0,0.5,0.1905,0.6248,5,5,5,5,5,5.0
+2,low_k,What is AC-RAG?,factual,0.0,0,4,4,True,16.905,,0.001898,6,0.6176,0.7058,1.0,0.5,0.2435,0.6134,5,5,5,5,5,5.0
+3,low_k,What evaluation framework was used in the experiments?,factual,0.3,0,4,4,True,11.163,,0.001385,6,0.6266,0.4635,0.8,0.25,0.1,0.448,5,5,5,5,5,5.0
+4,low_k,Does AC-RAG require model fine-tuning?,factual,0.3,0,4,4,True,7.63,,0.000849,3,0.2601,0.1314,0.2,0.0,0.0,0.1183,,,,,,
+5,low_k,What types of documents does AC-RAG support?,factual,0.3,0,4,4,True,12.45,,0.001564,6,0.4727,0.7793,0.6,0.5,0.6667,0.6037,5,5,5,5,5,5.0
+6,low_k,What method is used for document retrieval?,factual,0.2,0,4,4,True,11.424,,0.00145,6,0.5094,0.6679,0.4,0.5,0.5333,0.5221,5,5,5,5,5,5.0
+7,low_k,What is the retrieval range (k)?,factual,0.3,0,4,4,True,10.275,,0.001205,6,0.3776,0.8246,0.4,0.5,0.2857,0.4776,5,5,5,5,5,5.0
+8,low_k,What similarity threshold is used in evidence validation?,factual,0.3,2,4,4,False,36.116,Max retries exhausted without a passing answer.,0.004164,18,0.3689,0.7919,0.8,0.25,0.16,0.4742,5,5,5,5,5,5.0
+9,low_k,What are the main stages in AC-RAG pipeline?,factual,0.3,0,4,4,True,16.083,,0.002346,6,0.3268,0.7072,1.0,0.25,0.24,0.5048,5,5,5,5,5,5.0
+10,low_k,What is the purpose of the query understanding stage?,factual,0.3,0,4,4,True,12.089,,0.001559,6,0.5165,0.8253,1.0,0.75,0.3385,0.6861,5,5,5,5,5,5.0
+11,low_k,How does AC-RAG adjust retrieval depth?,analytical,0.4,0,4,4,True,15.107,,0.001778,6,0.4993,0.7866,1.0,0.25,0.3014,0.5675,5,5,5,5,5,5.0
+12,low_k,Why is evidence validation important in AC-RAG?,analytical,0.4,0,4,4,True,15.177,,0.001809,6,0.621,0.8113,0.8,0.5,0.1081,0.5681,5,5,5,5,5,5.0
+13,low_k,What happens if insufficient valid passages remain after validation?,factual,0.4,0,4,4,True,13.882,,0.001874,6,0.5603,0.7298,0.8,0.5,0.2979,0.5776,5,5,5,5,5,5.0
+14,low_k,How does context refinement improve performance?,analytical,0.4,0,4,4,True,16.186,,0.002105,6,0.5508,0.6396,0.8,0.5,0.1042,0.5189,5,5,5,5,5,5.0
+15,low_k,What is the role of self-reflection in AC-RAG?,,,0,0,0,,85.447,"Recursion limit of 50 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT",,,,,,,,,,,,,,
+16,low_k,What are the five evaluation dimensions in self-reflection?,factual,0.0,0,4,4,True,12.691,,0.00169,6,0.424,0.7747,0.4,0.25,0.6667,0.5031,5,5,5,5,5,5.0
+17,low_k,What is the acceptance threshold in self-reflection?,factual,0.3,0,4,4,True,10.566,,0.001409,6,0.3372,0.7561,0.2,0.25,0.4,0.3887,5,5,5,5,5,5.0
+18,low_k,What happens when content-related issues are detected in self-reflection?,analytical,0.4,0,4,4,True,13.625,,0.001901,6,0.36,0.7596,0.6,0.25,0.2979,0.4535,5,5,5,5,5,5.0
+19,low_k,What happens when formatting issues are detected?,factual,0.4,2,4,4,,11.263,Max retries exhausted without a passing answer.,0.000244,1,0.0,0.1347,0.2,0.0,0.1111,0.0892,,,,,,
+20,low_k,What is the maximum number of retries allowed?,factual,0.3,2,4,4,,8.475,Max retries exhausted without a passing answer.,0.000204,1,0.0,0.1279,0.2,0.0,0.0,0.0656,,,,,,
+21,low_k,How are documents stored in the vector database?,factual,0.3,0,4,4,True,12.861,,0.00167,6,0.675,0.7196,0.8,0.5,0.2162,0.5822,5,5,5,5,5,5.0
+22,low_k,What chunk size is used for document preprocessing?,factual,0.3,0,4,4,True,9.534,,0.001447,6,0.4403,0.8745,0.6,0.5,0.3333,0.5496,5,5,5,5,5,5.0
+23,low_k,What chunk overlap is used?,factual,0.3,0,4,4,True,11.549,,0.001318,6,0.4077,0.8077,0.4,0.5,0.4444,0.512,5,5,5,5,5,5.0
+24,low_k,Which vector database is used?,factual,0.3,0,4,4,True,9.613,,0.001511,6,0.4738,0.6593,1.0,0.5,0.2857,0.5838,5,5,5,5,5,5.0
+25,low_k,Which embedding model is used?,factual,0.3,0,4,4,True,9.076,,0.001278,6,0.458,0.7436,0.6,0.25,0.6154,0.5334,5,5,5,5,5,5.0
+26,low_k,Which model is used for answer generation?,factual,0.3,0,4,4,True,11.045,,0.001617,6,0.551,0.788,0.6,0.25,0.0,0.4378,5,4,5,5,5,4.8
+27,low_k,Which model is used for the critic?,factual,0.3,0,4,4,True,9.815,,0.001555,6,0.4233,0.757,0.4,0.25,0.3636,0.4388,5,5,5,5,5,5.0
+28,low_k,What types of queries were used in evaluation?,factual,0.3,0,4,4,True,13.936,,0.001701,6,0.5766,0.6277,1.0,0.25,0.1887,0.5286,5,5,5,5,5,5.0
+29,low_k,How many QA pairs were used in evaluation?,factual,0.3,0,4,4,True,10.447,,0.001208,6,0.3994,0.6038,1.0,0.25,0.5,0.5506,5,5,5,5,5,5.0
+30,low_k,What is context recall?,factual,0.0,0,4,4,True,6.812,,0.000611,3,0.2488,0.1149,0.2,0.0,0.1818,0.1491,,,,,,
+31,low_k,How did AC-RAG perform compared to baseline RAG in faithfulness?,comparative,0.4,0,4,4,True,15.093,,0.001827,6,0.7147,0.8679,0.8,0.5,0.3636,0.6492,5,5,5,5,5,5.0
+32,low_k,How did hallucination reduction improve?,analytical,0.4,0,4,4,True,15.511,,0.001775,6,0.6905,0.6498,0.8,0.25,0.3333,0.5447,5,5,5,5,5,5.0
+33,low_k,What was the improvement in context relevance?,factual,0.4,0,4,4,True,9.591,,0.000773,3,0.2909,0.1197,0.2,0.0,0.1111,0.1443,,,,,,
+34,low_k,What was the response accuracy of AC-RAG?,factual,0.3,0,4,4,True,8.578,,0.000643,3,0.2601,0.1479,0.2,0.0,0.0,0.1216,,,,,,
+35,low_k,Which component contributed most to performance improvement?,factual,0.3,2,4,4,False,52.928,Max retries exhausted without a passing answer.,0.004364,18,0.585,0.6038,0.8,0.25,0.1379,0.4753,5,5,5,5,5,5.0
+36,low_k,What happens when self-reflection is removed?,analytical,0.4,0,4,4,True,18.62,,0.001833,6,0.5726,0.608,0.4,0.25,0.2333,0.4128,5,5,5,5,5,5.0
+37,low_k,What is the limitation of the evaluation dataset?,factual,0.3,0,4,4,True,11.316,,0.00139,6,0.5613,0.671,0.8,0.25,0.0889,0.4742,5,5,5,5,5,5.0
+38,low_k,What is a limitation of RAGAS metrics?,factual,0.3,0,4,4,True,13.103,,0.001637,6,0.4982,0.8038,0.8,0.25,0.1587,0.5021,5,4,5,5,5,4.8
+39,low_k,What is the trade-off of multi-agent design?,analytical,0.4,0,4,4,True,10.985,,0.000967,3,0.267,0.0734,0.2,0.0,0.0952,0.1271,,,,,,
+40,low_k,What is the main conclusion of the paper?,summarization,0.3,0,4,4,True,14.828,,0.001746,6,0.5673,0.422,0.8,0.25,0.1154,0.4309,5,5,5,5,5,5.0
+41,low_k,How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?,comparative,0.6,2,4,4,False,66.401,Max retries exhausted without a passing answer.,0.006447,18,0.6375,0.7798,0.8,0.5,0.5424,0.6519,4,4,5,5,5,4.6
+42,low_k,"Which prior system in the comparison table also implements a self-reflection mechanism, and how does it differ from AC-R",comparative,0.6,2,4,4,False,52.284,Max retries exhausted without a passing answer.,0.005705,18,0.5731,0.8084,1.0,0.5,0.3725,0.6508,3,4,5,5,4,4.2
+43,low_k,"Do DPR (2020) and FiD (2021) support any capabilities beyond dense retrieval, according to the comparison table?",comparative,0.4,0,4,4,True,19.255,,0.002225,6,0.4476,0.8555,1.0,0.25,0.3441,0.5794,5,5,5,5,5,5.0
+44,low_k,Summarize the limitations of AC-RAG discussed in the paper.,summarization,0.4,0,4,4,True,15.736,,0.002253,6,0.473,0.7112,0.8,0.25,0.3399,0.5148,5,5,5,5,5,5.0
+45,low_k,Summarize how context relevance changed with AC-RAG's adaptive retrieval strategy.,summarization,0.4,0,4,4,True,17.303,,0.002093,6,0.6338,0.8049,1.0,0.25,0.4421,0.6262,5,5,5,5,5,5.0
+46,low_k,How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?,comparative,0.4,1,4,4,True,36.773,,0.004569,12,0.5481,0.8571,0.8,0.25,0.3385,0.5587,5,5,5,5,5,5.0

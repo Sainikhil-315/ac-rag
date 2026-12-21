@@ -1,0 +1,6 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+131,baseline_rag,"How is the final output of multi-head attention computed from the h parallel attention heads, in terms of concatenation ",analytical,0.4,0,4,4,,15.764,,0.001547,5,0.6678,0.8443,1.0,0.25,0.2941,0.6112
+132,baseline_rag,"How does the maximum path length between any two positions differ across self-attention, recurrent, and convolutional la",comparative,0.7,0,4,4,,19.912,,0.002221,5,0.5686,0.8443,1.0,0.5,0.3069,0.644
+133,baseline_rag,"Where is residual dropout applied during training of the Transformer, beyond just within each sub-layer's output?",factual,0.4,0,4,4,,12.927,,0.001885,5,0.4077,0.7532,1.0,0.25,0.4944,0.5811
+134,baseline_rag,"In the encoder-decoder attention sub-layer, where do the queries, keys, and values come from, and how does this differ f",comparative,0.6,0,6,6,,14.305,,0.002263,5,0.4963,0.8794,1.0,0.1667,0.6833,0.6451
+135,baseline_rag,"What two sub-layers make up each layer of the encoder, and how are they each wrapped with residual connections and norma",analytical,0.6,0,5,5,,13.27,,0.001658,5,0.4491,0.754,1.0,0.4,0.4906,0.6187

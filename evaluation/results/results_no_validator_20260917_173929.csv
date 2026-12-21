@@ -1,0 +1,151 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+1,no_validator,What are the two main failures of traditional RAG systems identified in the paper?,factual,0.3,0,4,4,True,17.727,,0.002233,7,0.5836,0.7687,1.0,0.25,0.3636,0.5932,5,5,5,5,5,5.0
+2,no_validator,What does AC-RAG stand for in the paper?,factual,0.2,0,4,4,True,9.234,,0.002116,7,0.6194,0.6847,1.0,0.25,0.3333,0.5775,5,5,5,5,5,5.0
+3,no_validator,What kind of system is AC-RAG?,factual,0.3,0,4,4,True,13.594,,0.001891,7,0.5962,0.6531,1.0,0.5,0.0571,0.5613,5,5,5,5,4,4.8
+4,no_validator,What evaluation framework is used in the experiments?,factual,0.3,0,4,4,True,8.159,,0.001668,7,0.5123,0.7304,0.4,0.25,0.1667,0.4119,5,5,5,5,5,5.0
+5,no_validator,What are the three document modalities explicitly supported by the system?,factual,0.3,0,4,4,True,9.467,,0.001606,7,0.3068,0.8172,1.0,0.25,0.4444,0.5637,5,5,5,5,5,5.0
+6,no_validator,What framework handles agent coordination and conditional routing?,factual,0.3,0,4,4,True,8.47,,0.001778,7,0.4523,0.7804,0.4,0.25,0.1538,0.4073,5,5,5,5,5,5.0
+7,no_validator,What vector storage system is described in the paper's experimental setup?,factual,0.3,0,4,4,True,7.736,,0.00177,7,0.4513,0.8073,1.0,0.25,0.1429,0.5303,5,5,5,5,5,5.0
+8,no_validator,What embedding model is listed in the experimental setup?,factual,0.3,0,4,4,True,9.369,,0.001646,7,0.3609,0.8034,1.0,0.25,0.4211,0.5671,5,5,5,5,5,5.0
+9,no_validator,What language model is listed for query understanding and answer generation?,factual,0.3,0,4,4,True,9.352,,0.00176,7,0.4994,0.7798,0.4,0.25,0.2667,0.4392,5,5,5,5,5,5.0
+10,no_validator,What model is listed for self-reflection?,factual,0.3,0,4,4,True,9.585,,0.001801,7,0.3871,0.7163,0.6,0.25,0.16,0.4227,5,5,5,5,5,5.0
+11,no_validator,What is the chunk size used in the experimental parameters?,factual,0.3,0,4,4,True,8.022,,0.001757,7,0.4878,0.8465,1.0,0.5,0.3077,0.6284,5,5,5,5,5,5.0
+12,no_validator,What is the chunk overlap?,factual,0.3,0,4,4,True,7.897,,0.001591,7,0.3437,0.7929,0.4,0.5,0.5,0.5073,5,5,5,5,5,5.0
+13,no_validator,What retrieval range is used for k?,factual,0.3,0,4,4,True,7.483,,0.001438,7,0.3558,0.7983,0.4,0.5,0.4286,0.4965,5,5,5,5,5,5.0
+14,no_validator,What evidence threshold is listed in the experimental parameters?,factual,0.3,0,4,4,True,7.596,,0.001509,7,0.3365,0.844,1.0,0.25,0.3077,0.5476,5,5,5,5,5,5.0
+15,no_validator,What self-reflection threshold is used?,factual,0.3,0,4,4,True,7.766,,0.001489,7,0.3431,0.7809,0.4,0.25,0.5714,0.4691,5,5,5,5,5,5.0
+16,no_validator,How many max retrieval retries are listed in the paper?,factual,0.3,0,4,4,True,8.577,,0.001893,7,0.3496,0.6132,1.0,0.25,0.0,0.4426,5,5,5,5,5,5.0
+17,no_validator,How many max reflection retries are listed in the paper?,factual,0.3,0,4,4,True,4.72,,0.000793,4,0.267,0.1395,0.2,0.0,0.0,0.1213,,,,,,
+18,no_validator,What retrieval method is used to balance similarity and diversity?,factual,0.3,0,4,4,True,8.384,,0.001537,7,0.4349,0.7613,0.8,0.25,0.4444,0.5381,5,5,5,5,5,5.0
+19,no_validator,What does the query understanding stage identify?,factual,0.3,0,4,4,True,10.686,,0.001977,7,0.4826,0.7101,1.0,0.25,0.3111,0.5508,5,5,5,5,5,5.0
+20,no_validator,What does the retrieval planner determine?,factual,0.3,0,4,4,True,9.529,,0.001872,7,0.5527,0.6385,0.8,0.25,0.2154,0.4913,5,5,5,5,5,5.0
+21,no_validator,What does the evidence validation stage do?,factual,0.3,0,4,4,True,10.698,,0.001899,7,0.5534,0.5818,1.0,0.25,0.125,0.502,5,5,5,5,5,5.0
+22,no_validator,What does context refinement do?,factual,0.3,0,4,4,True,9.841,,0.001511,7,0.5145,0.6389,0.8,0.25,0.3125,0.5032,5,5,5,5,5,5.0
+23,no_validator,What is the main purpose of answer generation?,factual,0.3,0,4,4,True,12.737,,0.002078,7,0.5714,0.7836,1.0,0.25,0.0899,0.539,5,5,5,5,5,5.0
+24,no_validator,Which five dimensions are used by self-reflection?,factual,0.3,0,4,4,True,4.947,,0.000866,4,0.2982,0.0873,0.2,0.0,0.0,0.1171,,,,,,
+25,no_validator,When is a generated response accepted by the self-reflection stage?,factual,0.3,0,4,4,True,10.226,,0.002093,7,0.429,0.6981,0.8,0.25,0.3478,0.505,5,5,5,5,5,5.0
+26,no_validator,What happens when a content-related response failure is detected?,factual,0.3,0,4,4,True,13.043,,0.002287,7,0.3337,0.6522,0.8,0.25,0.2529,0.4578,5,5,5,5,5,5.0
+27,no_validator,What happens when a format-related failure is detected?,factual,0.4,0,6,6,True,9.03,,0.002243,7,0.245,0.6157,0.4,0.1667,0.4167,0.3688,5,5,5,5,5,5.0
+28,no_validator,Why are retry limits included?,analytical,0.4,0,8,8,True,11.631,,0.002299,7,0.3637,0.6197,0.8,0.125,0.1404,0.4098,5,5,5,5,5,5.0
+29,no_validator,How many question-answer pairs does the paper say were selected for evaluation?,factual,0.3,0,4,4,True,8.037,,0.001921,7,0.4509,0.8285,1.0,0.25,0.4,0.5859,5,5,5,5,5,5.0
+30,no_validator,What three broad question types does the paper describe in its original evaluation?,factual,0.3,0,4,4,True,11.735,,0.002171,7,0.507,0.7082,1.0,0.25,0.2308,0.5392,5,5,5,5,5,5.0
+31,no_validator,Why does AC-RAG vary retrieval depth instead of using one fixed number of passages for every query?,analytical,0.4,0,8,8,True,12.629,,0.002666,7,0.5759,0.807,0.8,0.125,0.1684,0.4953,5,5,5,5,5,5.0
+32,no_validator,How does query complexity influence retrieval in AC-RAG?,analytical,0.4,0,8,8,True,11.65,,0.002673,7,0.5011,0.8436,0.8,0.125,0.1194,0.4778,5,5,5,5,5,5.0
+33,no_validator,How does the retrieval planner use content modality?,analytical,0.4,0,8,8,False,134.154,Max retries exhausted without a passing answer.,0.021595,92,0.7838,0.7416,0.8,0.25,0.0833,0.5317,5,5,5,5,5,5.0
+34,no_validator,Why can breaking a complex query into sub-queries improve retrieval?,analytical,0.4,0,8,8,True,11.978,,0.002412,7,0.4422,0.8271,0.8,0.125,0.1875,0.4764,5,5,5,5,5,5.0
+35,no_validator,How does MMR support the document retrieval stage?,analytical,0.4,0,8,8,True,10.239,,0.002139,7,0.5123,0.6104,0.8,0.25,0.3333,0.5012,5,5,5,5,5,5.0
+36,no_validator,What happens if evidence validation leaves too little evidence?,analytical,0.4,0,8,8,True,10.089,,0.002122,7,0.5033,0.6698,0.6,0.125,0.3462,0.4489,5,5,5,5,5,5.0
+37,no_validator,Why is evidence validation placed before context refinement?,analytical,0.4,0,8,8,True,12.898,,0.002648,7,0.5643,0.7573,1.0,0.125,0.2075,0.5308,5,5,5,5,5,5.0
+38,no_validator,How does context refinement prepare evidence for generation?,analytical,0.4,0,8,8,True,5.729,,0.001016,4,0.2982,0.1841,0.2,0.0,0.0667,0.1498,,,,,,
+39,no_validator,How is answer generation constrained by the evidence?,analytical,0.4,0,8,8,True,14.845,,0.002528,7,0.5845,0.7145,1.0,0.375,0.1417,0.5631,5,5,5,5,5,5.0
+40,no_validator,How does self-reflection influence whether an answer reaches the user?,analytical,0.4,0,8,8,True,13.67,,0.002755,7,0.4632,0.8108,1.0,0.25,0.1101,0.5268,4,4,5,5,4,4.4
+41,no_validator,What two different recovery paths are described after self-reflection?,factual,0.4,0,6,6,True,9.897,,0.00264,7,0.3898,0.6837,1.0,0.1667,0.3226,0.5126,5,5,5,5,5,5.0
+42,no_validator,Why does the paper describe the architecture as modular?,analytical,0.4,0,8,8,True,10.772,,0.002276,7,0.4683,0.762,0.8,0.125,0.0952,0.4501,5,5,5,5,5,5.0
+43,no_validator,How does the shared LangGraph state support the pipeline?,analytical,0.4,0,8,8,True,12.331,,0.002462,7,0.4395,0.7914,0.8,0.125,0.2319,0.4776,5,5,5,5,5,5.0
+44,no_validator,Why can modality-specific stores help table and figure questions?,analytical,0.4,0,1,1,True,4.562,,0.000469,3,0.1512,0.1855,0.2,0.0,0.1379,0.1349,,,,,,
+45,no_validator,How are figures made searchable in the described system?,factual,0.3,0,4,4,True,12.839,,0.002163,7,0.4301,0.6924,1.0,0.5,0.2151,0.5675,5,5,5,5,5,5.0
+46,no_validator,Why does fixed-depth retrieval create a trade-off for simple and complex questions?,analytical,0.4,0,8,8,True,13.036,,0.002337,7,0.483,0.8022,1.0,0.25,0.0661,0.5203,5,5,5,5,4,4.8
+47,no_validator,How does AC-RAG attempt to reduce unsupported statements?,analytical,0.4,0,8,8,True,13.826,,0.002797,7,0.44,0.7384,1.0,0.375,0.1667,0.544,5,5,5,5,5,5.0
+48,no_validator,How does the system use feedback after a failed content evaluation?,analytical,0.4,0,8,8,True,13.223,,0.00271,7,0.5211,0.7389,0.8,0.25,0.125,0.487,5,5,5,5,5,5.0
+49,no_validator,Why is the underlying language model not changed as part of the claimed method?,analytical,0.4,0,8,8,True,11.113,,0.002188,7,0.5525,0.6713,0.8,0.25,0.1818,0.4911,5,5,5,5,5,5.0
+50,no_validator,How do the query-understanding and retrieval-planning stages work together?,analytical,0.4,0,8,8,True,17.838,,0.002596,7,0.5162,0.7926,1.0,0.25,0.1307,0.5379,5,5,5,5,5,5.0
+51,no_validator,"How do retrieval, validation, and refinement form a sequential evidence-control process?",analytical,0.4,0,8,8,True,22.664,,0.002839,7,0.481,0.7038,1.0,0.5,0.0851,0.554,5,5,5,5,4,4.8
+52,no_validator,Why is the multi-agent design relevant to adaptive retrieval?,analytical,0.4,0,8,8,True,16.012,,0.002566,7,0.6442,0.8238,1.0,0.5,0.1368,0.621,5,5,5,5,5,5.0
+53,no_validator,How does the retry mechanism preserve bounded execution?,analytical,0.4,0,8,8,True,12.273,,0.002385,7,0.3048,0.7432,0.8,0.25,0.2,0.4596,5,5,5,5,5,5.0
+54,no_validator,What is the relationship between retrieval depth and context noise in the paper's motivation?,analytical,0.4,0,8,8,True,14.384,,0.002709,7,0.475,0.7554,0.8,0.25,0.1129,0.4787,5,5,5,5,5,5.0
+55,no_validator,Why can analytical questions require several sections of a document?,analytical,0.4,0,8,8,True,13.787,,0.002313,7,0.443,0.8532,0.8,0.125,0.1562,0.4755,5,5,5,5,5,5.0
+56,no_validator,How does the system handle information distributed across multiple document sections?,analytical,0.4,0,8,8,True,12.824,,0.002828,7,0.5017,0.7055,0.8,0.25,0.1127,0.474,4,4,5,5,5,4.6
+57,no_validator,Why is post-generation checking important according to the paper?,analytical,0.4,0,8,8,True,23.448,,0.004156,12,0.5308,0.6964,1.0,0.375,0.1616,0.5528,5,5,5,5,5,5.0
+58,no_validator,How does the paper connect evidence validation with hallucination reduction?,analytical,0.4,0,8,8,True,12.506,,0.002602,7,0.5914,0.7592,1.0,0.125,0.1239,0.5199,5,5,5,5,5,5.0
+59,no_validator,Why does the system need both retrieval control and answer verification?,analytical,0.4,0,8,8,True,14.415,,0.002427,7,0.4879,0.7373,1.0,0.25,0.2202,0.5391,5,5,5,5,4,4.8
+60,no_validator,What is the overall evidence flow from a user query to a final answer?,analytical,0.4,0,8,8,True,17.041,,0.003389,7,0.3658,0.7082,1.0,0.375,0.1395,0.5177,5,5,5,5,4,4.8
+61,no_validator,How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?,comparative,0.4,0,8,8,True,11.611,,0.002737,7,0.6159,0.8388,0.6,0.125,0.2985,0.4956,5,5,5,5,5,5.0
+62,no_validator,How does AC-RAG differ from RAG (2020) in evidence validation?,comparative,0.4,0,8,8,True,14.182,,0.002876,7,0.6804,0.778,1.0,0.25,0.1319,0.5681,5,5,5,5,5,5.0
+63,no_validator,How does AC-RAG differ from RAG (2020) in self-reflection?,comparative,0.4,0,8,8,True,14.073,,0.003127,7,0.5916,0.7846,1.0,0.25,0.1739,0.56,5,5,5,5,5,5.0
+64,no_validator,Which system in Table 1 is marked as partially supporting both dense retrieval and adaptive retrieval?,factual,0.3,2,4,4,False,30.31,Max retries exhausted without a passing answer.,0.004237,21,0.5458,0.8072,1.0,0.25,0.1143,0.5435,2,3,2,5,4,3.2
+65,no_validator,How does ReAct's adaptive retrieval support differ from AC-RAG's according to Table 1?,comparative,0.4,0,4,4,True,12.686,,0.001824,7,0.5459,0.8408,0.8,0.25,0.2712,0.5416,5,5,5,5,5,5.0
+66,no_validator,Which system is marked as supporting self-reflection but not dense retrieval in Table 1?,factual,0.4,0,3,3,True,10.724,,0.001332,7,0.5145,0.8763,1.0,0.3333,0.2105,0.5869,5,5,5,5,5,5.0
+67,no_validator,How does Reflexion compare with AC-RAG on feedback support?,comparative,0.4,1,12,12,True,38.643,,0.007152,24,0.2489,0.1289,0.2,0.0,0.0,0.1156,5,5,5,5,4,4.8
+68,no_validator,How does Agentic RAG (2025) compare with AC-RAG on adaptive retrieval?,comparative,0.4,0,8,8,True,14.754,,0.00323,7,0.5993,0.834,0.8,0.25,0.2432,0.5453,5,5,5,5,5,5.0
+69,no_validator,How does Agentic RAG (2025) compare with AC-RAG on evidence validation?,comparative,0.4,0,8,8,True,7.438,,0.001582,4,0.5573,0.786,0.2,0.875,0.2381,0.5313,,,,,,
+70,no_validator,Which system in the table is marked as supporting all eight listed architectural dimensions?,factual,0.3,0,2,2,True,8.193,,0.001081,7,0.5523,0.7544,1.0,0.5,0.25,0.6113,5,5,5,5,5,5.0
+71,no_validator,What are the eight architectural dimensions used in Table 1?,factual,0.3,0,2,2,True,25.009,,0.001341,6,0.4985,0.7473,1.0,0.5,0.7907,0.7073,5,5,5,5,5,5.0
+72,no_validator,How does AC-RAG compare with DPR (2020) on adaptive retrieval and evidence validation?,comparative,0.6,0,8,8,True,14.035,,0.002816,7,0.5941,0.8417,0.8,0.25,0.2333,0.5438,5,5,5,5,5,5.0
+73,no_validator,How does AC-RAG compare with FiD (2021) on context refinement?,comparative,0.4,0,8,8,True,11.728,,0.0024,7,0.6248,0.8131,0.8,0.25,0.3214,0.5619,5,5,5,5,5,5.0
+74,no_validator,How does AC-RAG compare with Toolformer (2023) on self-reflection?,comparative,0.4,0,8,8,True,15.109,,0.003363,9,0.527,0.7977,0.8,0.25,0.2121,0.5174,5,5,5,5,5,5.0
+75,no_validator,Which prior systems are marked as having no fine-tuning in Table 1?,factual,0.3,0,3,3,True,17.525,,0.002159,7,0.6925,0.6667,1.0,1.0,0.4211,0.7561,5,5,5,5,5,5.0
+76,no_validator,Which systems are marked as supporting dense retrieval but not adaptive retrieval?,comparative,0.4,0,8,8,True,12.526,,0.002275,7,0.5248,0.8051,1.0,0.375,0.2857,0.5981,5,5,5,5,5,5.0
+77,no_validator,Which system is marked as partially supporting feedback but not self-reflection?,factual,0.3,2,8,8,True,25.466,,0.004821,21,0.4224,0.8142,1.0,0.125,0.56,0.5843,5,5,5,5,5,5.0
+78,no_validator,"How does the paper compare AC-RAG numerically with ReAct, Reflexion, and Agentic RAG?",comparative,0.4,0,8,8,True,9.488,,0.002672,7,0.4964,0.8424,0.4,0.25,0.2973,0.4572,5,5,5,5,5,5.0
+79,no_validator,Why does the paper avoid direct numerical comparison with prior systems?,analytical,0.4,0,8,8,True,10.936,,0.002585,7,0.5997,0.5637,1.0,0.125,0.1842,0.4945,5,5,5,5,5,5.0
+80,no_validator,How does the paper position AC-RAG relative to the baseline RAG system?,comparative,0.4,0,8,8,True,13.103,,0.003043,7,0.6836,0.7376,1.0,0.25,0.1452,0.5633,5,5,5,5,5,5.0
+81,no_validator,What is the main architectural distinction between the baseline and AC-RAG in the experimental comparison?,comparative,0.4,0,8,8,True,11.595,,0.002932,7,0.6776,0.7084,1.0,0.5,0.3061,0.6384,5,5,5,5,5,5.0
+82,no_validator,How does AC-RAG compare with the baseline regarding retrieval depth?,comparative,0.4,0,8,8,True,11.122,,0.002742,7,0.6051,0.7639,0.8,0.25,0.2254,0.5289,5,5,5,5,5,5.0
+83,no_validator,How does AC-RAG compare with the baseline regarding post-generation checking?,comparative,0.4,0,8,8,True,11.58,,0.002703,7,0.6406,0.6874,1.0,0.25,0.1758,0.5508,5,5,5,5,5,5.0
+84,no_validator,Which prior approach in the paper is explicitly described as combining reasoning steps with tool use?,factual,0.3,0,4,4,True,8.303,,0.001581,7,0.4452,0.8166,1.0,0.25,0.1176,0.5259,5,5,5,5,5,5.0
+85,no_validator,Which prior approach is described as using iterative verbal feedback across attempts?,factual,0.3,0,4,4,True,7.703,,0.00161,7,0.3675,0.8358,0.4,0.25,0.1429,0.3992,5,5,5,5,5,5.0
+86,no_validator,"According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",factual,0.3,0,4,4,True,9.451,,0.001651,7,0.6444,0.769,1.0,0.25,0.0976,0.5522,5,5,5,5,5,5.0
+87,no_validator,"According to Table 1, which systems support dense retrieval?",factual,0.3,2,4,4,False,46.905,Max retries exhausted without a passing answer.,0.005466,21,0.7239,0.6995,1.0,0.75,0.65,0.7647,3,4,5,5,4,4.2
+88,no_validator,"According to Table 1, which systems support adaptive retrieval fully?",factual,0.3,1,3,3,False,31.31,Max retries exhausted without a passing answer.,0.003963,19,0.6065,0.7851,0.8,0.3333,0.0909,0.5232,2,3,5,5,4,3.8
+89,no_validator,"According to Table 1, which systems partially support adaptive retrieval?",factual,0.3,1,3,3,False,35.143,Max retries exhausted without a passing answer.,0.004286,19,0.5458,0.7466,0.8,0.3333,0.0263,0.4904,3,4,5,5,4,4.2
+90,no_validator,"According to Table 1, which systems have no support for adaptive retrieval?",factual,0.3,2,4,4,True,33.519,,0.004388,21,0.5508,0.8021,1.0,0.25,0.2667,0.5739,5,5,5,5,5,5.0
+91,no_validator,"According to Table 1, which systems support self-reflection?",factual,0.3,0,2,2,False,81.401,Max retries exhausted without a passing answer.,0.009169,47,0.723,0.7923,1.0,0.5,0.3704,0.6771,5,5,5,5,5,5.0
+92,no_validator,"According to Table 1, which system partially supports self-reflection?",factual,0.3,0,2,2,True,8.927,,0.001077,7,0.57,0.7944,1.0,0.5,0.2,0.6129,5,5,5,5,5,5.0
+93,no_validator,"According to Table 1, which systems support feedback fully?",factual,0.3,0,3,3,False,67.092,Max retries exhausted without a passing answer.,0.007968,47,0.6563,0.7385,1.0,0.3333,0.2632,0.5983,3,4,5,5,4,4.2
+94,no_validator,"According to Table 1, which system has partial support for feedback besides AC-RAG?",factual,0.4,0,4,4,False,28.855,Max retries exhausted without a passing answer.,0.003602,17,0.6288,0.7976,1.0,0.25,0.1304,0.5614,3,4,5,5,4,4.2
+95,no_validator,"According to Table 1, which systems support evidence validation?",factual,0.3,2,4,4,False,30.287,Max retries exhausted without a passing answer.,0.004018,21,0.6712,0.7118,0.4,0.25,0.1905,0.4447,3,4,5,5,4,4.2
+96,no_validator,"According to Table 1, which systems support context refinement?",factual,0.3,0,3,3,False,61.846,Max retries exhausted without a passing answer.,0.007623,47,0.6451,0.8307,1.0,0.3333,0.2,0.6018,3,4,5,5,5,4.4
+97,no_validator,"According to Table 1, which systems support multi-agent architecture?",factual,0.3,0,2,2,False,48.384,Max retries exhausted without a passing answer.,0.005682,22,0.6559,0.7784,0.8,0.5,0.2581,0.5985,3,4,5,5,5,4.4
+98,no_validator,"According to Table 1, which system is marked as partially supporting multi-agent architecture?",factual,0.3,0,2,2,True,9.586,,0.001209,7,0.5556,0.8138,1.0,0.5,0.069,0.5877,5,5,5,5,5,5.0
+99,no_validator,"According to Table 1, which systems are marked as not supporting multi-agent architecture?",factual,0.3,0,2,2,True,12.206,,0.001499,7,0.6523,0.7469,1.0,0.5,0.55,0.6898,5,5,5,5,5,5.0
+100,no_validator,"According to Table 2, what is the retrieval range and evidence threshold together?",factual,0.4,0,4,4,True,9.141,,0.001605,7,0.4146,0.7291,1.0,0.25,0.7647,0.6317,4,4,5,5,5,4.6
+101,no_validator,"According to Table 2, what are the generation and critic models?",factual,0.3,0,2,2,True,8.515,,0.001216,7,0.5718,0.5891,0.4,0.5,0.3226,0.4767,5,5,5,5,5,5.0
+102,no_validator,"According to Table 2, what are the maximum retrieval and reflection retries?",factual,0.3,0,4,4,True,8.49,,0.001182,7,0.3482,0.7405,1.0,0.25,0.3846,0.5447,5,5,5,5,5,5.0
+103,no_validator,"According to Table 3, which system has the higher faithfulness score in the paper's reported results?",comparative,0.4,1,4,4,True,20.827,,0.002947,14,0.7644,0.7319,1.0,0.25,0.3333,0.6159,5,5,5,5,5,5.0
+104,no_validator,"According to Table 3, which system has the higher context relevance score?",comparative,0.3,2,4,4,True,30.08,,0.004281,21,0.7287,0.7314,1.0,0.25,0.3182,0.6057,5,5,5,5,5,5.0
+105,no_validator,"According to Table 4, which ablation has the lowest reported faithfulness?",factual,0.3,0,2,2,True,5.102,,0.000546,4,0.1468,0.1786,0.2,0.0,0.0,0.1051,,,,,,
+106,no_validator,What exact value is given as the evidence threshold?,factual,0.3,0,4,4,True,8.298,,0.001243,7,0.2831,0.797,1.0,0.5,0.3077,0.5776,5,5,5,5,5,5.0
+107,no_validator,What exact self-reflection score is required for acceptance?,factual,0.3,0,4,4,True,5.48,,0.000903,4,0.263,0.1556,0.2,0.0,0.0,0.1237,,,,,,
+108,no_validator,What is the minimum retrieval k listed?,factual,0.3,0,4,4,True,7.478,,0.001485,7,0.3565,0.7616,1.0,0.25,0.2222,0.5181,5,5,5,5,5,5.0
+109,no_validator,What is the maximum retrieval k listed?,factual,0.3,0,4,4,True,8.51,,0.001786,7,0.2958,0.8586,1.0,0.5,0.25,0.5809,5,5,5,5,5,5.0
+110,no_validator,What is the fixed retrieval depth used by the baseline in the experimental comparison?,factual,0.0,0,6,6,True,7.789,,0.002357,7,0.4789,0.7915,1.0,0.1667,0.1176,0.5109,5,5,5,5,5,5.0
+111,no_validator,What is the chunk size?,factual,0.2,0,4,4,True,7.682,,0.001391,7,0.4078,0.7651,0.4,0.5,0.5,0.5146,5,5,5,5,5,5.0
+112,no_validator,What is the chunk overlap?,factual,0.3,0,4,4,True,8.107,,0.001666,7,0.3442,0.7929,0.4,0.5,0.5,0.5074,5,5,5,5,5,5.0
+113,no_validator,How many reflection dimensions are scored?,factual,0.3,0,4,4,True,8.334,,0.001512,7,0.3491,0.398,1.0,0.25,0.0,0.3994,5,5,5,5,5,5.0
+114,no_validator,How many dimensions are used in the architectural comparison table?,factual,0.3,2,4,4,False,27.756,Max retries exhausted without a passing answer.,0.003678,21,0.5328,0.6687,1.0,0.25,0.0769,0.5057,2,3,5,5,4,3.8
+115,no_validator,How many question-answer pairs are described in the paper's original evaluation?,factual,0.3,0,4,4,True,8.05,,0.001602,7,0.4198,0.8001,1.0,0.25,0.1818,0.5303,5,5,5,5,5,5.0
+116,no_validator,What faithfulness score does the paper report for baseline RAG in Table 3?,factual,0.3,0,4,4,True,9.79,,0.001419,7,0.6676,0.8972,1.0,0.25,0.2667,0.6163,5,5,5,5,5,5.0
+117,no_validator,What faithfulness score does the paper report for AC-RAG in Table 3?,factual,0.3,0,4,4,True,8.631,,0.001407,7,0.6843,0.9072,1.0,0.25,0.2667,0.6216,5,5,5,5,5,5.0
+118,no_validator,What context relevance score does the paper report for baseline RAG in Table 3?,factual,0.3,0,4,4,True,9.554,,0.001458,7,0.6481,0.8953,1.0,0.25,0.25,0.6087,5,5,5,5,5,5.0
+119,no_validator,What context relevance score does the paper report for AC-RAG in Table 3?,factual,0.3,0,4,4,True,10.673,,0.001126,7,0.6656,0.898,1.0,0.25,0.25,0.6127,5,5,5,5,5,5.0
+120,no_validator,What response accuracy score does the paper report for AC-RAG in Table 3?,factual,0.3,1,4,4,True,20.024,,0.00237,14,0.6463,0.8854,1.0,0.25,0.25,0.6063,5,5,5,5,5,5.0
+121,no_validator,What was AC-RAG's production latency after deployment in a real-world application?,factual,0.3,0,4,4,True,6.05,,0.001014,4,0.2645,0.1074,0.2,0.0,0.1739,0.1492,,,,,,
+122,no_validator,How much did it cost to run each AC-RAG query in US dollars?,factual,0.3,0,4,4,True,5.311,,0.000901,4,0.2586,0.1475,0.2,0.0,0.1667,0.1546,,,,,,
+123,no_validator,What percentage of users preferred AC-RAG over baseline RAG?,factual,0.3,0,4,4,True,5.876,,0.000961,4,0.2601,0.1534,0.2,0.0,0.1739,0.1575,,,,,,
+124,no_validator,How many GPUs were used to run the experiments?,factual,0.3,0,4,4,True,5.697,,0.000806,4,0.2587,0.1585,0.4,0.0,0.2727,0.218,,,,,,
+125,no_validator,What was the exact wall-clock training time for text-embedding-3-large?,factual,0.3,0,4,4,True,5.673,,0.000803,4,0.2601,0.1073,0.2,0.0,0.2727,0.168,,,,,,
+126,no_validator,How many documents were in the complete production corpus?,factual,0.3,0,4,4,True,6.213,,0.000897,4,0.267,0.2879,0.2,0.0,0.24,0.199,,,,,,
+127,no_validator,What was the average number of tokens in every retrieved passage?,factual,0.3,0,4,4,True,5.63,,0.00096,4,0.267,0.1587,0.2,0.0,0.24,0.1731,,,,,,
+128,no_validator,"What was the exact precision, recall, and F1 score of the router?",factual,0.3,0,4,4,True,6.224,,0.000778,4,0.2586,0.1283,0.2,0.0,0.24,0.1654,,,,,,
+129,no_validator,What was the exact percentage reduction in hallucinations measured by a human evaluation?,factual,0.3,0,4,4,False,78.161,Max retries exhausted without a passing answer.,0.009238,47,0.465,0.9111,0.4,0.25,0.1081,0.4268,2,3,1,5,4,3.0
+130,no_validator,How many human annotators evaluated the 50 question-answer pairs?,factual,0.0,0,6,6,True,5.551,,0.001163,4,0.267,0.2004,0.2,0.0,0.24,0.1815,,,,,,
+131,no_validator,What was the confidence interval of the reported AC-RAG faithfulness score?,factual,0.3,0,4,4,True,4.797,,0.000905,4,0.2548,0.1759,0.2,0.0,0.1818,0.1625,,,,,,
+132,no_validator,What p-value proves that AC-RAG is statistically better than baseline RAG?,factual,0.4,0,6,6,True,5.308,,0.001148,4,0.2982,0.1633,0.2,0.0,0.1538,0.1631,,,,,,
+133,no_validator,What is the exact recall@10 achieved by AC-RAG?,factual,0.3,0,10,10,True,36.828,,0.005239,29,0.3309,0.1249,0.2,0.0,0.2727,0.1857,5,5,5,5,5,5.0
+134,no_validator,What was the average number of retries per question in the original 50-question experiment?,factual,0.3,0,4,4,True,5.062,,0.000821,4,0.2601,0.1456,0.2,0.0,0.25,0.1711,,,,,,
+135,no_validator,What percentage of unanswerable questions were correctly rejected by AC-RAG?,factual,0.4,0,6,6,True,5.781,,0.001165,4,0.291,0.2232,0.2,0.0,0.2857,0.2,,,,,,
+136,no_validator,What was the exact number of table questions among the 50 original evaluation questions?,factual,0.3,0,4,4,True,5.497,,0.000617,4,0.1702,0.2306,0.4,0.0,0.2308,0.2063,,,,,,
+137,no_validator,What was the exact number of analytical questions among the 50 original evaluation questions?,factual,0.0,0,6,6,True,6.134,,0.001051,4,0.2579,0.2397,0.2,0.0,0.25,0.1895,,,,,,
+138,no_validator,What was the exact number of factual questions among the 50 original evaluation questions?,factual,0.0,0,6,6,True,4.963,,0.000969,4,0.2579,0.2351,0.4,0.0,0.25,0.2286,,,,,,
+139,no_validator,Which cloud provider hosted the AC-RAG experiments?,factual,0.3,0,4,4,True,5.972,,0.000961,4,0.267,0.1709,0.2,0.0,0.1818,0.1639,,,,,,
+140,no_validator,What operating system was used for the experiments?,factual,0.2,0,4,4,True,5.502,,0.000702,4,0.2603,0.1725,0.2,0.0,0.2609,0.1787,,,,,,
+141,no_validator,What CPU model was used during evaluation?,factual,0.3,0,4,4,True,5.332,,0.000761,4,0.2586,0.1741,0.2,0.0,0.2609,0.1787,,,,,,
+142,no_validator,What was the maximum context-window token length of GPT-4o in the experiment?,factual,0.0,0,6,6,True,5.06,,0.001029,4,0.2603,0.1422,0.2,0.0,0.2069,0.1619,,,,,,
+143,no_validator,What temperature value was used for GPT-4o generation?,factual,0.3,0,4,4,True,5.401,,0.000794,4,0.2603,0.1029,0.4,0.0,0.2727,0.2072,,,,,,
+144,no_validator,What exact prompt template was used by the critic model?,factual,0.3,0,4,4,True,5.016,,0.000715,4,0.2586,0.1774,0.4,0.0,0.25,0.2172,,,,,,
+145,no_validator,What percentage of retrieved passages were removed by evidence validation?,factual,0.3,0,4,4,True,5.4,,0.000847,4,0.2489,0.1828,0.2,0.0,0.24,0.1743,,,,,,
+146,no_validator,What was the exact average number of passages remaining after validation?,factual,0.3,0,4,4,True,4.659,,0.000762,4,0.267,0.1801,0.2,0.0,0.16,0.1614,,,,,,
+147,no_validator,What exact latency overhead was caused by self-reflection alone?,factual,0.4,0,6,6,True,5.518,,0.001132,4,0.2634,0.1019,0.2,0.0,0.2609,0.1652,,,,,,
+148,no_validator,What exact improvement in answer faithfulness was statistically significant?,factual,0.4,0,6,6,True,11.955,,0.002295,7,0.7196,0.7498,1.0,0.1667,0.1622,0.5597,5,5,5,5,5,5.0
+149,no_validator,What was the exact percentage of queries that triggered query decomposition?,factual,0.3,0,4,4,True,5.653,,0.000948,4,0.291,0.1571,0.4,0.0,0.24,0.2176,,,,,,
+150,no_validator,What exact percentage of figure questions required the vision-capable model?,factual,0.3,0,4,4,True,5.623,,0.000913,4,0.2982,0.2128,0.4,0.0,0.1818,0.2186,,,,,,

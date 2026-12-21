@@ -1,0 +1,441 @@
+[
+  {
+    "id": 1,
+    "config": "baseline_rag",
+    "query": "What is the main architecture proposed in the paper?",
+    "reference_answer": "The main architecture proposed in the paper is the Transformer, which relies solely on attention mechanisms and dispenses with recurrence and convolutions entirely.",
+    "generated_answer": "The main architecture proposed in the paper is the Transformer, which is based solely on attention mechanisms, dispensing with recurrence and convolutions entirely .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "37c62e169acf",
+      "03f53dd829db",
+      "1e8885f123d2",
+      "68f89749d8a8"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 19.022,
+    "metrics": {
+      "faithfulness": 0.6146,
+      "answer_relevance": 0.6037,
+      "completeness": 0.8,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.913,
+      "composite": 0.6363
+    },
+    "token_usage": {
+      "total_tokens": 11149,
+      "prompt_tokens": 10659,
+      "completion_tokens": 490,
+      "total_cost_usd": 0.001893,
+      "llm_calls": 7
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the main architecture proposed in the paper?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the main architecture proposed in the paper?",
+          "rewritten_query": "What is the main architecture proposed in the research paper?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup regarding the architecture mentioned in a specific paper.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the main architecture proposed in the research paper?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1,
+          "total_coverage": 0.4019,
+          "coverage_improvement": null,
+          "validation_passed": true,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "docs_after_dedup": 4,
+          "docs_final": 4,
+          "context_chars": 6304,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is the main architecture proposed in the paper?",
+          "context_chars": 6304,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            2
+          ],
+          "answer_chars": 168,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 165,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 4,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "What is the main architecture proposed in the paper?",
+          "passed": true,
+          "confidence": 0.7608,
+          "retry_reason": null
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the main architecture proposed in the research paper",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "main architecture",
+          "proposed",
+          "research paper"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.4019,
+        "supporting_evidence_ids": [
+          "37c62e169acf",
+          "03f53dd829db",
+          "1e8885f123d2",
+          "68f89749d8a8"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.4019,
+        "supporting_evidence_ids": [
+          "37c62e169acf",
+          "03f53dd829db",
+          "1e8885f123d2",
+          "68f89749d8a8"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": "",
+    "abstained": false,
+    "evidence_confidence": 0.7608,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The main architecture proposed in the paper is the Transformer.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The Transformer architecture is based solely on attention mechanisms.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The Transformer architecture dispenses with recurrence and convolutions entirely.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the proposed architecture is the Transformer."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the Transformer architecture is based solely on attention mechanisms."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly mentions that the Transformer dispenses with recurrence and convolutions entirely."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": {
+      "requirements": [
+        {
+          "id": "R1",
+          "requirement": "Identify the main architecture proposed in the research paper",
+          "requirement_type": "fact",
+          "priority": "critical",
+          "keywords": [
+            "main architecture",
+            "proposed",
+            "research paper"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.4019,
+          "supporting_evidence_ids": [
+            "37c62e169acf",
+            "03f53dd829db",
+            "1e8885f123d2",
+            "68f89749d8a8"
+          ]
+        }
+      ],
+      "evidence_items": [
+        {
+          "id": "E1",
+          "content": "Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217\u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser\u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217\u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 0,
+          "section": "Provided proper attribution is provided, Google hereby grants permission to",
+          "chunk_id": "37c62e169acf",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 1.0,
+          "rerank_score": 1.0
+        },
+        {
+          "id": "E2",
+          "content": "large and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\u2020Work performed while at Google Brain.\n\u2021Work performed while at Google Research.\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\narXiv:1706.03762v7  [cs.CL]  2 Aug 2023",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 0,
+          "section": "Unknown",
+          "chunk_id": "03f53dd829db",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.8334219569942539,
+          "rerank_score": 0.8334219569942539
+        },
+        {
+          "id": "E3",
+          "content": "[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated\ncorpus of english: The penn treebank. Computational linguistics, 19(2):313\u2013330, 1993.\n[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In\nProceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152\u2013159. ACL, June 2006.\n[27] Ankur Parikh, Oscar T\u00e4ckstr\u00f6m, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention\nmodel. In Empirical Methods in Natural Language Processing, 2016.\n[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive\nsummarization. arXiv preprint arXiv:1705.04304, 2017.\n[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,\nand interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433\u2013440. ACL, July\n2006.\n[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv\npreprint arXiv:1608.05859, 2016.\n[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\nwith subword units. arXiv preprint arXiv:1508.07909, 2015.\n[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,\nand Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.\n[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-\nnov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929\u20131958, 2014.\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440\u20132448. Curran Associates,\nInc., 2015.",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 11,
+          "section": "Unknown",
+          "chunk_id": "1e8885f123d2",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.4505420964074064,
+          "rerank_score": 0.4505420964074064
+        },
+        {
+          "id": "E4",
+          "content": "self-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n2",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 1,
+          "section": "Model Architecture",
+          "chunk_id": "68f89749d8a8",
+          "modality": "text",
+          "retrieval_method": "bm25",
+          "retrieval_score": 0.36737281935783245,
+          "rerank_score": 0.36737281935783245
+        }
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "text": "The main architecture proposed in the paper is the Transformer.",
+          "claim_type": "definitional",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C2",
+          "text": "The Transformer architecture is based solely on attention mechanisms.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C3",
+          "text": "The Transformer architecture dispenses with recurrence and convolutions entirely.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R1"
+          ],
+          "citation_ids": []
+        }
+      ],
+      "verifications": [
+        {
+          "claim_id": "C1",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence explicitly states that the proposed architecture is the Transformer."
+        },
+        {
+          "claim_id": "C2",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence confirms that the Transformer architecture is based solely on attention mechanisms."
+        },
+        {
+          "claim_id": "C3",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "The evidence explicitly mentions that the Transformer dispenses with recurrence and convolutions entirely."
+        }
+      ],
+      "contradictions": [],
+      "confidence_summary": {
+        "coverage_score": 0.4019,
+        "claim_support_ratio": 1.0,
+        "evidence_quality": 1.0,
+        "contradiction_ratio": 0.0,
+        "final_confidence": 0.7608
+      }
+    },
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "bm25",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": 0.4019,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=1 | section=Model Architecture | chunk=68f89749d8a8 | score=0.384 | modality=text]\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n2\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=0 | section=Provided proper attribution is provided, Google hereby grants permission to | chunk=37c62e169acf | score=0.359 | modality=text]\nProvided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217\u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser\u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217\u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=0 | section=Unknown | chunk=03f53dd829db | score=0.325 | modality=text]\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\u2020Work performed while at Google Brain.\n\u2021Work performed while at Google Research.\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\narXiv:1706.03762v7  [cs.CL]  2 Aug 2023\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=11 | section=Unknown | chunk=1e8885f123d2 | score=0.307 | modality=text]\n[25] Mitchell P Marcus, Mary Ann Marcinkiewicz, and Beatrice Santorini. Building a large annotated\ncorpus of english: The penn treebank. Computational linguistics, 19(2):313\u2013330, 1993.\n[26] David McClosky, Eugene Charniak, and Mark Johnson. Effective self-training for parsing. In\nProceedings of the Human Language Technology Conference of the NAACL, Main Conference,\npages 152\u2013159. ACL, June 2006.\n[27] Ankur Parikh, Oscar T\u00e4ckstr\u00f6m, Dipanjan Das, and Jakob Uszkoreit. A decomposable attention\nmodel. In Empirical Methods in Natural Language Processing, 2016.\n[28] Romain Paulus, Caiming Xiong, and Richard Socher. A deep reinforced model for abstractive\nsummarization. arXiv preprint arXiv:1705.04304, 2017.\n[29] Slav Petrov, Leon Barrett, Romain Thibaux, and Dan Klein. Learning accurate, compact,\nand interpretable tree annotation. In Proceedings of the 21st International Conference on\nComputational Linguistics and 44th Annual Meeting of the ACL, pages 433\u2013440. ACL, July\n2006.\n[30] Ofir Press and Lior Wolf. Using the output embedding to improve language models. arXiv\npreprint arXiv:1608.05859, 2016.\n[31] Rico Sennrich, Barry Haddow, and Alexandra Birch. Neural machine translation of rare words\nwith subword units. arXiv preprint arXiv:1508.07909, 2015.\n[32] Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton,\nand Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts\nlayer. arXiv preprint arXiv:1701.06538, 2017.\n[33] Nitish Srivastava, Geoffrey E Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdi-\nnov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929\u20131958, 2014.\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440\u20132448. Curran Associates,\nInc., 2015."
+  }
+]

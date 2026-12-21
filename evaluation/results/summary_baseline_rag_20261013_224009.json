@@ -1,0 +1,53 @@
+{
+  "config": "baseline_rag",
+  "total_queries": 1,
+  "errors": 0,
+  "errors_max_retries_exhausted": 0,
+  "errors_other": 0,
+  "mean_composite_max_retries_exhausted": null,
+  "mean_composite_other_errors": null,
+  "mean_composite_clean": 0.6363,
+  "critic_pass_rate": 1.0,
+  "avg_latency_s": 19.022,
+  "avg_retry_count": 0.0,
+  "metrics": {
+    "answer_relevance": {
+      "mean": 0.6037,
+      "std": 0.0,
+      "min": 0.6037,
+      "max": 0.6037
+    },
+    "completeness": {
+      "mean": 0.8,
+      "std": 0.0,
+      "min": 0.8,
+      "max": 0.8
+    },
+    "composite": {
+      "mean": 0.6363,
+      "std": 0.0,
+      "min": 0.6363,
+      "max": 0.6363
+    },
+    "context_utilisation": {
+      "mean": 0.25,
+      "std": 0.0,
+      "min": 0.25,
+      "max": 0.25
+    },
+    "faithfulness": {
+      "mean": 0.6146,
+      "std": 0.0,
+      "min": 0.6146,
+      "max": 0.6146
+    },
+    "rouge_l": {
+      "mean": 0.913,
+      "std": 0.0,
+      "min": 0.913,
+      "max": 0.913
+    }
+  },
+  "avg_cost_usd_per_query": 0.001893,
+  "total_cost_usd": 0.001893
+}

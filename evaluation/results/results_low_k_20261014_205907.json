@@ -1,0 +1,811 @@
+[
+  {
+    "id": 119,
+    "config": "low_k",
+    "query": "What is indicated by the sharp attentions for the word 'its'?",
+    "reference_answer": "The sharp attentions for the word 'its' indicate that the attention heads are focusing precisely on this word for anaphora resolution.",
+    "generated_answer": "The sharp attentions for the word 'its' indicate that the attention heads 5 and 6 are particularly focused on this word, which is involved in anaphora resolution. This is evidenced by the observation that the attentions are very sharp for the word 'its' in the context of the figure presented .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 1,
+    "docs_retrieved": 5,
+    "docs_after_validation": 5,
+    "retrieved_chunk_ids": [
+      "02a9ed578df0",
+      "c859994e52d9",
+      "68f89749d8a8",
+      "f49f88205fd2",
+      "da9d0d316509"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 4,
+      "overall": 4.8,
+      "feedback": "The answer accurately reflects the context regarding the sharp attentions for the word 'its' and its relation to anaphora resolution. It also correctly references the attention heads involved. However, it could be slightly more concise by removing the phrase 'in the context of the figure presented,' as the context is already established."
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 37.272,
+    "metrics": {
+      "faithfulness": 0.5606,
+      "answer_relevance": 0.7299,
+      "completeness": 0.8,
+      "context_utilisation": 0.2,
+      "rouge_l": 0.5352,
+      "composite": 0.5651
+    },
+    "token_usage": {
+      "total_tokens": 10984,
+      "prompt_tokens": 10197,
+      "completion_tokens": 787,
+      "total_cost_usd": 0.002002,
+      "llm_calls": 6
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is indicated by the sharp attentions for the word 'its'?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is indicated by the sharp attentions for the word 'its'?",
+          "rewritten_query": "What does the sharp attention to the word 'its' indicate?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the significance of the word 'its' in a specific context.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What does the sharp attention to the word 'its' indicate?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 2
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 2,
+          "requirements_in": 3,
+          "total_coverage": 0.2192,
+          "coverage_improvement": null,
+          "validation_passed": false,
+          "coverage_stagnant": false,
+          "missing_req_ids": [
+            "R3"
+          ]
+        }
+      },
+      {
+        "stage": "targeted_retrieval",
+        "status": "completed",
+        "details": {
+          "missing_ids": [
+            "R3"
+          ],
+          "retry_count": 0,
+          "new_passages": 3,
+          "total_passages": 5,
+          "retrieval_attempts": 2,
+          "total_control_steps": 1
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 5,
+          "requirements_in": 3,
+          "total_coverage": 0.3861,
+          "coverage_improvement": 0.1669,
+          "validation_passed": true,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 5,
+          "docs_after_dedup": 5,
+          "docs_final": 5,
+          "context_chars": 6381,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is indicated by the sharp attentions for the word 'its'?",
+          "context_chars": 6381,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 297,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 294,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 5,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 5,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "What is indicated by the sharp attentions for the word 'its'?",
+          "passed": true,
+          "confidence": 0.7487,
+          "retry_reason": null
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of the term 'sharp attention' in linguistic context",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "sharp attention",
+          "linguistic context"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.3874,
+        "supporting_evidence_ids": [
+          "02a9ed578df0",
+          "c859994e52d9",
+          "68f89749d8a8",
+          "f49f88205fd2"
+        ]
+      },
+      {
+        "id": "R2",
+        "requirement": "Examples of contexts where the word 'its' is used with sharp attention",
+        "requirement_type": "example",
+        "priority": "medium",
+        "keywords": [
+          "examples",
+          "word 'its'"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.4306,
+        "supporting_evidence_ids": [
+          "02a9ed578df0",
+          "68f89749d8a8",
+          "f49f88205fd2"
+        ]
+      },
+      {
+        "id": "R3",
+        "requirement": "Analysis of the implications of using 'its' in various contexts",
+        "requirement_type": "analysis",
+        "priority": "high",
+        "keywords": [
+          "implications",
+          "word 'its'"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.3571,
+        "supporting_evidence_ids": [
+          "f49f88205fd2"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.3874,
+        "supporting_evidence_ids": [
+          "02a9ed578df0",
+          "c859994e52d9",
+          "68f89749d8a8",
+          "f49f88205fd2"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R2",
+        "status": "SUPPORTED",
+        "score": 0.4306,
+        "supporting_evidence_ids": [
+          "02a9ed578df0",
+          "68f89749d8a8",
+          "f49f88205fd2"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R3",
+        "status": "SUPPORTED",
+        "score": 0.3571,
+        "supporting_evidence_ids": [
+          "f49f88205fd2"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": "The answer accurately reflects the context regarding the sharp attentions for the word 'its' and its relation to anaphora resolution. It also correctly references the attention heads involved. However, it could be slightly more concise by removing the phrase 'in the context of the figure presented,' as the context is already established.",
+    "abstained": false,
+    "evidence_confidence": 0.7487,
+    "retrieval_attempts": 2,
+    "repair_attempts": 0,
+    "total_control_steps": 1,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The attention heads 5 and 6 are particularly focused on the word 'its'.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The word 'its' is involved in anaphora resolution.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The attentions are very sharp for the word 'its' in the context of the figure presented.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E4"
+        ],
+        "reason": "Evidence explicitly states that attention heads 5 and 6 are involved with the word 'its'."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E4"
+        ],
+        "reason": "The evidence indicates that the attention heads are involved in anaphora resolution, which includes the word 'its'."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E4"
+        ],
+        "reason": "The evidence confirms that the attentions are very sharp for the word 'its'."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": {
+      "requirements": [
+        {
+          "id": "R1",
+          "requirement": "Definition of the term 'sharp attention' in linguistic context",
+          "requirement_type": "definition",
+          "priority": "high",
+          "keywords": [
+            "sharp attention",
+            "linguistic context"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.3874,
+          "supporting_evidence_ids": [
+            "02a9ed578df0",
+            "c859994e52d9",
+            "68f89749d8a8",
+            "f49f88205fd2"
+          ]
+        },
+        {
+          "id": "R2",
+          "requirement": "Examples of contexts where the word 'its' is used with sharp attention",
+          "requirement_type": "example",
+          "priority": "medium",
+          "keywords": [
+            "examples",
+            "word 'its'"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.4306,
+          "supporting_evidence_ids": [
+            "02a9ed578df0",
+            "68f89749d8a8",
+            "f49f88205fd2"
+          ]
+        },
+        {
+          "id": "R3",
+          "requirement": "Analysis of the implications of using 'its' in various contexts",
+          "requirement_type": "analysis",
+          "priority": "high",
+          "keywords": [
+            "implications",
+            "word 'its'"
+          ],
+          "expected_modality": "text",
+          "status": "SUPPORTED",
+          "support_score": 0.3571,
+          "supporting_evidence_ids": [
+            "f49f88205fd2"
+          ]
+        }
+      ],
+      "evidence_items": [
+        {
+          "id": "E1",
+          "content": "length n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k \u00b7 n \u00b7 d + n \u00b7 d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 6,
+          "section": "Training",
+          "chunk_id": "02a9ed578df0",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 1.0,
+          "rerank_score": 1.0
+        },
+        {
+          "id": "E2",
+          "content": "translation quality after being trained for as little as twelve hours on eight P100 GPUs.\n2\nBackground\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\nTo the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 1,
+          "section": "Background",
+          "chunk_id": "c859994e52d9",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.9838709677419354,
+          "rerank_score": 0.9838709677419354
+        },
+        {
+          "id": "E3",
+          "content": "self-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n2",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 1,
+          "section": "Model Architecture",
+          "chunk_id": "68f89749d8a8",
+          "modality": "text",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 1.0,
+          "rerank_score": 1.0
+        },
+        {
+          "id": "E4",
+          "content": "The\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nThe\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nThe\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nThe\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nFigure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top:\nFull attentions for head 5. Bottom: Isolated attentions from just the word \u2018its\u2019 for attention heads 5\nand 6. Note that the attentions are very sharp for this word.\n14",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 13,
+          "section": "Unknown",
+          "chunk_id": "f49f88205fd2",
+          "modality": "figure",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.5162633359354671,
+          "rerank_score": 0.5162633359354671
+        },
+        {
+          "id": "E5",
+          "content": "| Training |\n| --- |\n| WSJonly,discriminative WSJonly,discriminative WSJonly,discriminative WSJonly,discriminative |\n| WSJonly,discriminative |\n| semi-supervised semi-supervised semi-supervised semi-supervised |\n| semi-supervised |\n| multi-task generative |",
+          "source": "D:\\AIMLSpace\\ac-rag-updated\\data\\raw\\attention_is_all_you_need.pdf",
+          "page": 10,
+          "section": "Table",
+          "chunk_id": "da9d0d316509",
+          "modality": "table",
+          "retrieval_method": "hybrid_rrf",
+          "retrieval_score": 0.5079365079365079,
+          "rerank_score": 0.5079365079365079
+        }
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "text": "The attention heads 5 and 6 are particularly focused on the word 'its'.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R2"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C2",
+          "text": "The word 'its' is involved in anaphora resolution.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R3"
+          ],
+          "citation_ids": []
+        },
+        {
+          "id": "C3",
+          "text": "The attentions are very sharp for the word 'its' in the context of the figure presented.",
+          "claim_type": "factual",
+          "requirement_ids": [
+            "R2"
+          ],
+          "citation_ids": []
+        }
+      ],
+      "verifications": [
+        {
+          "claim_id": "C1",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E4"
+          ],
+          "reason": "Evidence explicitly states that attention heads 5 and 6 are involved with the word 'its'."
+        },
+        {
+          "claim_id": "C2",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E4"
+          ],
+          "reason": "The evidence indicates that the attention heads are involved in anaphora resolution, which includes the word 'its'."
+        },
+        {
+          "claim_id": "C3",
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "contradiction_score": 0.0,
+          "evidence_ids": [
+            "E4"
+          ],
+          "reason": "The evidence confirms that the attentions are very sharp for the word 'its'."
+        }
+      ],
+      "contradictions": [],
+      "confidence_summary": {
+        "coverage_score": 0.3917,
+        "claim_support_ratio": 1.0,
+        "evidence_quality": 0.96,
+        "contradiction_ratio": 0.0,
+        "final_confidence": 0.7487
+      }
+    },
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": 0.3861,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=13 | section=Unknown | chunk=f49f88205fd2 | score=0.447 | modality=figure]\nThe\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nThe\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nThe\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nThe\nLaw\nwill\nnever\nbe\nperfect\n,\nbut\nits\napplication\nshould\nbe\njust\n-\nthis\nis\nwhat\nwe\nare\nmissing\n,\nin\nmy\nopinion\n.\n<EOS>\n<pad>\nFigure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top:\nFull attentions for head 5. Bottom: Isolated attentions from just the word \u2018its\u2019 for attention heads 5\nand 6. Note that the attentions are very sharp for this word.\n14\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=1 | section=Model Architecture | chunk=68f89749d8a8 | score=0.217 | modality=text]\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n2\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=1 | section=Background | chunk=c859994e52d9 | score=0.189 | modality=text]\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n2\nBackground\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\nTo the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=10 | section=Table | chunk=da9d0d316509 | score=0.173 | modality=table]\n| Training |\n| --- |\n| WSJonly,discriminative WSJonly,discriminative WSJonly,discriminative WSJonly,discriminative |\n| WSJonly,discriminative |\n| semi-supervised semi-supervised semi-supervised semi-supervised |\n| semi-supervised |\n| multi-task generative |\n\n---\n\n[SOURCE 5 | file=attention_is_all_you_need.pdf | page=6 | section=Training | chunk=02a9ed578df0 | score=0.145 | modality=text]\nlength n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k \u00b7 n \u00b7 d + n \u00b7 d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT"
+  },
+  {
+    "id": 120,
+    "config": "low_k",
+    "query": "What is the relationship between the verb 'making' and the phrase 'making...moredifficult'?",
+    "reference_answer": "The verb 'making' is part of a long-distance dependency that completes the phrase 'making...moredifficult'.",
+    "generated_answer": "I'm sorry, I don't know about that. My knowledge is limited to the documents in my knowledge base. Please ask me something related to those topics.",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 1,
+    "docs_retrieved": 2,
+    "docs_after_validation": 2,
+    "retrieved_chunk_ids": [
+      "c859994e52d9",
+      "af460ebf684c"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 16.588,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0889,
+      "completeness": 0.2,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0909,
+      "composite": 0.076
+    },
+    "token_usage": {
+      "total_tokens": 1194,
+      "prompt_tokens": 969,
+      "completion_tokens": 225,
+      "total_cost_usd": 0.00028,
+      "llm_calls": 1
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the relationship between the verb 'making' and the phrase 'making...moredifficult'?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the relationship between the verb 'making' and the phrase 'making...moredifficult'?",
+          "rewritten_query": "What is the relationship between the verb 'making' and the phrase 'making...more difficult'?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the relationship between a verb and a specific phrase, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the relationship between the verb 'making' and the phrase 'making...more difficult'?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 2
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 2,
+          "requirements_in": 3,
+          "total_coverage": 0.2774,
+          "coverage_improvement": null,
+          "validation_passed": false,
+          "coverage_stagnant": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the relationship between the verb 'making' and the phrase 'making...more difficult'?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 2
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 2,
+          "requirements_in": 3,
+          "total_coverage": 0.2774,
+          "coverage_improvement": -0.0,
+          "validation_passed": false,
+          "coverage_stagnant": true,
+          "missing_req_ids": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Define the verb 'making' in the context of its grammatical usage.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "making",
+          "verb",
+          "definition"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.2382,
+        "supporting_evidence_ids": [
+          "af460ebf684c"
+        ]
+      },
+      {
+        "id": "R2",
+        "requirement": "Explain the phrase 'making...more difficult' and its grammatical structure.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "making",
+          "more difficult",
+          "phrase",
+          "structure"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.3381,
+        "supporting_evidence_ids": [
+          "c859994e52d9",
+          "af460ebf684c"
+        ]
+      },
+      {
+        "id": "R3",
+        "requirement": "Discuss how the verb 'making' functions in the phrase 'making...more difficult'.",
+        "requirement_type": "relationship",
+        "priority": "critical",
+        "keywords": [
+          "making",
+          "relationship",
+          "more difficult"
+        ],
+        "expected_modality": "text",
+        "status": "SUPPORTED",
+        "support_score": 0.2601,
+        "supporting_evidence_ids": [
+          "c859994e52d9",
+          "af460ebf684c"
+        ]
+      }
+    ],
+    "evidence_coverage": [
+      {
+        "requirement_id": "R1",
+        "status": "SUPPORTED",
+        "score": 0.2382,
+        "supporting_evidence_ids": [
+          "af460ebf684c"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R2",
+        "status": "SUPPORTED",
+        "score": 0.3381,
+        "supporting_evidence_ids": [
+          "c859994e52d9",
+          "af460ebf684c"
+        ],
+        "missing_reason": null
+      },
+      {
+        "requirement_id": "R3",
+        "status": "SUPPORTED",
+        "score": 0.2601,
+        "supporting_evidence_ids": [
+          "c859994e52d9",
+          "af460ebf684c"
+        ],
+        "missing_reason": null
+      }
+    ],
+    "missing_requirements": [],
+    "retry_reason": "coverage_stagnant",
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 2,
+    "repair_attempts": 0,
+    "total_control_steps": 1,
+    "claims": null,
+    "claim_verifications": null,
+    "contradictions": null,
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": 0.2774,
+    "refined_context": null
+  }
+]

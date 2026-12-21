@@ -1,0 +1,7 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+1,baseline_rag,What are the two main failures of traditional RAG systems identified in the paper?,factual,0.3,0,4,4,,14.734,,0.001619,5,0.6442,0.7687,1.0,0.25,0.3636,0.6053
+31,baseline_rag,Why does AC-RAG vary retrieval depth instead of using one fixed number of passages for every query?,analytical,0.4,0,8,8,,11.322,,0.002213,5,0.5418,0.809,1.0,0.25,0.2062,0.5614
+61,baseline_rag,How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?,comparative,0.4,0,8,8,,9.6,,0.002202,5,0.6156,0.8388,0.6,0.125,0.2985,0.4956
+86,baseline_rag,"According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",factual,0.3,0,4,4,,6.822,,0.001136,5,0.5721,0.8305,1.0,0.25,0.1739,0.5653
+106,baseline_rag,What exact value is given as the evidence threshold?,factual,0.3,0,4,4,,6.484,,0.000997,5,0.2835,0.797,1.0,0.5,0.3077,0.5776
+121,baseline_rag,What was AC-RAG's production latency after deployment in a real-world application?,factual,0.3,0,4,4,,4.355,,0.000926,3,0.2645,0.1074,0.2,0.0,0.1739,0.1492

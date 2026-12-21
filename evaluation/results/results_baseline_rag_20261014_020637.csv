@@ -1,0 +1,2 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+121,baseline_rag,"Compare the Transformer base and big models in terms of number of training steps, training hardware/time, dropout rate, ",comparative,0.7,0,12,12,,43.168,,0.003482,5,0.4002,0.8672,1.0,0.1667,0.3128,0.5494

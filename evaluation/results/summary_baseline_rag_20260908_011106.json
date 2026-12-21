@@ -1,0 +1,88 @@
+{
+  "config": "baseline_rag",
+  "total_queries": 46,
+  "errors": 28,
+  "critic_pass_rate": 0.0,
+  "avg_latency_s": 29.274,
+  "avg_retry_count": 0.0,
+  "metrics": {
+    "answer_relevance": {
+      "mean": 0.2726,
+      "std": 0.3488,
+      "min": 0.0,
+      "max": 0.8881
+    },
+    "completeness": {
+      "mean": 0.3696,
+      "std": 0.4699,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "composite": {
+      "mean": 0.2977,
+      "std": 0.1548,
+      "min": 0.0,
+      "max": 0.5901
+    },
+    "context_utilisation": {
+      "mean": 0.2047,
+      "std": 0.3309,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "faithfulness": {
+      "mean": 0.1923,
+      "std": 0.2467,
+      "min": 0.0,
+      "max": 0.6579
+    },
+    "mrr": {
+      "mean": 0.7223,
+      "std": 0.3249,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "precision@12": {
+      "mean": 0.1856,
+      "std": 0.0921,
+      "min": 0.0,
+      "max": 0.4167
+    },
+    "precision@4": {
+      "mean": 0.5057,
+      "std": 0.2743,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "precision@6": {
+      "mean": 0.3599,
+      "std": 0.1739,
+      "min": 0.0,
+      "max": 0.6667
+    },
+    "recall@12": {
+      "mean": 0.2644,
+      "std": 0.1638,
+      "min": 0.0,
+      "max": 0.6667
+    },
+    "recall@4": {
+      "mean": 0.2313,
+      "std": 0.1501,
+      "min": 0.0,
+      "max": 0.6667
+    },
+    "recall@6": {
+      "mean": 0.2529,
+      "std": 0.1486,
+      "min": 0.0,
+      "max": 0.6667
+    },
+    "rouge_l": {
+      "mean": 0.1213,
+      "std": 0.184,
+      "min": 0.0,
+      "max": 0.6667
+    }
+  }
+}

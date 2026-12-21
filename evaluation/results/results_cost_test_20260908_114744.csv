@@ -1,0 +1,2 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+1,cost_test,What are the two main failures of traditional RAG systems mentioned in the paper?,factual,0.3,0,4,4,True,20.138,,0.03387,7,0.6408,0.7641,1.0,0.25,0.2182,0.5746,5,5,5,5,5,5.0
