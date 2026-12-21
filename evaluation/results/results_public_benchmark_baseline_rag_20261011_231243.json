@@ -1,0 +1,6258 @@
+[
+  {
+    "id": 1,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What are two basic primary resources used to guage complexity?",
+    "reference_answer": "time and storage",
+    "generated_answer": "Two basic primary resources used to gauge complexity are time and storage .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.984,
+    "metrics": {
+      "faithfulness": 0.4534,
+      "answer_relevance": 0.8059,
+      "completeness": 0.6,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.4,
+      "composite": 0.5185
+    },
+    "token_usage": {
+      "total_tokens": 7229,
+      "prompt_tokens": 6876,
+      "completion_tokens": 353,
+      "total_cost_usd": 0.001051,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are two basic primary resources used to guage complexity?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What are two basic primary resources used to guage complexity?",
+          "rewritten_query": "What are the two basic primary resources used to gauge complexity?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific fact regarding resources used to gauge complexity, requiring a simple lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two basic primary resources used to gauge complexity?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What are two basic primary resources used to guage complexity?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 78,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 75,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the two basic primary resources used to gauge complexity",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "primary resources",
+          "gauge complexity"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Time is a basic primary resource used to gauge complexity.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Storage is a basic primary resource used to gauge complexity.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that computational complexity theory quantifies the amount of resources needed to solve problems, including time."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that computational complexity theory quantifies the amount of resources needed to solve problems, including storage."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 2,
+    "config": "public_benchmark_baseline_rag",
+    "query": "The traveling salesman problem is an example of what type of problem?",
+    "reference_answer": "A function problem",
+    "generated_answer": "The traveling salesman problem is an example of a function problem, which is a computational problem where a single output (of a total function) is expected for every input, and the output is more complex than just a yes or no answer .",
+    "intent": "factual",
+    "complexity_score": 0.2,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 9.25,
+    "metrics": {
+      "faithfulness": 0.6254,
+      "answer_relevance": 0.6821,
+      "completeness": 0.4,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.1333,
+      "composite": 0.4348
+    },
+    "token_usage": {
+      "total_tokens": 7523,
+      "prompt_tokens": 6985,
+      "completion_tokens": 538,
+      "total_cost_usd": 0.001371,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "The traveling salesman problem is an example of what type of problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "The traveling salesman problem is an example of what type of problem?",
+          "rewritten_query": "What type of problem is the traveling salesman problem an example of?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "The query requires a straightforward identification of the type of problem represented by the traveling salesman problem.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What type of problem is the traveling salesman problem an example of?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "The traveling salesman problem is an example of what type of problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 238,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 235,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 3,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of the traveling salesman problem",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "traveling salesman problem",
+          "definition"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Classification of the traveling salesman problem",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "traveling salesman problem",
+          "type of problem",
+          "classification"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The traveling salesman problem is an example of a function problem.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "A function problem is a computational problem where a single output (of a total function) is expected for every input.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The output of a function problem is more complex than just a yes or no answer.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the traveling salesman problem is a notable example of a function problem."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence defines a function problem as one where a single output (of a total function) is expected for every input."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence indicates that the output of a function problem is more complex than just a yes or no answer."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 3,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is the name given to the input string of a computational problem?",
+    "reference_answer": "problem instance",
+    "generated_answer": "The input string for a computational problem is referred to as a problem instance .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "f774328c6597",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 6.324,
+    "metrics": {
+      "faithfulness": 0.7974,
+      "answer_relevance": 0.7391,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.25,
+      "composite": 0.584
+    },
+    "token_usage": {
+      "total_tokens": 7135,
+      "prompt_tokens": 6866,
+      "completion_tokens": 269,
+      "total_cost_usd": 0.000999,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the name given to the input string of a computational problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the name given to the input string of a computational problem?",
+          "rewritten_query": "What is the term used to refer to the input string in a computational problem?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup regarding terminology in computational problems.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the term used to refer to the input string in a computational problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is the name given to the input string of a computational problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 86,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 83,
+          "num_claims": 1
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 1,
+          "docs_count": 3,
+          "total_claims": 1,
+          "supported_claims": 1
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of the term used for the input string in computational problems",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "input string",
+          "computational problem",
+          "term"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The input string for a computational problem is referred to as a problem instance.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the input string for a computational problem is referred to as a problem instance."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 4,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What does computational complexity theory most specifically seek to answer?",
+    "reference_answer": "computational problems",
+    "generated_answer": "Computational complexity theory most specifically seeks to classify computational problems according to their inherent difficulty and to relate those classes to each other. It aims to determine the practical limits on what computers can and cannot do by quantifying the amount of resources needed to solve these problems, such as time and storage, and by studying mathematical models of computation .",
+    "intent": "factual",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 11.619,
+    "metrics": {
+      "faithfulness": 0.7115,
+      "answer_relevance": 0.6813,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.0645,
+      "composite": 0.5581
+    },
+    "token_usage": {
+      "total_tokens": 7960,
+      "prompt_tokens": 7091,
+      "completion_tokens": 869,
+      "total_cost_usd": 0.001316,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "rewritten_query": "What specific questions does computational complexity theory aim to answer?",
+          "intent": "factual",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query seeks specific information about the objectives of computational complexity theory, which requires synthesizing a few key concepts.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "factual",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.5,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What specific questions does computational complexity theory aim to answer?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 3
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 403,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 400,
+          "num_claims": 6
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 6,
+          "docs_count": 3,
+          "total_claims": 6,
+          "supported_claims": 5
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of computational complexity theory",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "computational complexity theory",
+          "definition"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Key questions addressed by computational complexity theory",
+        "requirement_type": "summary",
+        "priority": "high",
+        "keywords": [
+          "questions",
+          "computational complexity theory"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Importance of computational complexity theory in computer science",
+        "requirement_type": "summary",
+        "priority": "medium",
+        "keywords": [
+          "importance",
+          "computational complexity theory",
+          "computer science"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Computational complexity theory seeks to classify computational problems according to their inherent difficulty.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Computational complexity theory seeks to relate classes of computational problems to each other.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Computational complexity theory aims to determine the practical limits on what computers can and cannot do.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "Computational complexity theory quantifies the amount of resources needed to solve computational problems, such as time and storage.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C5",
+        "text": "Computational complexity theory studies mathematical models of computation.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C6",
+        "text": "Computational complexity theory is important in computer science.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that computational complexity theory focuses on classifying computational problems according to their inherent difficulty."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that computational complexity theory relates classes of computational problems to each other."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that one of the roles of computational complexity theory is to determine the practical limits on what computers can and cannot do."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence mentions that computational complexity theory quantifies the amount of resources needed to solve problems, such as time and storage."
+      },
+      {
+        "claim_id": "C5",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that computational complexity theory studies mathematical models of computation."
+      },
+      {
+        "claim_id": "C6",
+        "status": "UNSUPPORTED",
+        "support_score": 0.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [],
+        "reason": "The evidence does not provide information regarding the importance of computational complexity theory in computer science."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 6,
+      "fetch_k": 18,
+      "lambda_mult": 0.5,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 5,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is another name for any given measure of input associated with a problem?",
+    "reference_answer": "instances",
+    "generated_answer": "Another name for any given measure of input associated with a problem is a \"problem instance\". The input string for a computational problem is referred to as a problem instance, which should not be confused with the problem itself .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.738,
+    "metrics": {
+      "faithfulness": 0.7189,
+      "answer_relevance": 0.7059,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.05,
+      "composite": 0.5216
+    },
+    "token_usage": {
+      "total_tokens": 7470,
+      "prompt_tokens": 6971,
+      "completion_tokens": 499,
+      "total_cost_usd": 0.001076,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is another name for any given measure of input associated with a problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is another name for any given measure of input associated with a problem?",
+          "rewritten_query": "What is another name for any given measure of input that is associated with a problem?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific term or synonym related to a measure of input in problem-solving contexts, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is another name for any given measure of input that is associated with a problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is another name for any given measure of input associated with a problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 235,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 232,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 3,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the term that refers to a measure of input associated with a problem.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "measure of input",
+          "problem",
+          "term",
+          "synonym"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Another name for any given measure of input associated with a problem is a 'problem instance'.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The input string for a computational problem is referred to as a problem instance.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "A problem instance should not be confused with the problem itself.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that a problem instance is the input string for a computational problem."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the input string for a computational problem is referred to as a problem instance."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence clearly indicates that a problem instance should not be confused with the problem itself."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 6,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+    "reference_answer": "computational complexity theory",
+    "generated_answer": "The field of computer science that analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve a given problem is known as computational complexity theory. This theory focuses on classifying computational problems according to their inherent difficulty and quantifying the amount of resources needed to solve them, such as time and storage .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.468,
+    "metrics": {
+      "faithfulness": 0.723,
+      "answer_relevance": 0.7635,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.1017,
+      "composite": 0.5843
+    },
+    "token_usage": {
+      "total_tokens": 7598,
+      "prompt_tokens": 7057,
+      "completion_tokens": 541,
+      "total_cost_usd": 0.000999,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+          "rewritten_query": "What field of computer science analyzes all possible algorithms collectively to determine the resource requirements needed to solve a given problem?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific field of study within computer science, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms collectively to determine the resource requirements needed to solve a given problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 385,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 382,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 3,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the field of computer science that analyzes algorithms and their resource requirements.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "field of computer science",
+          "analyze algorithms",
+          "resource requirements"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The field of computer science that analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve a given problem is known as computational complexity theory.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Computational complexity theory focuses on classifying computational problems according to their inherent difficulty.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Computational complexity theory quantifies the amount of resources needed to solve computational problems, such as time and storage.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that computational complexity theory analyzes all possible algorithms to classify problems based on resource requirements."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that computational complexity theory focuses on classifying computational problems according to their inherent difficulty."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that computational complexity theory quantifies the resources needed to solve problems, including time and storage."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 7,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What kind of graph is an example of an input used in a decision problem?",
+    "reference_answer": "arbitrary graph",
+    "generated_answer": "An example of an input used in a decision problem is an arbitrary graph, where the problem consists in deciding whether the given graph is connected or not .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 7.329,
+    "metrics": {
+      "faithfulness": 0.5907,
+      "answer_relevance": 0.7708,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.1333,
+      "composite": 0.5256
+    },
+    "token_usage": {
+      "total_tokens": 7302,
+      "prompt_tokens": 6920,
+      "completion_tokens": 382,
+      "total_cost_usd": 0.000883,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What kind of graph is an example of an input used in a decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What kind of graph is an example of an input used in a decision problem?",
+          "rewritten_query": "What type of graph serves as an example of an input used in a decision problem?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a specific example of a graph type related to decision problems, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What type of graph serves as an example of an input used in a decision problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What kind of graph is an example of an input used in a decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 160,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 157,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the type of graph used as input in decision problems",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "graph",
+          "decision problem",
+          "input type"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "An example of an input used in a decision problem is an arbitrary graph.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The problem consists in deciding whether the given graph is connected or not.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that an arbitrary graph is an example of an input used in a decision problem."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the problem consists of deciding whether the given graph is connected or not."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 8,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+    "reference_answer": "binary alphabet",
+    "generated_answer": "The alphabet most commonly used in a problem instance is the binary alphabet, which is the set {0,1} .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 6.8,
+    "metrics": {
+      "faithfulness": 0.4827,
+      "answer_relevance": 0.7409,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.1905,
+      "composite": 0.5095
+    },
+    "token_usage": {
+      "total_tokens": 7265,
+      "prompt_tokens": 6908,
+      "completion_tokens": 357,
+      "total_cost_usd": 0.000866,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+          "rewritten_query": "What is the name of the alphabet that is most commonly used in a problem instance?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup regarding the name of an alphabet.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the name of the alphabet that is most commonly used in a problem instance?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 105,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 102,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the name of the alphabet commonly used in problem instances.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "alphabet",
+          "problem instance"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The alphabet most commonly used in a problem instance is the binary alphabet.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The binary alphabet is the set {0,1}.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the alphabet is usually taken to be the binary alphabet."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly defines the binary alphabet as the set {0,1}."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 9,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+    "reference_answer": "analysis of algorithms and computability theory",
+    "generated_answer": "The two fields of theoretical computer science that closely mirror computational complexity theory are analysis of algorithms and computability theory .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 7.062,
+    "metrics": {
+      "faithfulness": 0.7014,
+      "answer_relevance": 0.8251,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.4615,
+      "composite": 0.6243
+    },
+    "token_usage": {
+      "total_tokens": 7351,
+      "prompt_tokens": 6920,
+      "completion_tokens": 431,
+      "total_cost_usd": 0.000913,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+          "rewritten_query": "What are the two fields of theoretical computer science that closely mirror computational complexity theory?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific fact regarding two fields related to computational complexity theory.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two fields of theoretical computer science that closely mirror computational complexity theory?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 155,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 152,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the two fields of theoretical computer science that are closely related to computational complexity theory.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "theoretical computer science",
+          "computational complexity theory",
+          "fields"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The analysis of algorithms is a field of theoretical computer science that closely mirrors computational complexity theory.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Computability theory is a field of theoretical computer science that closely mirrors computational complexity theory.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that analysis of algorithms is closely related to computational complexity theory."
+      },
+      {
+        "claim_id": "C2",
+        "status": "PARTIALLY_SUPPORTED",
+        "support_score": 0.8,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence mentions computability theory in relation to computational complexity theory, but does not explicitly state that they closely mirror each other."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 10,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+    "reference_answer": "computability theory",
+    "generated_answer": "The field of computer science primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms is computational complexity theory. This theory focuses on classifying computational problems according to their inherent difficulty and relates those classes to each other, thereby addressing what can and cannot be solved algorithmically .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 9.73,
+    "metrics": {
+      "faithfulness": 0.7178,
+      "answer_relevance": 0.7824,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.0702,
+      "composite": 0.5807
+    },
+    "token_usage": {
+      "total_tokens": 7710,
+      "prompt_tokens": 7072,
+      "completion_tokens": 638,
+      "total_cost_usd": 0.00106,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "rewritten_query": "What field of computer science is primarily concerned with determining the likelihood of whether a problem can ultimately be solved using algorithms?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific field within computer science, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether a problem can ultimately be solved using algorithms?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 395,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 392,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 3,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the field of computer science that focuses on the solvability of problems using algorithms.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "field of computer science",
+          "solvability",
+          "algorithms"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The field of computer science primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms is computational complexity theory.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Computational complexity theory focuses on classifying computational problems according to their inherent difficulty.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Computational complexity theory relates classes of computational problems to each other.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "Computational complexity theory addresses what can and cannot be solved algorithmically.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "PARTIALLY_SUPPORTED",
+        "support_score": 0.8,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence discusses computational complexity theory's focus on classifying problems and their difficulty, but does not explicitly mention determining the likelihood of solvability."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that computational complexity theory focuses on classifying computational problems according to their inherent difficulty."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that computational complexity theory relates classes of computational problems to each other."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that computational complexity theory determines the practical limits on what computers can and cannot do algorithmically."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 11,
+    "config": "public_benchmark_baseline_rag",
+    "query": "If two integers are multiplied and output a value, what is this expression set called?",
+    "reference_answer": "set of triples",
+    "generated_answer": "The expression set for multiplying two integers, which can be expressed as the set of triples (a, b, c) such that the relation a \u00d7 b = c holds, is referred to as a decision problem. This corresponds to deciding whether a given triple is a member of this set .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "f774328c6597",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 9.025,
+    "metrics": {
+      "faithfulness": 0.373,
+      "answer_relevance": 0.6941,
+      "completeness": 0.4,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.1176,
+      "composite": 0.3836
+    },
+    "token_usage": {
+      "total_tokens": 7704,
+      "prompt_tokens": 7032,
+      "completion_tokens": 672,
+      "total_cost_usd": 0.001074,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and output a value, what is this expression set called?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and output a value, what is this expression set called?",
+          "rewritten_query": "What is the term used to describe the expression when two integers are multiplied to produce a value?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup regarding terminology.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the term used to describe the expression when two integers are multiplied to produce a value?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and output a value, what is this expression set called?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            3
+          ],
+          "answer_chars": 262,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 259,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 3,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C2",
+              "claim_id_1": "C1",
+              "claim_id_2": "C2",
+              "evidence_id_1": "E3",
+              "evidence_id_2": "E3",
+              "conflict_description": "C1 states that the expression set for multiplying two integers can be expressed as a set of triples, while C2 states that this expression set is referred to as a decision problem. However, the evidence indicates that the expression set for multiplying integers is a function problem, not a decision problem, leading to a contradiction.",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of the term used for the expression of multiplying two integers",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "multiplication",
+          "integers",
+          "expression term"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The expression set for multiplying two integers can be expressed as the set of triples (a, b, c) such that the relation a \u00d7 b = c holds.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The expression set for multiplying two integers is referred to as a decision problem.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Deciding whether a given triple is a member of the set corresponds to a decision problem.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence explicitly states that the expression set for multiplying two integers can be expressed as the set of triples (a, b, c) such that the relation a \u00d7 b = c holds."
+      },
+      {
+        "claim_id": "C2",
+        "status": "PARTIALLY_SUPPORTED",
+        "support_score": 0.8,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence describes the expression set for multiplying integers as a decision problem but does not explicitly label it as such."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence confirms that deciding whether a given triple is a member of the set corresponds to solving the problem of multiplying two numbers, which is a decision problem."
+      }
+    ],
+    "contradictions": [
+      {
+        "id": "C1_C2",
+        "claim_id_1": "C1",
+        "claim_id_2": "C2",
+        "evidence_id_1": "E3",
+        "evidence_id_2": "E3",
+        "conflict_description": "C1 states that the expression set for multiplying two integers can be expressed as a set of triples, while C2 states that this expression set is referred to as a decision problem. However, the evidence indicates that the expression set for multiplying integers is a function problem, not a decision problem, leading to a contradiction.",
+        "resolution_status": "unresolved"
+      }
+    ],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 12,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+    "reference_answer": "Computational complexity theory",
+    "generated_answer": "The branch of theoretical computer science that deals with broadly classifying computational problems by difficulty and class of relationship is called computational complexity theory .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 6.661,
+    "metrics": {
+      "faithfulness": 0.7868,
+      "answer_relevance": 0.8523,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.2222,
+      "composite": 0.6389
+    },
+    "token_usage": {
+      "total_tokens": 7229,
+      "prompt_tokens": 6919,
+      "completion_tokens": 310,
+      "total_cost_usd": 0.00084,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+          "rewritten_query": "What branch of theoretical computer science is responsible for broadly classifying computational problems by their difficulty and the relationships between different classes?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific branch of theoretical computer science, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What branch of theoretical computer science is responsible for broadly classifying computational problems by their difficulty and the relationships between different classes?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 188,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 185,
+          "num_claims": 1
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 1,
+          "docs_count": 3,
+          "total_claims": 1,
+          "supported_claims": 1
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the branch of theoretical computer science that classifies computational problems by difficulty.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "theoretical computer science",
+          "classifying computational problems",
+          "difficulty"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The branch of theoretical computer science that deals with broadly classifying computational problems by difficulty and class of relationship is called computational complexity theory.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that computational complexity theory focuses on classifying computational problems according to their inherent difficulty."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 13,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What will the output be for a member of the language of a decision problem?",
+    "reference_answer": "yes",
+    "generated_answer": "The output for a member of the language of a decision problem will be \"yes\" .",
+    "intent": "factual",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "f774328c6597",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 7.242,
+    "metrics": {
+      "faithfulness": 0.4768,
+      "answer_relevance": 0.8401,
+      "completeness": 0.6,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.125,
+      "composite": 0.475
+    },
+    "token_usage": {
+      "total_tokens": 7301,
+      "prompt_tokens": 6917,
+      "completion_tokens": 384,
+      "total_cost_usd": 0.001191,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem?",
+          "rewritten_query": "What will the output be for a member of the language of a decision problem in computational theory?",
+          "intent": "factual",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires understanding the output characteristics of decision problems, which involves some reasoning about computational theory.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "factual",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.5,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem in computational theory?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 3
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 80,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 77,
+          "num_claims": 1
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 1,
+          "docs_count": 3,
+          "total_claims": 1,
+          "supported_claims": 1
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of a decision problem in computational theory",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "decision problem",
+          "computational theory"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Explanation of what it means for an input to be a member of the language of a decision problem",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "member",
+          "language",
+          "decision problem"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Description of the expected output for a member of the language of a decision problem",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "output",
+          "member",
+          "language",
+          "decision problem"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The output for a member of the language of a decision problem will be 'yes'.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that the output for a member of the language of a decision problem is 'yes'."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 6,
+      "fetch_k": 18,
+      "lambda_mult": 0.5,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 14,
+    "config": "public_benchmark_baseline_rag",
+    "query": "Is a problem instance typically characterized as abstract or concrete?",
+    "reference_answer": "concrete",
+    "generated_answer": "A problem instance is typically characterized as concrete. It is described as a particular input to the problem, in contrast to the problem itself, which is abstract .",
+    "intent": "comparative",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.988,
+    "metrics": {
+      "faithfulness": 0.5635,
+      "answer_relevance": 0.857,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.0714,
+      "composite": 0.565
+    },
+    "token_usage": {
+      "total_tokens": 7678,
+      "prompt_tokens": 7008,
+      "completion_tokens": 670,
+      "total_cost_usd": 0.001069,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "rewritten_query": "Is a problem instance typically characterized as abstract or concrete?",
+          "intent": "comparative",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a comparison between two characteristics of a problem instance.",
+          "num_sub_queries": 0,
+          "num_requirements": 4
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "comparative",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.6,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 4
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 170,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 167,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 3,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Define what is meant by 'abstract' in the context of problem instances.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "abstract",
+          "problem instance"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Define what is meant by 'concrete' in the context of problem instances.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "concrete",
+          "problem instance"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Provide examples of problem instances that are characterized as abstract.",
+        "requirement_type": "example",
+        "priority": "medium",
+        "keywords": [
+          "abstract",
+          "problem instance",
+          "examples"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R4",
+        "requirement": "Provide examples of problem instances that are characterized as concrete.",
+        "requirement_type": "example",
+        "priority": "medium",
+        "keywords": [
+          "concrete",
+          "problem instance",
+          "examples"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "A problem instance is typically characterized as concrete.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R4"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "A problem instance is described as a particular input to the problem.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R4"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The problem itself is characterized as abstract.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "The distinction is made between a problem instance (concrete) and the problem itself (abstract).",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1",
+          "R4"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that a problem instance is a concrete utterance."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence describes a problem instance as a particular input to the problem."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence characterizes the problem itself as an abstract question to be solved."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence makes a clear distinction between a concrete problem instance and the abstract problem itself."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 6,
+      "fetch_k": 18,
+      "lambda_mult": 0.6,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 15,
+    "config": "public_benchmark_baseline_rag",
+    "query": "How can function problems typically be restated?",
+    "reference_answer": "decision problems",
+    "generated_answer": "Function problems can typically be restated as decision problems. For example, the multiplication of two integers can be expressed as the set of triples (a, b, c) such that the relation a \u00d7 b = c holds. Deciding whether a given triple is a member of this set corresponds to solving the problem of multiplying two numbers .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "f774328c6597",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 9.478,
+    "metrics": {
+      "faithfulness": 0.4153,
+      "answer_relevance": 0.59,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.0702,
+      "composite": 0.4418
+    },
+    "token_usage": {
+      "total_tokens": 7630,
+      "prompt_tokens": 7038,
+      "completion_tokens": 592,
+      "total_cost_usd": 0.001027,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How can function problems typically be restated?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How can function problems typically be restated?",
+          "rewritten_query": "How can function problems typically be restated in different forms?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the various ways function problems can be reformulated, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How can function problems typically be restated in different forms?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How can function problems typically be restated?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 325,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 322,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 3,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Examples of different forms in which function problems can be restated",
+        "requirement_type": "summary",
+        "priority": "high",
+        "keywords": [
+          "function problems",
+          "restated forms",
+          "examples"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Definitions of function problems and their characteristics",
+        "requirement_type": "definition",
+        "priority": "medium",
+        "keywords": [
+          "function problems",
+          "definition",
+          "characteristics"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Function problems can typically be restated as decision problems.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The multiplication of two integers can be expressed as the set of triples (a, b, c) such that the relation a \u00d7 b = c holds.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Deciding whether a given triple is a member of the set (a, b, c) corresponds to solving the problem of multiplying two numbers.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that function problems can be recast as decision problems."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly confirms that the multiplication of two integers can be expressed as the set of triples (a, b, c) such that a \u00d7 b = c."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that deciding whether a given triple is a member of the set corresponds to solving the problem of multiplying two numbers."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 16,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+    "reference_answer": "round trip through all sites in Milan",
+    "generated_answer": "One example of an instance that the quantitative answer to the traveling salesman problem fails to answer is: asking for a round trip through all sites in Milan whose total length is at most 10 km. This instance is different from the instance of the decision version of the traveling salesman problem, which asks if there is a route of at most 2000 kilometres passing through all of Germany's 15 largest cities .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 9.56,
+    "metrics": {
+      "faithfulness": 0.3453,
+      "answer_relevance": 0.7923,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.175,
+      "composite": 0.4892
+    },
+    "token_usage": {
+      "total_tokens": 7789,
+      "prompt_tokens": 7085,
+      "completion_tokens": 704,
+      "total_cost_usd": 0.001101,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+          "rewritten_query": "What is one example of a situation where the quantitative answer to the traveling salesman problem does not provide a solution?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of a specific instance where the traveling salesman problem's quantitative solution is inadequate.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of a situation where the quantitative answer to the traveling salesman problem does not provide a solution?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 415,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 412,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Provide an example of a situation where the traveling salesman problem fails to yield a practical solution.",
+        "requirement_type": "example",
+        "priority": "high",
+        "keywords": [
+          "traveling salesman problem",
+          "example",
+          "failure"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Explain why the quantitative answer to the traveling salesman problem is insufficient in the provided example.",
+        "requirement_type": "analytical",
+        "priority": "high",
+        "keywords": [
+          "traveling salesman problem",
+          "quantitative answer",
+          "insufficiency"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The quantitative answer to the traveling salesman problem fails to answer the question of a round trip through all sites in Milan whose total length is at most 10 km.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The instance of the decision version of the traveling salesman problem asks if there is a route of at most 2000 kilometres passing through all of Germany's 15 largest cities.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the quantitative answer to the traveling salesman problem instance is of little use for solving other instances, such as the one in Milan."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly describes the instance of the decision version of the traveling salesman problem as asking if there is a route of at most 2000 kilometres passing through all of Germany's 15 largest cities."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 17,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is another term for the string of a problem instance?",
+    "reference_answer": "bitstrings",
+    "generated_answer": "Another term for the string of a problem instance is a \"problem instance\" itself, as it is referred to as an input string for a computational problem .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.043,
+    "metrics": {
+      "faithfulness": 0.7631,
+      "answer_relevance": 0.8395,
+      "completeness": 0.6,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.0,
+      "composite": 0.5072
+    },
+    "token_usage": {
+      "total_tokens": 7419,
+      "prompt_tokens": 6924,
+      "completion_tokens": 495,
+      "total_cost_usd": 0.000952,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is another term for the string of a problem instance?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is another term for the string of a problem instance?",
+          "rewritten_query": "What is another term for the string representation of a problem instance?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup for a synonym.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is another term for the string representation of a problem instance?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is another term for the string of a problem instance?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 154,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 151,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the synonym for 'string representation' in the context of problem instances.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "string representation",
+          "problem instance",
+          "synonym"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Another term for the string of a problem instance is a 'problem instance' itself.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The string of a problem instance is referred to as an input string for a computational problem.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that the input string for a computational problem is referred to as a problem instance."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the input string for a computational problem is referred to as a problem instance."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 18,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is the term for the set of all connected graphs related to this decision problem?",
+    "reference_answer": "formal language",
+    "generated_answer": "The term for the set of all connected graphs related to this decision problem is the formal language associated with the decision problem of determining whether a given graph is connected or not .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 7.159,
+    "metrics": {
+      "faithfulness": 0.5378,
+      "answer_relevance": 0.8235,
+      "completeness": 0.4,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.1143,
+      "composite": 0.4418
+    },
+    "token_usage": {
+      "total_tokens": 7268,
+      "prompt_tokens": 6936,
+      "completion_tokens": 332,
+      "total_cost_usd": 0.000856,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs related to this decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs related to this decision problem?",
+          "rewritten_query": "What is the term for the set of all connected graphs associated with this decision problem?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific term related to connected graphs in the context of a decision problem, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs associated with this decision problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs related to this decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 199,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 196,
+          "num_claims": 1
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 1,
+          "docs_count": 3,
+          "total_claims": 1,
+          "supported_claims": 1
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of the term for the set of all connected graphs in relation to decision problems",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "connected graphs",
+          "decision problem",
+          "term"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The term for the set of all connected graphs related to this decision problem is the formal language associated with the decision problem of determining whether a given graph is connected or not.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that the formal language associated with the decision problem of determining if a graph is connected is the set of all connected graphs."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 19,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What are the two integer responses to a decision problem?",
+    "reference_answer": "1 or 0",
+    "generated_answer": "The two integer responses to a decision problem are either 1 or 0, which correspond to the answers yes or no, respectively .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "f774328c6597",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.062,
+    "metrics": {
+      "faithfulness": 0.5234,
+      "answer_relevance": 0.8384,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.24,
+      "composite": 0.587
+    },
+    "token_usage": {
+      "total_tokens": 7522,
+      "prompt_tokens": 6953,
+      "completion_tokens": 569,
+      "total_cost_usd": 0.001,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem?",
+          "rewritten_query": "What are the two integer responses to a decision problem in computer science?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a straightforward fact lookup regarding decision problems in computer science.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.6,
+          "dense_weight": 0.4
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem in computer science?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 127,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 124,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 3,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of a decision problem in computer science",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "decision problem",
+          "computer science"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "List of the two integer responses associated with decision problems",
+        "requirement_type": "value",
+        "priority": "critical",
+        "keywords": [
+          "integer responses",
+          "decision problem"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The two integer responses to a decision problem are either 1 or 0.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "1 corresponds to the answer yes.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "0 corresponds to the answer no.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "A decision problem in computer science has two integer responses.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that a decision problem's answer is either yes or no, or alternately either 1 or 0."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the answer yes corresponds to the integer 1."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the answer no corresponds to the integer 0."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that a decision problem has two possible responses, which can be represented as integers."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.6,
+      "dense_weight": 0.4
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 20,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is one way in which graphs can be encoded?",
+    "reference_answer": "adjacency matrices",
+    "generated_answer": "One way in which graphs can be encoded is by using their adjacency matrices, or by encoding their adjacency lists in binary .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.023,
+    "metrics": {
+      "faithfulness": 0.2651,
+      "answer_relevance": 0.7741,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.1667,
+      "composite": 0.4678
+    },
+    "token_usage": {
+      "total_tokens": 7224,
+      "prompt_tokens": 6882,
+      "completion_tokens": 342,
+      "total_cost_usd": 0.000853,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is one way in which graphs can be encoded?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is one way in which graphs can be encoded?",
+          "rewritten_query": "What is one method for encoding graphs?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific method, which can be answered with a single fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is one method for encoding graphs?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is one way in which graphs can be encoded?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 128,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 125,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify a method for encoding graphs",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "graph encoding",
+          "method",
+          "definition"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Graphs can be encoded using their adjacency matrices.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Graphs can be encoded by encoding their adjacency lists in binary.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that graphs can be encoded directly via their adjacency matrices."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly mentions that graphs can be encoded by encoding their adjacency lists in binary."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 21,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+    "reference_answer": null,
+    "generated_answer": "One example of an instance that the qualitative answer to the traveling salesman problem fails to answer is: asking for a round trip through all sites in Milan whose total length is at most 10 km. The quantitative answer to this particular problem instance is of little use for solving other instances of the problem, such as the one regarding a route of at most 2000 kilometres passing through all of Germany's 15 largest cities .",
+    "intent": "factual",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 13.303,
+    "metrics": {
+      "faithfulness": 0.3274,
+      "answer_relevance": 0.8021,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "composite": 0.5657
+    },
+    "token_usage": {
+      "total_tokens": 8276,
+      "prompt_tokens": 7238,
+      "completion_tokens": 1038,
+      "total_cost_usd": 0.001324,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+          "rewritten_query": "What is one example of a situation where the qualitative answer to the traveling salesman problem fails to provide a solution?",
+          "intent": "factual",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires identifying a specific example related to the limitations of qualitative solutions to the traveling salesman problem.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "factual",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.5,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of a situation where the qualitative answer to the traveling salesman problem fails to provide a solution?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 434,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 431,
+          "num_claims": 6
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 6,
+          "docs_count": 3,
+          "total_claims": 6,
+          "supported_claims": 6
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Provide an example of a situation where qualitative solutions to the traveling salesman problem are inadequate.",
+        "requirement_type": "fact",
+        "priority": "high",
+        "keywords": [
+          "qualitative answer",
+          "traveling salesman problem",
+          "example",
+          "limitations"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "An example of an instance where qualitative solutions to the traveling salesman problem are inadequate is asking for a round trip through all sites in Milan whose total length is at most 10 km.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The quantitative answer to the problem instance regarding a round trip through all sites in Milan is of little use for solving other instances of the problem.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "One such other instance of the problem is regarding a route of at most 2000 kilometres passing through all of Germany's 15 largest cities.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "The total length of the round trip through all sites in Milan is at most 10 km.",
+        "claim_type": "numeric",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C5",
+        "text": "The route in the other instance is of at most 2000 kilometres.",
+        "claim_type": "numeric",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C6",
+        "text": "The other instance involves passing through all of Germany's 15 largest cities.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that asking for a round trip through all sites in Milan whose total length is at most 10 km is an instance where qualitative solutions are inadequate."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the quantitative answer to the problem instance regarding a round trip through all sites in Milan is of little use for solving other instances."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence provides the specific instance of a route of at most 2000 kilometres passing through all of Germany's 15 largest cities."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that the total length of the round trip through all sites in Milan is at most 10 km."
+      },
+      {
+        "claim_id": "C5",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly mentions that the route in the other instance is of at most 2000 kilometres."
+      },
+      {
+        "claim_id": "C6",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the other instance involves passing through all of Germany's 15 largest cities."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 6,
+      "fetch_k": 18,
+      "lambda_mult": 0.5,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 22,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+    "reference_answer": null,
+    "generated_answer": "The term for the set of all unconnected graphs related to this decision problem is not explicitly provided in the approved evidence context. The context only mentions the formal language associated with the decision problem of determining whether a graph is connected, which is the set of all connected graphs . Therefore, the provided documents do not contain sufficient information to answer this question.",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "f774328c6597",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 4.545,
+    "metrics": {
+      "faithfulness": 0.3182,
+      "answer_relevance": 0.779,
+      "completeness": 0.4,
+      "context_utilisation": 0.3333,
+      "composite": 0.4576
+    },
+    "token_usage": {
+      "total_tokens": 5028,
+      "prompt_tokens": 4797,
+      "completion_tokens": 231,
+      "total_cost_usd": 0.000589,
+      "llm_calls": 3
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+          "rewritten_query": "What is the term for the set of all unconnected graphs related to the decision problem in graph theory?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a specific term in graph theory, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to the decision problem in graph theory?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": false,
+          "confidence": 0.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 411,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 408,
+          "num_claims": 0
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 0,
+          "docs_count": 3,
+          "skipped": true
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of the term for the set of all unconnected graphs in graph theory",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "unconnected graphs",
+          "decision problem",
+          "graph theory"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [],
+    "claim_verifications": [],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 23,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+    "reference_answer": null,
+    "generated_answer": "The process that classifies problems that can and cannot be solved with appropriately restricted resources is known as computational complexity theory. This theory formalizes the intuition of problem difficulty by introducing mathematical models of computation to study these problems and quantifying the amount of resources needed to solve them, such as time and storage .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 8.35,
+    "metrics": {
+      "faithfulness": 0.6879,
+      "answer_relevance": 0.6936,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "composite": 0.6287
+    },
+    "token_usage": {
+      "total_tokens": 7556,
+      "prompt_tokens": 7022,
+      "completion_tokens": 534,
+      "total_cost_usd": 0.00099,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "rewritten_query": "What is the process that classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query seeks a specific definition of a classification process, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the process that classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 376,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 373,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 3,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of the process that classifies problems based on solvability with unlimited resources",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "classification process",
+          "problems",
+          "unlimited resources"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The process that classifies problems that can and cannot be solved with appropriately restricted resources is known as computational complexity theory.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Computational complexity theory formalizes the intuition of problem difficulty by introducing mathematical models of computation.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Computational complexity theory quantifies the amount of resources needed to solve problems, such as time and storage.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that computational complexity theory classifies problems that can or cannot be solved with restricted resources."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that computational complexity theory formalizes the intuition of problem difficulty by introducing mathematical models of computation."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that computational complexity theory quantifies the amount of resources needed to solve problems, including time and storage."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 24,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+    "reference_answer": null,
+    "generated_answer": "A computational problem can be viewed as an infinite collection of instances together with a solution for every instance .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 6.008,
+    "metrics": {
+      "faithfulness": 0.7018,
+      "answer_relevance": 0.7045,
+      "completeness": 0.4,
+      "context_utilisation": 0.3333,
+      "composite": 0.5349
+    },
+    "token_usage": {
+      "total_tokens": 7167,
+      "prompt_tokens": 6890,
+      "completion_tokens": 277,
+      "total_cost_usd": 0.000816,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+          "rewritten_query": "What is a limited collection of instances along with a solution for each instance?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query seeks a specific definition or concept related to instances and solutions.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is a limited collection of instances along with a solution for each instance?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 125,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 122,
+          "num_claims": 1
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 1,
+          "docs_count": 3,
+          "total_claims": 1,
+          "supported_claims": 1
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Definition of a limited collection of instances with solutions",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "limited collection",
+          "instances",
+          "solution"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "A computational problem can be viewed as an infinite collection of instances together with a solution for every instance.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that a computational problem consists of an infinite collection of instances along with a solution for each instance."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 4,
+      "fetch_k": 12,
+      "lambda_mult": 0.7,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "shallow",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  },
+  {
+    "id": 25,
+    "config": "public_benchmark_baseline_rag",
+    "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+    "reference_answer": null,
+    "generated_answer": "Two fields of theoretical computer science that closely mirror computational complexity theory are analysis of algorithms and computability theory .",
+    "intent": "comparative",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 9.079,
+    "metrics": {
+      "faithfulness": 0.6968,
+      "answer_relevance": 0.7511,
+      "completeness": 0.8,
+      "context_utilisation": 0.3333,
+      "composite": 0.6453
+    },
+    "token_usage": {
+      "total_tokens": 7571,
+      "prompt_tokens": 6937,
+      "completion_tokens": 634,
+      "total_cost_usd": 0.001037,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+          "rewritten_query": "What are two fields of theoretical computer science that closely mirror the theory of computational simplicity?",
+          "intent": "comparative",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires identifying and comparing two specific fields within theoretical computer science.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror the theory of computational simplicity?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "ablation_skip": true,
+          "context_chars": 6127
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 151,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 148,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the first field of theoretical computer science that mirrors computational simplicity theory.",
+        "requirement_type": "comparison",
+        "priority": "high",
+        "keywords": [
+          "theoretical computer science",
+          "computational simplicity theory",
+          "field 1"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Identify the second field of theoretical computer science that mirrors computational simplicity theory.",
+        "requirement_type": "comparison",
+        "priority": "high",
+        "keywords": [
+          "theoretical computer science",
+          "computational simplicity theory",
+          "field 2"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The first field of theoretical computer science that mirrors computational complexity theory is analysis of algorithms.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The second field of theoretical computer science that mirrors computational complexity theory is computability theory.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that a key distinction between analysis of algorithms and computational complexity theory is that the former analyzes resources needed by a particular algorithm, confirming that analysis of algorithms mirrors computational complexity theory."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence mentions that computability theory is closely related to computational complexity theory, confirming that it is another field that mirrors computational complexity theory."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "all",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null
+  }
+]

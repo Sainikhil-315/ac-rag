@@ -1,0 +1,7 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+1,full,What are the two main failures of traditional RAG systems identified in the paper?,factual,0.3,0,4,4,True,16.442,,0.002011,7,0.5836,0.7687,1.0,0.25,0.3636,0.5932,5,5,5,5,5,5.0
+31,full,Why does AC-RAG vary retrieval depth instead of using one fixed number of passages for every query?,analytical,0.4,0,8,8,True,17.907,,0.002166,7,0.5605,0.81,0.8,0.25,0.1798,0.5201,5,5,5,5,5,5.0
+61,full,How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?,comparative,0.4,0,8,8,True,17.154,,0.002836,7,0.5748,0.8453,0.8,0.25,0.1591,0.5258,5,5,5,5,5,5.0
+86,full,"According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",factual,0.3,1,4,4,,6.344,Max retries exhausted without a passing answer.,0.00029,2,0.0,0.0986,0.2,0.0,0.0,0.0597,,,,,,
+106,full,What exact value is given as the evidence threshold?,factual,0.3,1,6,6,,7.263,Max retries exhausted without a passing answer.,0.000267,2,0.0,0.0838,0.2,0.0,0.0,0.0568,,,,,,
+121,full,What was AC-RAG's production latency after deployment in a real-world application?,factual,0.3,1,6,6,,6.981,Max retries exhausted without a passing answer.,0.000281,2,0.0,0.0524,0.2,0.0,0.1026,0.071,,,,,,

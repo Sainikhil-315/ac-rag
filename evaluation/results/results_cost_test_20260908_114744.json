@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "config": "cost_test",
+    "query": "What are the two main failures of traditional RAG systems mentioned in the paper?",
+    "reference_answer": "Fixed retrieval depth regardless of query complexity and lack of comparison between generated responses and retrieved evidence.",
+    "generated_answer": "The two main failures of traditional RAG systems mentioned in the paper are: 1) the depth to retrieval is fixed, irrespective of the complexity of the query, and 2) responses generated are not compared to the evidence found .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "95f1f3395f8b",
+      "cfd253ba7472",
+      "c49fb544e05a",
+      "101f3f510b61"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": "The answer accurately identifies the two main failures of traditional RAG systems as mentioned in the source context: fixed retrieval depth and lack of comparison of generated responses to evidence. All claims are supported by the context, and the answer is concise and complete."
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 20.138,
+    "metrics": {
+      "faithfulness": 0.6408,
+      "answer_relevance": 0.7641,
+      "completeness": 1.0,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.2182,
+      "composite": 0.5746
+    },
+    "token_usage": {
+      "total_tokens": 11745,
+      "prompt_tokens": 11144,
+      "completion_tokens": 601,
+      "total_cost_usd": 0.03387,
+      "llm_calls": 7
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems mentioned in the paper?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems mentioned in the paper?",
+          "rewritten_query": "What are the two main failures of traditional Retrieval-Augmented Generation (RAG) systems mentioned in the paper?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires identifying two specific points from a single document, which is a straightforward fact lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional Retrieval-Augmented Generation (RAG) systems mentioned in the paper?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 2,
+          "total_coverage": 0.6472,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "docs_after_dedup": 4,
+          "docs_final": 4,
+          "context_chars": 7012,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems mentioned in the paper?",
+          "context_chars": 7012,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 0.95,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 228,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 225,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 4,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "What are the two main failures of traditional RAG systems mentioned in the paper?",
+          "passed": true,
+          "confidence": 0.8589,
+          "retry_reason": null
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+86,baseline_rag,"According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",factual,0.3,0,4,4,,8.121,,0.001093,5,0.5719,0.8455,1.0,0.25,0.1739,0.5683

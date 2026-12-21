@@ -1,0 +1,21 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+121,full,What type of visualizations are used to illustrate the attention mechanism?,factual,0.4,0,4,4,True,12.779,,0.000915,4,0.139,0.1137,0.2,0.0,0.1212,0.1148,,,,,,
+122,full,What does the term 'anaphora resolution' refer to in the context of the attention heads?,factual,0.4,0,4,4,True,10.025,,0.000958,4,0.149,0.0806,0.2,0.0,0.1026,0.1064,,,,,,
+123,full,How are the attentions for head 5 and head 6 depicted in Figure 4?,factual,0.4,0,5,5,True,51.145,,0.006279,22,0.5218,0.6835,0.8,0.2,0.5714,0.5553,5,5,5,5,5,5.0
+124,full,What does the excerpt suggest about the effectiveness of the attention heads for the word 'its'?,analytical,0.4,0,5,5,True,8.986,,0.000972,4,0.1588,0.1276,0.2,0.0,0.0625,0.1098,,,,,,
+125,full,What is the significance of the phrase 'making...moredifficult' in the context of attention heads?,analytical,0.4,1,9,9,False,143.416,Max retries exhausted without a passing answer.,0.017813,56,0.7415,0.6654,0.8,0.1111,0.1842,0.5004,5,5,5,5,5,5.0
+126,full,What layer of the encoder is being discussed in the provided excerpt?,factual,0.3,0,4,4,True,8.655,,0.000959,4,0.163,0.1935,0.2,0.0,0.1,0.1313,,,,,,
+127,full,What does the term 'attention heads' refer to?,factual,0.3,0,4,4,True,12.261,,0.002024,7,0.4449,0.7658,0.8,0.25,0.4194,0.536,5,5,5,5,5,5.0
+128,full,What visual representation is used to show the attention mechanism in the excerpt?,factual,0.3,0,4,4,True,13.848,,0.001621,7,0.7612,0.7167,1.0,0.5,0.1684,0.6293,5,5,5,5,4,4.8
+129,full,What is the main function of the attention mechanism as described in the excerpt?,factual,0.3,0,4,4,True,13.886,,0.002165,7,0.5473,0.7767,1.0,0.5,0.3659,0.638,5,5,5,5,5,5.0
+130,full,What does the excerpt imply about the complexity of the attention mechanism?,analytical,0.4,0,5,5,True,18.347,,0.00226,7,0.6731,0.6139,0.8,0.4,0.192,0.5358,4,4,5,5,4,4.4
+131,full,What is the role of colors in the attention visualizations?,factual,0.3,0,2,2,True,9.628,,0.000666,4,0.1304,0.0756,0.2,0.0,0.0714,0.0955,,,,,,
+132,full,What does the excerpt reveal about the attention mechanism's ability to handle dependencies?,analytical,0.4,0,5,5,True,10.427,,0.001136,4,0.1642,0.157,0.2,0.0,0.0556,0.1154,,,,,,
+133,full,What is the significance of the word 'making' in the attention visualization?,analytical,0.4,0,5,5,True,9.596,,0.001091,4,0.1466,0.0736,0.2,0.0,0.0588,0.0958,,,,,,
+134,full,What is the focus of the examples provided in Figure 5?,factual,0.3,0,4,4,True,12.859,,0.00147,7,0.513,0.5335,0.8,0.25,0.4865,0.5166,5,5,5,5,5,5.0
+135,full,How many layers are mentioned in the context of the encoder self-attention?,factual,0.3,0,4,4,True,10.585,,0.001912,7,0.5825,0.752,0.8,0.25,0.4444,0.5658,5,5,5,5,5,5.0
+136,full,What is the specific layer number from which the attention heads are taken in the examples?,factual,0.3,0,4,4,True,7.546,,0.000934,4,0.1467,0.1508,0.2,0.0,0.0909,0.1177,,,,,,
+137,full,What do the attention heads in layer 5 of the encoder self-attention seem to learn?,analytical,0.4,0,5,5,True,11.302,,0.001038,4,0.1424,0.1119,0.2,0.0,0.16,0.1229,,,,,,
+138,full,What type of behavior do many of the attention heads exhibit?,analytical,0.4,0,5,5,True,13.763,,0.002359,7,0.5054,0.5686,0.8,0.2,0.7368,0.5622,5,5,5,5,5,5.0
+139,full,How many different heads are mentioned in the examples from the encoder self-attention?,factual,0.3,0,4,4,True,7.739,,0.001076,4,0.1424,0.1338,0.2,0.0,0.08,0.1112,,,,,,
+140,full,What is the relationship between the attention heads and the tasks they perform?,analytical,0.4,0,6,6,True,16.036,,0.002159,7,0.526,0.6558,0.8,0.1667,0.274,0.4845,5,5,5,5,5,5.0

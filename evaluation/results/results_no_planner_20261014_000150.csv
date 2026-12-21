@@ -1,0 +1,50 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+72,no_planner,What is the training step time for the basemodel?,factual,0.3,0,4,4,True,16.004,,0.001083,6,0.477,0.7674,0.6,0.25,0.6667,0.5522,5,5,5,5,5,5.0
+73,no_planner,What is the value of β1 used in the Adam optimizer?,factual,0.3,0,4,4,True,15.683,,0.001284,6,0.3421,0.8364,0.4,0.25,1.0,0.5657,5,5,5,5,5,5.0
+74,no_planner,What is the significance of using beam search with a beam size of 4?,analytical,0.4,0,6,6,False,73.202,Max retries exhausted without a passing answer.,0.005426,16,0.411,0.8386,0.8,0.1667,0.3158,0.5064,4,4,5,5,5,4.6
+75,no_planner,What is the total number of training steps for the basemodel?,factual,0.3,0,4,4,True,14.751,,0.001591,6,0.5087,0.792,1.0,0.25,0.48,0.6061,5,5,5,5,5,5.0
+76,no_planner,What is the dropout rate used for the big model?,factual,0.3,0,4,4,True,10.319,,0.000986,3,0.1468,0.1046,0.2,0.0,0.069,0.1041,,,,,,
+77,no_planner,What is the base model's BLEU score on the English-to-German translation development set?,factual,0.3,0,4,4,True,17.256,,0.001941,6,0.5984,0.9198,1.0,0.5,0.6923,0.7421,5,5,5,5,5,5.0
+78,no_planner,How many layers does the Transformer model have in the English constituency parsing experiments?,factual,0.3,0,4,4,True,14.508,,0.001737,6,0.6267,0.8203,1.0,0.25,0.72,0.6834,5,5,5,5,5,5.0
+79,no_planner,What is the dropout rate used in the base model?,factual,0.3,0,4,4,True,14.267,,0.001677,6,0.3802,0.8397,1.0,0.5,0.9565,0.7353,5,5,5,5,5,5.0
+80,no_planner,What is the number of parameters in the 'big' model?,factual,0.0,0,6,6,True,16.054,,0.002295,6,0.4353,0.8244,1.0,0.1667,0.5556,0.5964,5,5,5,5,5,5.0
+81,no_planner,"In Table 3, what happens to model quality when reducing the attention key size?",factual,0.4,1,5,5,,11.285,Max retries exhausted without a passing answer.,0.000223,1,0.0,0.0903,0.2,0.0,0.093,0.0767,,,,,,
+82,no_planner,What is the maximum output length set to during inference for the WSJ constituency parsing?,factual,0.3,0,4,4,False,48.991,Max retries exhausted without a passing answer.,0.003711,16,0.4972,0.9005,1.0,0.25,0.6429,0.6581,5,5,5,5,5,5.0
+83,no_planner,What is the F1 score of the Transformer model trained only on the WSJ dataset?,factual,0.3,0,4,4,True,18.924,,0.002018,6,0.5583,0.9199,0.4,0.25,1.0,0.6256,5,5,5,5,5,5.0
+84,no_planner,How does the performance of the Transformer compare to RNN sequence-to-sequence models?,comparative,0.6,1,12,12,True,94.922,,0.007118,18,0.7191,0.7198,0.8,0.1667,0.2353,0.5282,4,4,5,5,4,4.4
+85,no_planner,What is the vocabulary size used for the WSJ only setting?,factual,0.3,0,4,4,True,14.059,,0.001672,6,0.4071,0.871,1.0,0.25,1.0,0.7056,5,5,5,5,5,5.0
+86,no_planner,What is the effect of dropout on model performance according to the results?,analytical,0.4,0,8,8,True,84.85,,0.007319,16,0.4558,0.56,0.8,0.25,0.1132,0.4358,4,4,5,5,4,4.4
+87,no_planner,What type of positional encoding is used in row (E) of Table 3?,factual,0.3,0,3,3,True,16.747,,0.001698,6,0.4509,0.83,1.0,0.3333,0.4828,0.6194,5,5,5,5,5,5.0
+88,no_planner,What is the BLEU score of the 'big' model on the English-to-German translation development set?,factual,0.3,2,8,8,True,50.272,,0.006526,18,0.6216,0.9226,1.0,0.125,0.6429,0.6624,5,5,5,5,5,5.0
+89,no_planner,What is the learning rate schedule constant used in the base model?,factual,0.3,0,4,4,True,16.087,,0.001948,6,0.4502,0.7479,1.0,0.25,0.52,0.5936,5,5,5,5,5,5.0
+90,no_planner,What is the F1 score of the best-performing semi-supervised model listed in Table 4?,factual,0.3,0,4,4,True,12.853,,0.000856,3,0.1436,0.16,0.2,0.0,0.069,0.1145,,,,,,
+91,no_planner,What does the Transformer replace in traditional encoder-decoder architectures?,factual,0.3,0,2,2,True,21.367,,0.001309,6,0.6697,0.7457,1.0,0.5,0.4444,0.672,5,5,5,5,5,5.0
+92,no_planner,What is the effect of using too many attention heads according to the results?,analytical,0.4,2,8,8,True,71.228,,0.008027,21,0.8207,0.7809,0.8,0.125,0.6349,0.6323,5,5,5,5,4,4.8
+93,no_planner,What is the number of training steps for the base model?,factual,0.0,0,6,6,True,15.564,,0.001929,6,0.484,0.8778,1.0,0.1667,0.8333,0.6724,5,5,5,5,5,5.0
+94,no_planner,What is the F1 score of the Transformer model in the semi-supervised setting?,factual,0.3,0,4,4,True,18.037,,0.002113,6,0.5381,0.9115,0.4,0.25,1.0,0.6199,5,5,5,5,5,5.0
+95,no_planner,What is the beam size used during inference for both WSJ only and semi-supervised settings?,factual,0.4,2,12,12,False,72.754,Max retries exhausted without a passing answer.,0.007936,18,0.4472,0.8997,1.0,0.0833,0.8148,0.649,1,2,5,5,4,3.4
+96,no_planner,Who are the authors of the paper titled 'Learning phrase representations using rnn encoder-decoder for statistical machi,factual,0.3,0,4,4,True,54.754,,0.00187,5,0.6369,0.8416,1.0,1.0,0.6939,0.8345,5,5,5,5,5,5.0
+97,no_planner,What year was the paper 'Xception: Deep learning with depthwise separable convolutions' published?,factual,0.1,0,4,4,True,17.513,,0.001795,6,0.4216,0.8904,1.0,0.5,0.6316,0.6887,5,5,5,5,5,5.0
+98,no_planner,How many authors contributed to the paper 'Neural machine translation of rare words with subword units'?,factual,0.3,0,4,4,True,10.689,,0.001065,3,0.1636,0.1182,0.2,0.0,0.0,0.0964,,,,,,
+99,no_planner,"What is the main focus of the paper by Ilya Sutskever, Oriol Vinyals, and Quoc V. Le?",factual,0.3,1,6,6,True,28.915,,0.003116,9,0.1636,0.0944,0.2,0.0,0.1667,0.1249,3,4,5,5,4,4.2
+100,no_planner,What is the title of the paper authored by Diederik Kingma and Jimmy Ba?,factual,0.0,0,5,5,True,19.871,,0.002122,6,0.4168,0.7937,1.0,0.2,0.6429,0.6107,5,5,5,5,5,5.0
+101,no_planner,In which conference was the paper 'Effective approaches to attention-based neural machine translation' presented?,factual,0.3,0,4,4,True,17.098,,0.002134,6,0.5898,0.8082,1.0,0.25,0.3429,0.5982,5,5,5,5,5,5.0
+102,no_planner,What is the publication year of the paper 'Gradient flow in recurrent nets: the difficulty of learning long-term depende,factual,0.1,0,4,4,True,16.698,,0.001838,6,0.3771,0.8984,1.0,0.25,0.3077,0.5666,5,5,5,5,5,5.0
+103,no_planner,What is the main contribution of the paper 'Deep residual learning for image recognition'?,factual,0.3,0,3,3,True,10.446,,0.000922,3,0.1643,0.0512,0.2,0.0,0.0769,0.0985,,,,,,
+104,no_planner,What is the dropout rate mentioned in the paper by Nitish Srivastava et al.?,factual,0.3,0,4,4,False,49.313,Max retries exhausted without a passing answer.,0.0048,16,0.3591,0.7865,0.4,0.5,0.2353,0.4562,3,3,5,5,4,4.0
+105,no_planner,How many pages does the paper 'Building a large annotated corpus of English: The Penn Treebank' span?,factual,0.3,0,4,4,True,10.324,,0.000976,3,0.1643,0.1668,0.2,0.0,0.1111,0.1284,,,,,,
+106,no_planner,What is the title of the paper that discusses 'Neural GPUs learn algorithms'?,factual,0.3,0,4,4,False,56.025,Max retries exhausted without a passing answer.,0.00443,16,0.5086,0.8663,1.0,0.25,0.35,0.595,5,5,5,5,5,5.0
+107,no_planner,Which paper discusses the concept of 'self-training PCFG grammars with latent annotations across languages'?,factual,0.3,0,3,3,True,26.451,,0.001731,6,0.4381,0.7969,0.8,0.3333,0.3846,0.5506,5,5,5,5,5,5.0
+108,no_planner,What is the focus of the paper 'A deep reinforced model for abstractive summarization'?,factual,0.3,0,4,4,True,10.841,,0.001086,3,0.1636,0.097,0.2,0.0,0.0769,0.1075,,,,,,
+109,no_planner,Compare the publication years of 'Long short-term memory' and 'Gradient flow in recurrent nets'.,comparative,0.4,0,6,6,True,20.462,,0.002463,6,0.4517,0.8726,1.0,0.5,0.7895,0.7228,5,5,5,5,5,5.0
+110,no_planner,What is the main topic of the paper 'Exploring the limits of language modeling'?,factual,0.3,0,4,4,True,10.52,,0.001064,3,0.1585,0.1228,0.2,0.0,0.0741,0.1111,,,,,,
+111,no_planner,What is the significance of the paper 'Using the output embedding to improve language models'?,analytical,0.4,0,7,7,True,17.111,,0.001196,3,0.1643,0.0893,0.2,0.0,0.1481,0.1203,,,,,,
+112,no_planner,What does the paper 'Neural machine translation in linear time' focus on?,summarization,0.3,0,4,4,True,10.211,,0.000955,3,0.1643,0.0656,0.2,0.0,0.0,0.086,,,,,,
+113,no_planner,What is the main contribution of the paper 'A structured self-attentive sentence embedding'?,factual,0.3,0,4,4,True,10.735,,0.000903,3,0.1643,0.0863,0.2,0.0,0.0741,0.1049,,,,,,
+114,no_planner,What is the primary method discussed in the paper by Oleksii Kuchaiev and Boris Ginsburg?,factual,0.3,2,6,6,False,48.323,Max retries exhausted without a passing answer.,0.006221,18,0.4935,0.6734,0.6,0.1667,0.6452,0.5158,1,2,5,5,4,3.4
+115,no_planner,What is the focus of the attention mechanism in layer 5 of the encoder?,factual,0.4,0,1,1,True,10.552,,0.00044,2,0.1101,0.1292,0.2,0.0,0.1081,0.1095,,,,,,
+116,no_planner,How many attention heads are mentioned in the excerpt?,factual,0.3,2,8,8,False,57.528,Max retries exhausted without a passing answer.,0.007385,18,0.5665,0.6385,1.0,0.125,0.5385,0.5737,2,3,5,5,4,3.8
+117,no_planner,What does the different color in the attention visualizations represent?,factual,0.3,0,2,2,True,9.615,,0.000609,3,0.1315,0.0947,0.2,0.0,0.0909,0.1034,,,,,,
+118,no_planner,What is the purpose of the attention heads shown in Figure 4?,factual,0.4,0,6,6,True,26.345,,0.002388,6,0.5835,0.6569,0.8,0.1667,0.2927,0.5,5,5,5,5,4,4.8
+119,no_planner,What is indicated by the sharp attentions for the word 'its'?,analytical,0.4,0,5,5,True,18.947,,0.001237,3,0.1636,0.0773,0.2,0.0,0.1212,0.1124,,,,,,
+120,no_planner,What is the relationship between the verb 'making' and the phrase 'making...moredifficult'?,analytical,0.4,1,9,9,,18.254,Max retries exhausted without a passing answer.,0.00028,1,0.0,0.0889,0.2,0.0,0.0909,0.076,,,,,,

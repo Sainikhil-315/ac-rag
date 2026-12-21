@@ -1,0 +1,1669 @@
+[
+  {
+    "id": 12,
+    "config": "smoke_test",
+    "query": "Why is evidence validation important in AC-RAG?",
+    "reference_answer": "It filters out irrelevant or low-quality passages, ensuring only relevant evidence is used for answer generation.",
+    "generated_answer": "Evidence validation is important in AC-RAG because it ensures the relevance of the passages retrieved and filters out low-quality content. This process is crucial for maintaining the faithfulness of the answers generated, as the elimination of evidence validation leads to a significant decrease in both faithfulness (to 0.75) and context relevance (to 0.72) . Without proper validation, the system risks generating unsupported statements, which can undermine the quality of the responses .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 2,
+    "docs_retrieved": 12,
+    "docs_after_validation": 12,
+    "retrieved_chunk_ids": [
+      "e1e6a9532d5e",
+      "a1cb35ba8ba3",
+      "f0fa27318cb1",
+      "c49fb544e05a",
+      "60e7a9213e2e",
+      "fdde02190d4a",
+      "95f1f3395f8b",
+      "fcb143227c6e",
+      "0c662a452f77",
+      "62c9d6206519",
+      "2182be96e068",
+      "cb14beb71573"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": false,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 63.05,
+    "metrics": {
+      "faithfulness": 0.5761,
+      "answer_relevance": 0.7899,
+      "completeness": 0.8,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.1978,
+      "composite": 0.5228
+    },
+    "token_usage": {
+      "total_tokens": 44210,
+      "prompt_tokens": 40621,
+      "completion_tokens": 3589,
+      "total_cost_usd": 0.007939,
+      "llm_calls": 21
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "rewritten_query": "Why is evidence validation important in the context of Augmented Contextual Retrieval-Augmented Generation (AC-RAG)?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the significance of evidence validation within a specific framework, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in the context of Augmented Contextual Retrieval-Augmented Generation (AC-RAG)?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3,
+          "total_coverage": 0.6752,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "docs_after_dedup": 8,
+          "docs_final": 8,
+          "context_chars": 9875,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "context_chars": 9875,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            2
+          ],
+          "answer_chars": 366,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 360,
+          "num_claims": 5
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 5,
+          "docs_count": 8,
+          "total_claims": 5,
+          "supported_claims": 5
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 8,
+          "num_contradictions": 3,
+          "contradictions": [
+            {
+              "id": "C1_C2",
+              "claim_id_1": "C1",
+              "claim_id_2": "C2",
+              "evidence_id_1": "E2",
+              "evidence_id_2": "E2",
+              "conflict_description": "C1 states that evidence validation ensures relevance, while C2 states it filters out low-quality content. If evidence validation only filters out low-quality content, it does not necessarily ensure relevance, leading to a contradiction in the role of evidence validation.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C3_C4",
+              "claim_id_1": "C3",
+              "claim_id_2": "C4",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C3 claims that evidence validation is crucial for maintaining faithfulness, while C4 states that the elimination of evidence validation leads to a decrease in faithfulness to 0.75. If evidence validation is crucial, its elimination should lead to a more significant decrease than stated, creating a contradiction.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C3_C5",
+              "claim_id_1": "C3",
+              "claim_id_2": "C5",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C3 asserts that evidence validation is crucial for maintaining faithfulness, while C5 states that its elimination leads to a decrease in context relevance to 0.72. If evidence validation is crucial for faithfulness, it should also be crucial for context relevance, leading to a contradiction in the implications of its elimination.",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "passed": false,
+          "confidence": 0.5687,
+          "retry_reason": "contradiction"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "rewritten_query": "Why is evidence validation important in the context of AC-RAG (Adaptive Contextual Retrieval-Augmented Generation)?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the significance of evidence validation within a specific framework, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in the context of AC-RAG (Adaptive Contextual Retrieval-Augmented Generation)?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 12
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "requirements_in": 3,
+          "total_coverage": 0.6888,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "docs_after_dedup": 11,
+          "docs_final": 11,
+          "context_chars": 12500,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "context_chars": 12500,
+          "is_repair": true,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            3,
+            6
+          ],
+          "answer_chars": 534,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 525,
+          "num_claims": 6
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 6,
+          "docs_count": 12,
+          "total_claims": 6,
+          "supported_claims": 6
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 12,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C2",
+              "claim_id_1": "C1",
+              "claim_id_2": "C2",
+              "evidence_id_1": "E5",
+              "evidence_id_2": "E5",
+              "conflict_description": "C1 states that evidence validation ensures relevance, while C2 states it filters out low-quality content. If evidence validation only ensures relevance, it does not necessarily imply filtering out low-quality content, leading to a potential contradiction in the interpretation of its role.",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "passed": false,
+          "confidence": 0.7199,
+          "retry_reason": "contradiction"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "rewritten_query": "Why is evidence validation important in the context of Augmented Contextual Retrieval-Augmented Generation (AC-RAG)?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the significance of evidence validation within a specific framework, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in the context of Augmented Contextual Retrieval-Augmented Generation (AC-RAG)?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 2,
+          "docs_retrieved": 12
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "requirements_in": 3,
+          "total_coverage": 0.6751,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "docs_after_dedup": 12,
+          "docs_final": 12,
+          "context_chars": 13250,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "context_chars": 13250,
+          "is_repair": true,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            2,
+            6
+          ],
+          "answer_chars": 499,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 490,
+          "num_claims": 6
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 6,
+          "docs_count": 12,
+          "total_claims": 6,
+          "supported_claims": 6
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 12,
+          "num_contradictions": 3,
+          "contradictions": [
+            {
+              "id": "C1_C3",
+              "claim_id_1": "C1",
+              "claim_id_2": "C3",
+              "evidence_id_1": "E6",
+              "evidence_id_2": "E1",
+              "conflict_description": "C1 states that evidence validation ensures relevance, while C3 states that eliminating evidence validation leads to a significant decrease in faithfulness, implying that without validation, relevance is compromised.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C2_C4",
+              "claim_id_1": "C2",
+              "claim_id_2": "C4",
+              "evidence_id_1": "E6",
+              "evidence_id_2": "E1",
+              "conflict_description": "C2 states that evidence validation filters out low-quality content, while C4 states that eliminating evidence validation leads to a significant decrease in context relevance, suggesting that without validation, low-quality content may affect relevance.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C5_C6",
+              "claim_id_1": "C5",
+              "claim_id_2": "C6",
+              "evidence_id_1": "E4",
+              "evidence_id_2": "E4",
+              "conflict_description": "C5 states that without proper validation, the system risks generating unsupported statements, while C6 states that lacking evidence validation can undermine the quality of responses, suggesting a contradiction in the implications of validation on response quality.",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "Why is evidence validation important in AC-RAG?",
+          "passed": false,
+          "confidence": 0.5686,
+          "retry_reason": "contradiction"
+        }
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "config": "smoke_test",
+    "query": "What happens when content-related issues are detected in self-reflection?",
+    "reference_answer": "The system returns to the query understanding stage for retry.",
+    "generated_answer": "When content-related issues are detected in self-reflection, the system goes back to the query understanding phase with new inputs. This allows for a reevaluation and potential regeneration of the response to address the identified problems .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 8,
+    "docs_after_validation": 8,
+    "retrieved_chunk_ids": [
+      "f0fa27318cb1",
+      "c49fb544e05a",
+      "615370239ddb",
+      "11009494f38a",
+      "70e8fe6c8448",
+      "e1e6a9532d5e",
+      "513668f06382",
+      "2182be96e068"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 16.388,
+    "metrics": {
+      "faithfulness": 0.4258,
+      "answer_relevance": 0.7366,
+      "completeness": 0.6,
+      "context_utilisation": 0.125,
+      "rouge_l": 0.2979,
+      "composite": 0.4371
+    },
+    "token_usage": {
+      "total_tokens": 14067,
+      "prompt_tokens": 13500,
+      "completion_tokens": 567,
+      "total_cost_usd": 0.002365,
+      "llm_calls": 7
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What happens when content-related issues are detected in self-reflection?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What happens when content-related issues are detected in self-reflection?",
+          "rewritten_query": "What are the consequences when content-related issues are detected during self-reflection?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the consequences of detecting content-related issues, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the consequences when content-related issues are detected during self-reflection?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3,
+          "total_coverage": 0.4093,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "docs_after_dedup": 8,
+          "docs_final": 8,
+          "context_chars": 11490,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What happens when content-related issues are detected in self-reflection?",
+          "context_chars": 11490,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            6
+          ],
+          "answer_chars": 245,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 242,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 8,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 8,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "What happens when content-related issues are detected in self-reflection?",
+          "passed": true,
+          "confidence": 0.7622,
+          "retry_reason": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "config": "smoke_test",
+    "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+    "reference_answer": "AC-RAG supports all eight dimensions (dense retrieval, adaptive retrieval, multi-agent architecture, evidence validation, context refinement, self-reflection, feedback, and no fine-tuning), while RAG (2020) only supports dense retrieval and requires no fine-tuning \u00e2\u20ac\u201d it lacks adaptive retrieval, multi-agent architecture, evidence validation, context refinement, self-reflection, and feedback.",
+    "generated_answer": "AC-RAG supports all eight architectural dimensions: Dense Retrieval, Adaptive Retrieval, Multi-Agent, Evidence Validation, Context Refinement, Self-Reflection, Feedback, and No Fine-tune. In contrast, the original RAG (2020) system supports only Dense Retrieval and Context Refinement, lacking support for the other six dimensions .",
+    "intent": "comparative",
+    "complexity_score": 0.6,
+    "retry_count": 2,
+    "docs_retrieved": 12,
+    "docs_after_validation": 12,
+    "retrieved_chunk_ids": [
+      "e5fc0e19f9ac",
+      "0c662a452f77",
+      "fcb143227c6e",
+      "b43527759d1d",
+      "e1e6a9532d5e",
+      "c5a03d2a11cf",
+      "101f3f510b61",
+      "95acc3daee82",
+      "fdde02190d4a",
+      "a1cb35ba8ba3",
+      "615370239ddb",
+      "60e7a9213e2e"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": false,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 83.076,
+    "metrics": {
+      "faithfulness": 0.7851,
+      "answer_relevance": 0.7289,
+      "completeness": 0.8,
+      "context_utilisation": 0.0833,
+      "rouge_l": 0.6458,
+      "composite": 0.6086
+    },
+    "token_usage": {
+      "total_tokens": 53766,
+      "prompt_tokens": 47604,
+      "completion_tokens": 6162,
+      "total_cost_usd": 0.010607,
+      "llm_calls": 29
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "rewritten_query": "How does the architecture of AC-RAG compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "intent": "comparative",
+          "complexity_score": 0.6,
+          "complexity_reason": "The query requires comparing two systems across multiple dimensions, which involves synthesizing information from different sources.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.6,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the architecture of AC-RAG compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3,
+          "total_coverage": 0.7452,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "docs_after_dedup": 8,
+          "docs_final": 8,
+          "context_chars": 11636,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "context_chars": 11636,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            3
+          ],
+          "answer_chars": 478,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 472,
+          "num_claims": 5
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 5,
+          "docs_count": 8,
+          "total_claims": 5,
+          "supported_claims": 5
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 8,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C4",
+              "claim_id_1": "C1",
+              "claim_id_2": "C4",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C1 states that AC-RAG supports all eight dimensions, while C4 states that the original RAG (2020) system supports only three dimensions (Dense Retrieval, Context Refinement, and No Fine-tune), which implies it does not support five dimensions. This is consistent with C5, but it contradicts the implication that AC-RAG's support of all dimensions is in contrast to RAG's limited support.",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "passed": false,
+          "confidence": 0.7069,
+          "retry_reason": "contradiction"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "rewritten_query": "How does the architecture of AC-RAG compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "intent": "comparative",
+          "complexity_score": 0.6,
+          "complexity_reason": "The query requires comparing two systems across multiple dimensions, which involves synthesizing information from different sources.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.6,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the architecture of AC-RAG compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 12
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "requirements_in": 2,
+          "total_coverage": 0.8957,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "docs_after_dedup": 12,
+          "docs_final": 12,
+          "context_chars": 8697,
+          "compressed": true
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "context_chars": 8697,
+          "is_repair": true,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 336,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 333,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 12,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 12,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C2",
+              "claim_id_1": "C1",
+              "claim_id_2": "C2",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C1 states that AC-RAG supports all eight architectural dimensions, while C2 states that the original RAG (2020) system supports only Dense Retrieval and Context Refinement, implying it does not support the other six dimensions. This creates a contradiction regarding the support of architectural dimensions between AC-RAG and RAG (2020).",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "passed": false,
+          "confidence": 0.8077,
+          "retry_reason": "contradiction"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "rewritten_query": "How does the architecture of AC-RAG compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "intent": "comparative",
+          "complexity_score": 0.6,
+          "complexity_reason": "The query requires comparing two systems across multiple dimensions, which involves synthesizing information from different sources.",
+          "num_sub_queries": 0,
+          "num_requirements": 4
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.6,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the architecture of AC-RAG compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 2,
+          "docs_retrieved": 12
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "requirements_in": 4,
+          "total_coverage": 0.7927,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "docs_after_dedup": 12,
+          "docs_final": 12,
+          "context_chars": 8978,
+          "compressed": true
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "context_chars": 8978,
+          "is_repair": true,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 335,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 332,
+          "num_claims": 21
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 21,
+          "docs_count": 12,
+          "total_claims": 21,
+          "supported_claims": 19
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 12,
+          "num_contradictions": 10,
+          "contradictions": [
+            {
+              "id": "C1_C11",
+              "claim_id_1": "C1",
+              "claim_id_2": "C11",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports Dense Retrieval while the original RAG (2020) system lacks support for Adaptive Retrieval, which implies that AC-RAG has a feature that RAG does not, but both systems are being compared on the same dimension of Adaptive Retrieval.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C2_C11",
+              "claim_id_1": "C2",
+              "claim_id_2": "C11",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports Adaptive Retrieval while the original RAG (2020) system lacks support for Adaptive Retrieval, indicating a contradiction in the support for this dimension between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C3_C12",
+              "claim_id_1": "C3",
+              "claim_id_2": "C12",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports Multi-Agent while the original RAG (2020) system lacks support for Multi-Agent, indicating a contradiction in the support for this dimension between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C4_C13",
+              "claim_id_1": "C4",
+              "claim_id_2": "C13",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports Evidence Validation while the original RAG (2020) system lacks support for Evidence Validation, indicating a contradiction in the support for this dimension between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C5_C19",
+              "claim_id_1": "C5",
+              "claim_id_2": "C19",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports Context Refinement while the original RAG (2020) system supports only two architectural dimensions: Dense Retrieval and Context Refinement, indicating a contradiction in the support for this dimension between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C6_C14",
+              "claim_id_1": "C6",
+              "claim_id_2": "C14",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports Self-Reflection while the original RAG (2020) system lacks support for Self-Reflection, indicating a contradiction in the support for this dimension between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C7_C15",
+              "claim_id_1": "C7",
+              "claim_id_2": "C15",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports Feedback while the original RAG (2020) system lacks support for Feedback, indicating a contradiction in the support for this dimension between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C8_C16",
+              "claim_id_1": "C8",
+              "claim_id_2": "C16",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports No Fine-tune while the original RAG (2020) system lacks support for No Fine-tune, indicating a contradiction in the support for this dimension between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C18_C19",
+              "claim_id_1": "C18",
+              "claim_id_2": "C19",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "AC-RAG supports all eight architectural dimensions while the original RAG (2020) system supports only two architectural dimensions: Dense Retrieval and Context Refinement, indicating a contradiction in the total number of supported dimensions between the two systems.",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C20_C21",
+              "claim_id_1": "C20",
+              "claim_id_2": "C21",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "The original RAG (2020) system lacks support for six architectural dimensions while the eight evaluated dimensions for comparison include those six, indicating a contradiction in the number of dimensions supported versus evaluated.",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?",
+          "passed": false,
+          "confidence": 0.5709,
+          "retry_reason": "unsupported_claim"
+        }
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "config": "smoke_test",
+    "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+    "reference_answer": "ReAct (2023) is marked with only partial support for both dense and adaptive retrieval in the comparison table, whereas AC-RAG fully supports adaptive retrieval via its Retrieval Planner.",
+    "generated_answer": "ReAct (2023) has partial support for adaptive retrieval, indicated by a symbol (~), while AC-RAG fully supports adaptive retrieval, indicated by a check mark (\u2713) .",
+    "intent": "comparative",
+    "complexity_score": 0.4,
+    "retry_count": 2,
+    "docs_retrieved": 12,
+    "docs_after_validation": 12,
+    "retrieved_chunk_ids": [
+      "e5fc0e19f9ac",
+      "cfd253ba7472",
+      "62c9d6206519",
+      "fcb143227c6e",
+      "e1e6a9532d5e",
+      "b43527759d1d",
+      "0c662a452f77",
+      "95acc3daee82",
+      "2182be96e068",
+      "a1cb35ba8ba3",
+      "80171d4f06bf",
+      "60e7a9213e2e"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": false,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 71.566,
+    "metrics": {
+      "faithfulness": 0.8416,
+      "answer_relevance": 0.7813,
+      "completeness": 0.6,
+      "context_utilisation": 0.1667,
+      "rouge_l": 0.4906,
+      "composite": 0.576
+    },
+    "token_usage": {
+      "total_tokens": 54706,
+      "prompt_tokens": 50751,
+      "completion_tokens": 3955,
+      "total_cost_usd": 0.009438,
+      "llm_calls": 31
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "rewritten_query": "How does the ReAct model from 2023 compare to the AC-RAG model in terms of adaptive retrieval support?",
+          "intent": "comparative",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires a comparison of two models, focusing on a specific aspect of their functionality.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the ReAct model from 2023 compare to the AC-RAG model in terms of adaptive retrieval support?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3,
+          "total_coverage": 0.6955,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "docs_after_dedup": 8,
+          "docs_final": 8,
+          "context_chars": 10676,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "context_chars": 10676,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            2,
+            3
+          ],
+          "answer_chars": 336,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 324,
+          "num_claims": 3
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 3,
+          "docs_count": 8,
+          "total_claims": 3,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 8,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C2",
+              "claim_id_1": "C1",
+              "claim_id_2": "C2",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "ReAct (2023) does not support adaptive retrieval while AC-RAG supports adaptive retrieval, which are mutually exclusive claims about the same capability.",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "passed": false,
+          "confidence": 0.7288,
+          "retry_reason": "contradiction"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "rewritten_query": "How does the ReAct model from 2023 compare to the AC-RAG model in terms of adaptive retrieval support?",
+          "intent": "comparative",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires a comparison of two models based on a specific aspect, which involves synthesizing information from multiple sources.",
+          "num_sub_queries": 0,
+          "num_requirements": 5
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the ReAct model from 2023 compare to the AC-RAG model in terms of adaptive retrieval support?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 12
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "requirements_in": 5,
+          "total_coverage": 0.6275,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "docs_after_dedup": 12,
+          "docs_final": 12,
+          "context_chars": 7598,
+          "compressed": true
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "context_chars": 7598,
+          "is_repair": true,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            3
+          ],
+          "answer_chars": 274,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 265,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 12,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 12,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C4",
+              "claim_id_1": "C1",
+              "claim_id_2": "C4",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C1 states that ReAct has partial support for adaptive retrieval, while C4 states that ReAct does not meet the criteria for adaptive retrieval completely, which implies it does not support it at all. These two claims cannot both be true as they refer to the same entity (ReAct) and the same parameter (adaptive retrieval).",
+              "resolution_status": "unresolved"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "passed": false,
+          "confidence": 0.6993,
+          "retry_reason": "contradiction"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "rewritten_query": "How does the ReAct model from 2023 compare to the AC-RAG model in terms of adaptive retrieval support?",
+          "intent": "comparative",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires a comparison of two models based on a specific aspect, which involves synthesizing information from multiple sources.",
+          "num_sub_queries": 0,
+          "num_requirements": 5
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the ReAct model from 2023 compare to the AC-RAG model in terms of adaptive retrieval support?",
+          "k": 12,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 2,
+          "docs_retrieved": 12
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "requirements_in": 5,
+          "total_coverage": 0.6756,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 12,
+          "docs_after_dedup": 12,
+          "docs_final": 12,
+          "context_chars": 7705,
+          "compressed": true
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "context_chars": 7705,
+          "is_repair": true,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            2,
+            3
+          ],
+          "answer_chars": 169,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 163,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 12,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 12,
+          "num_contradictions": 2,
+          "contradictions": [
+            {
+              "id": "C1_C3",
+              "claim_id_1": "C1",
+              "claim_id_2": "C3",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C1 states that ReAct (2023) has partial support for adaptive retrieval, while C3 indicates that ReAct (2023) is represented by a symbol (~), which means it does not support adaptive retrieval at all. This creates a contradiction regarding the level of support for adaptive retrieval by ReAct (2023).",
+              "resolution_status": "unresolved"
+            },
+            {
+              "id": "C2_C4",
+              "claim_id_1": "C2",
+              "claim_id_2": "C4",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C2 claims that AC-RAG fully supports adaptive retrieval, while C4 also claims that AC-RAG is indicated by a check mark (\u2713) for adaptive retrieval support. However, there is no contradiction here as both statements affirm AC-RAG's full support for adaptive retrieval. Thus, this is not a contradiction.",
+              "resolution_status": "resolved_by_authority"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?",
+          "passed": false,
+          "confidence": 0.724,
+          "retry_reason": "contradiction"
+        }
+      }
+    ]
+  }
+]

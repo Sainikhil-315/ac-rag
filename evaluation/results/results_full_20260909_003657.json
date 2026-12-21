@@ -1,0 +1,192 @@
+[
+  {
+    "id": 61,
+    "config": "full",
+    "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+    "reference_answer": "The paper's comparison marks RAG (2020) as not supporting adaptive retrieval, while AC-RAG supports it.",
+    "generated_answer": "AC-RAG differs from the RAG (2020) system in that it incorporates adaptive retrieval strategies, allowing the retrieval planner to dynamically choose the number of passages to retrieve based on the complexity of the query. In contrast, the RAG (2020) system uses a predetermined retrieval strategy without this adaptability. Specifically, AC-RAG can adjust the size of retrieval, denoted as k, between 4 and 12, depending on the query's complexity, whereas RAG does not have this feature .",
+    "intent": "comparative",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 8,
+    "docs_after_validation": 8,
+    "retrieved_chunk_ids": [
+      "e5fc0e19f9ac",
+      "5bf2cef05fde",
+      "ac21e2e5e79f",
+      "a1cb35ba8ba3",
+      "101f3f510b61",
+      "f67590292091",
+      "cfd253ba7472",
+      "80171d4f06bf"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": ""
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 22.835,
+    "metrics": {
+      "faithfulness": 0.5786,
+      "answer_relevance": 0.8434,
+      "completeness": 0.8,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.1474,
+      "composite": 0.5239
+    },
+    "token_usage": {
+      "total_tokens": 16229,
+      "prompt_tokens": 15046,
+      "completion_tokens": 1183,
+      "total_cost_usd": 0.002736,
+      "llm_calls": 7
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "rewritten_query": "What are the differences between the AC-RAG system and the RAG (2020) system in terms of adaptive retrieval?",
+          "intent": "comparative",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires comparing two specific systems, which involves identifying their distinct features and functionalities.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the differences between the AC-RAG system and the RAG (2020) system in terms of adaptive retrieval?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3,
+          "total_coverage": 0.7872,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "docs_after_dedup": 8,
+          "docs_final": 8,
+          "context_chars": 12053,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "context_chars": 12053,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1,
+            4
+          ],
+          "answer_chars": 495,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 489,
+          "num_claims": 6
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 6,
+          "docs_count": 8,
+          "total_claims": 6,
+          "supported_claims": 6
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 8,
+          "num_contradictions": 1,
+          "contradictions": [
+            {
+              "id": "C1_C3",
+              "claim_id_1": "C1",
+              "claim_id_2": "C3",
+              "evidence_id_1": "E1",
+              "evidence_id_2": "E1",
+              "conflict_description": "C1 states that AC-RAG incorporates adaptive retrieval strategies, while C3 claims that RAG (2020) uses a predetermined retrieval strategy without adaptability, implying that AC-RAG has a feature that RAG (2020) lacks. However, if both systems are compared under the same conditions, the implication that AC-RAG's adaptive retrieval is a direct contrast to RAG's lack of adaptability is a contradiction in the context of their retrieval strategies.",
+              "resolution_status": "resolved_by_authority"
+            }
+          ]
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "passed": true,
+          "confidence": 0.9204,
+          "retry_reason": null
+        }
+      }
+    ]
+  }
+]

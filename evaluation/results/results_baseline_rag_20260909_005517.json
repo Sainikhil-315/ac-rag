@@ -1,0 +1,154 @@
+[
+  {
+    "id": 86,
+    "config": "baseline_rag",
+    "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+    "reference_answer": "All eight.",
+    "generated_answer": "AC-RAG supports all eight architectural dimensions as indicated in Table 1, where it is marked with a \u2713 for each dimension .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "e5fc0e19f9ac",
+      "c49fb544e05a",
+      "62c9d6206519",
+      "5bf2cef05fde"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 11.245,
+    "metrics": {
+      "faithfulness": 0.5719,
+      "answer_relevance": 0.8455,
+      "completeness": 1.0,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.1739,
+      "composite": 0.5683
+    },
+    "token_usage": {
+      "total_tokens": 8394,
+      "prompt_tokens": 8112,
+      "completion_tokens": 282,
+      "total_cost_usd": 0.001309,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "rewritten_query": "According to Table 1, how many of the eight architectural dimensions are supported by AC-RAG?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single fact lookup from a specific table.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.6,
+          "dense_weight": 0.4
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions are supported by AC-RAG?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 1
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "ablation_skip": true,
+          "context_chars": 6149
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "According to Table 1, how many of the eight architectural dimensions does AC-RAG support?",
+          "context_chars": 6149,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 127,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 124,
+          "num_claims": 1
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 1,
+          "docs_count": 4,
+          "total_claims": 1,
+          "supported_claims": 1
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ]
+  }
+]

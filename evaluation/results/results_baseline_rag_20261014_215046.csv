@@ -1,0 +1,6 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+136,baseline_rag,"What specific behavior did individual attention heads exhibit in the visualization examples discussed in the paper, and ",analytical,0.7,0,6,6,,14.578,,0.001894,5,0.5164,0.7948,0.8,0.1667,0.4228,0.5401
+137,baseline_rag,"According to the model variation experiments, how does reducing the number of attention heads to a single head affect BL",analytical,0.6,0,7,7,,10.802,,0.002231,5,0.5544,0.8434,0.8,0.1429,0.4182,0.5518
+138,baseline_rag,What BLEU scores did the big Transformer model achieve on WMT 2014 English-to-German and English-to-French translation r,comparative,0.7,0,5,5,,21.483,,0.002636,5,0.7272,0.8629,1.0,0.6,0.4578,0.7296
+139,baseline_rag,"How are the weights of the input embedding layer, output embedding layer, and pre-softmax linear transformation related,",analytical,0.6,0,5,5,,6.75,,0.001148,3,0.1491,0.1398,0.2,0.0,0.0625,0.1103
+140,baseline_rag,How does the paper justify its claim that the Transformer allows for significantly more parallelization than models base,analytical,0.6,0,7,7,,12.767,,0.002358,5,0.6835,0.8397,0.8,0.1429,0.3353,0.5603

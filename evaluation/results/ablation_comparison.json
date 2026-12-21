@@ -1,0 +1,67 @@
+{
+  "configs_run": [
+    "full"
+  ],
+  "summaries": [
+    {
+      "config": "full",
+      "total_queries": 5,
+      "errors": 1,
+      "errors_max_retries_exhausted": 1,
+      "errors_other": 0,
+      "mean_composite_max_retries_exhausted": 0.7146,
+      "mean_composite_other_errors": null,
+      "mean_composite_clean": 0.4411,
+      "critic_pass_rate": 0.8,
+      "avg_latency_s": 29.987,
+      "avg_retry_count": 0.0,
+      "metrics": {
+        "answer_relevance": {
+          "mean": 0.6865,
+          "std": 0.2767,
+          "min": 0.1398,
+          "max": 0.8739
+        },
+        "completeness": {
+          "mean": 0.72,
+          "std": 0.2993,
+          "min": 0.2,
+          "max": 1.0
+        },
+        "composite": {
+          "mean": 0.4958,
+          "std": 0.2057,
+          "min": 0.1103,
+          "max": 0.7146
+        },
+        "context_utilisation": {
+          "mean": 0.1972,
+          "std": 0.1652,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "faithfulness": {
+          "mean": 0.5313,
+          "std": 0.2087,
+          "min": 0.1491,
+          "max": 0.7298
+        },
+        "rouge_l": {
+          "mean": 0.344,
+          "std": 0.1502,
+          "min": 0.0625,
+          "max": 0.4691
+        }
+      },
+      "avg_cost_usd_per_query": 0.002838,
+      "total_cost_usd": 0.01419
+    }
+  ],
+  "file_paths": {
+    "full": {
+      "json": "D:\\AIMLSpace\\ac-rag-updated\\evaluation\\results\\results_full_20261014_215411.json",
+      "csv": "D:\\AIMLSpace\\ac-rag-updated\\evaluation\\results\\results_full_20261014_215411.csv",
+      "summary": "D:\\AIMLSpace\\ac-rag-updated\\evaluation\\results\\summary_full_20261014_215411.json"
+    }
+  }
+}

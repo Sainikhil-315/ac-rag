@@ -1,0 +1,3157 @@
+[
+  {
+    "id": 1,
+    "config": "public_benchmark",
+    "query": "What are two basic primary resources used to guage complexity?",
+    "reference_answer": "time and storage",
+    "generated_answer": "The two basic primary resources used to gauge complexity are time and storage (space) .",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {
+      "faithfulness": 5,
+      "completeness": 5,
+      "table_accuracy": 5,
+      "figure_accuracy": 5,
+      "conciseness": 5,
+      "overall": 5.0,
+      "feedback": "The answer correctly identifies time and storage (space) as the two primary resources mentioned in the context, directly answering the question without unnecessary detail. All dimensions are satisfied."
+    },
+    "critic_passed": true,
+    "error": null,
+    "latency_seconds": 32.929,
+    "metrics": {
+      "faithfulness": 0.6202,
+      "answer_relevance": 0.8242,
+      "completeness": 1.0,
+      "context_utilisation": 0.3333,
+      "rouge_l": 0.0,
+      "composite": 0.5555
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are two basic primary resources used to guage complexity?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What are two basic primary resources used to guage complexity?",
+          "rewritten_query": "What are the two basic primary resources used to gauge complexity?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "Simple factual lookup requiring a single source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two basic primary resources used to gauge complexity?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5749,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What are two basic primary resources used to guage complexity?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 0.99,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 90,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 87,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "total_claims": 2,
+          "supported_claims": 2
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "completed",
+        "details": {
+          "query": "What are two basic primary resources used to guage complexity?",
+          "passed": true,
+          "confidence": 0.83,
+          "retry_reason": null
+        }
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "config": "public_benchmark",
+    "query": "The traveling salesman problem is an example of what type of problem?",
+    "reference_answer": "A function problem",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.2,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6408, Requested 2188. Please try again in 4.47s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 42.447,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "The traveling salesman problem is an example of what type of problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "The traveling salesman problem is an example of what type of problem?",
+          "rewritten_query": "What type of problem is the traveling salesman problem an example of?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "The query requires a single factual classification, which can be answered with a straightforward lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What type of problem is the traveling salesman problem an example of?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.4644,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "The traveling salesman problem is an example of what type of problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6408, Requested 2188. Please try again in 4.47s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "config": "public_benchmark",
+    "query": "What is the name given to the input string of a computational problem?",
+    "reference_answer": "problem instance",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.2,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "f774328c6597",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6659, Requested 2342. Please try again in 7.507499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 33.175,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the name given to the input string of a computational problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the name given to the input string of a computational problem?",
+          "rewritten_query": "What term is used to refer to the input string of a computational problem?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "Simple definition lookup requiring a single source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What term is used to refer to the input string of a computational problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.6174,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is the name given to the input string of a computational problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6659, Requested 2342. Please try again in 7.507499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "config": "public_benchmark",
+    "query": "What does computational complexity theory most specifically seek to answer?",
+    "reference_answer": "computational problems",
+    "generated_answer": "",
+    "intent": "analytical",
+    "complexity_score": 0.3,
+    "retry_count": 1,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": false,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5624, Requested 2452. Please try again in 570ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 135.901,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "rewritten_query": "What specific question does computational complexity theory aim to answer?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "The query requires a single factual definition that can be answered from one source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What specific question does computational complexity theory aim to answer?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.6198,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 0.99,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 312,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 309,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 3,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 3,
+          "num_contradictions": 0
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "failed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6308, Requested 2601. Please try again in 6.8175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "rewritten_query": "What specific question does computational complexity theory aim to answer?",
+          "intent": "analytical",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query requires a single definition or explanation, obtainable from one source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "analytical",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.6,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What specific question does computational complexity theory aim to answer?",
+          "k": 9,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.6645,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What does computational complexity theory most specifically seek to answer?",
+          "context_chars": 6127,
+          "is_repair": true,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5624, Requested 2452. Please try again in 570ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "config": "public_benchmark",
+    "query": "What is another name for any given measure of input associated with a problem?",
+    "reference_answer": "instances",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.2,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7815, Requested 2472. Please try again in 17.1525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 29.751,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is another name for any given measure of input associated with a problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is another name for any given measure of input associated with a problem?",
+          "rewritten_query": "What is another name for a measure of input associated with a problem?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "The query asks for a single synonym/definition, requiring only a straightforward lookup.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is another name for a measure of input associated with a problem?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.406,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is another name for any given measure of input associated with a problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7815, Requested 2472. Please try again in 17.1525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "config": "public_benchmark",
+    "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+    "reference_answer": "computational complexity theory",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.2,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7842, Requested 2481. Please try again in 17.4225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 51.152,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+          "rewritten_query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve a given problem?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "The query requires a single factual lookup of a field name, needing only one source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve a given problem?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.597,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What field of computer science analyzes all possible algorithms in aggregate to determine the resource requirements needed to solve to a given problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7842, Requested 2481. Please try again in 17.4225s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "config": "public_benchmark",
+    "query": "What kind of graph is an example of an input used in a decision problem?",
+    "reference_answer": "arbitrary graph",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6829, Requested 2472. Please try again in 9.7575s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 55.443,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What kind of graph is an example of an input used in a decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What kind of graph is an example of an input used in a decision problem?",
+          "rewritten_query": "What type of graph can serve as an example of an input for a decision problem?",
+          "intent": "factual",
+          "complexity_score": 0.3,
+          "complexity_reason": "The query asks for a single factual example, requiring only a definition or example from a source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What type of graph can serve as an example of an input for a decision problem?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.4692,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What kind of graph is an example of an input used in a decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6829, Requested 2472. Please try again in 9.7575s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "config": "public_benchmark",
+    "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+    "reference_answer": "binary alphabet",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7818, Requested 2582. Please try again in 18s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 45.517,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+          "rewritten_query": "What is the name of the alphabet that is most commonly used in a problem instance?",
+          "intent": "factual",
+          "complexity_score": 0.4,
+          "complexity_reason": "The question asks for a single factual name of the alphabet most frequently used in problem instances, which can be answered by locating a definition or overview source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "factual",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.5,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the name of the alphabet that is most commonly used in a problem instance?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.8487,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is the name of the alphabet is most commonly used in a problem instance?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7818, Requested 2582. Please try again in 18s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "config": "public_benchmark",
+    "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+    "reference_answer": "analysis of algorithms and computability theory",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5531, Requested 2579. Please try again in 825ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 46.173,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6014, Requested 2007. Please try again in 157.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.7095,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What two fields of theoretical computer science closely mirror computational complexity theory?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5531, Requested 2579. Please try again in 825ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "config": "public_benchmark",
+    "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+    "reference_answer": "computability theory",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 1,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "9bbcd94ecec9",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": false,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7625, Requested 2745. Please try again in 17.775s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 161.056,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "rewritten_query": "Which field of computer science is primarily concerned with determining whether a problem can be solved using algorithms?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "The query requires a single factual lookup of a well-defined computer science subfield.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Which field of computer science is primarily concerned with determining whether a problem can be solved using algorithms?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5798,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 0.95,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 118,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 115,
+          "num_claims": 2
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "failed",
+        "details": {
+          "claims_count": 2,
+          "docs_count": 3,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7875, Requested 2595. Please try again in 18.525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "failed",
+        "details": {
+          "docs_count": 3,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7590, Requested 2575. Please try again in 16.2375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "critic",
+        "status": "failed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7856, Requested 2708. Please try again in 19.23s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6810, Requested 1913. Please try again in 5.422499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5275,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What field of computer science is primarily concerned with determining the likelihood of whether or not a problem can ultimately be solved using algorithms?",
+          "context_chars": 6127,
+          "is_repair": true,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7625, Requested 2745. Please try again in 17.775s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "config": "public_benchmark",
+    "query": "If two integers are multiplied and output a value, what is this expression set called?",
+    "reference_answer": "set of triples",
+    "generated_answer": "I'm sorry, I don't know about that. My knowledge is limited to the documents in my knowledge base. Please ask me something related to those topics.",
+    "intent": "factual",
+    "complexity_score": 0.2,
+    "retry_count": 2,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "f774328c6597",
+      "e050f3abeef2"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Max retries exhausted without a passing answer.",
+    "latency_seconds": 19.219,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": -0.1006,
+      "completeness": 0.2,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0199
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and output a value, what is this expression set called?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and output a value, what is this expression set called?",
+          "rewritten_query": "If two integers are multiplied and the result is output, what is this type of expression called?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "Simple definition lookup requiring a single source.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "bm25",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and the result is output, what is this type of expression called?",
+          "k": 4,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.2005,
+          "validation_passed": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and the result is output, what is this type of expression called?",
+          "k": 6,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 1,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.2005,
+          "validation_passed": false,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "If two integers are multiplied and the result is output, what is this type of expression called?",
+          "k": 8,
+          "strategy": "bm25",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 2,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.2005,
+          "validation_passed": false,
+          "missing_req_ids": []
+        }
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "config": "public_benchmark",
+    "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+    "reference_answer": "Computational complexity theory",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.2,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198783, Requested 2567. Please try again in 9m43.2s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 16.389,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+          "rewritten_query": "Which branch of theoretical computer science is concerned with broadly classifying computational problems by their difficulty and the relationships between classes?",
+          "intent": "factual",
+          "complexity_score": 0.2,
+          "complexity_reason": "The query asks for the name of a specific branch, which can be answered with a single factual statement.",
+          "num_sub_queries": 0,
+          "num_requirements": 1
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.2,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Which branch of theoretical computer science is concerned with broadly classifying computational problems by their difficulty and the relationships between classes?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.7422,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What branch of theoretical computer science deals with broadly classifying computational problems by difficulty and class of relationship?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198783, Requested 2567. Please try again in 9m43.2s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "config": "public_benchmark",
+    "query": "What will the output be for a member of the language of a decision problem?",
+    "reference_answer": "yes",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199502, Requested 2551. Please try again in 14m46.896s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 5.485,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198783, Requested 1894. Please try again in 4m52.464s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5627,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What will the output be for a member of the language of a decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199502, Requested 2551. Please try again in 14m46.896s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "config": "public_benchmark",
+    "query": "Is a problem instance typically characterized as abstract or concrete?",
+    "reference_answer": "concrete",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199500, Requested 2558. Please try again in 14m49.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.827,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199502, Requested 1901. Please try again in 10m6.096s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5309,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "Is a problem instance typically characterized as abstract or concrete?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199500, Requested 2558. Please try again in 14m49.056s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "config": "public_benchmark",
+    "query": "How can function problems typically be restated?",
+    "reference_answer": "decision problems",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199498, Requested 2556. Please try again in 14m47.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.871,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How can function problems typically be restated?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "How can function problems typically be restated?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199500, Requested 1887. Please try again in 9m59.184s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How can function problems typically be restated?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.4389,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "How can function problems typically be restated?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199498, Requested 2556. Please try again in 14m47.328s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "config": "public_benchmark",
+    "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+    "reference_answer": "round trip through all sites in Milan",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199496, Requested 2555. Please try again in 14m46.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.916,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199498, Requested 1910. Please try again in 10m8.256s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5636,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is one example of an instance that the quantitative answer to the traveling salesman problem fails to answer?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199496, Requested 2555. Please try again in 14m46.032s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "config": "public_benchmark",
+    "query": "What is another term for the string of a problem instance?",
+    "reference_answer": "bitstrings",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199494, Requested 2559. Please try again in 14m46.896s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 1.032,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is another term for the string of a problem instance?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What is another term for the string of a problem instance?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199495, Requested 1890. Please try again in 9m58.319999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is another term for the string of a problem instance?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5497,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is another term for the string of a problem instance?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199494, Requested 2559. Please try again in 14m46.896s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "config": "public_benchmark",
+    "query": "What is the term for the set of all connected graphs related to this decision problem?",
+    "reference_answer": "formal language",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199492, Requested 2552. Please try again in 14m43.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.81,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs related to this decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs related to this decision problem?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199493, Requested 1907. Please try again in 10m4.8s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs related to this decision problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.4181,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is the term for the set of all connected graphs related to this decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199492, Requested 2552. Please try again in 14m43.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "config": "public_benchmark",
+    "query": "What are the two integer responses to a decision problem?",
+    "reference_answer": "1 or 0",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199490, Requested 2558. Please try again in 14m44.736s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.841,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199491, Requested 1901. Please try again in 10m1.344s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.4453,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What are the two integer responses to a decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199490, Requested 2558. Please try again in 14m44.736s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "config": "public_benchmark",
+    "query": "What is one way in which graphs can be encoded?",
+    "reference_answer": "adjacency matrices",
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199488, Requested 2546. Please try again in 14m38.688s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.809,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is one way in which graphs can be encoded?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What is one way in which graphs can be encoded?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199490, Requested 1901. Please try again in 10m0.912s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is one way in which graphs can be encoded?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.287,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is one way in which graphs can be encoded?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199488, Requested 2546. Please try again in 14m38.688s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "config": "public_benchmark",
+    "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+    "reference_answer": null,
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "9bbcd94ecec9",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199486, Requested 2566. Please try again in 14m46.464s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.825,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199488, Requested 1909. Please try again in 10m3.504s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.4792,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is one example of an instance that the qualitative answer to the traveling salesman fails to answer?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199486, Requested 2566. Please try again in 14m46.464s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "config": "public_benchmark",
+    "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+    "reference_answer": null,
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "9bbcd94ecec9",
+      "e050f3abeef2",
+      "f774328c6597"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199483, Requested 2565. Please try again in 14m44.736s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 1.181,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199486, Requested 1896. Please try again in 9m57.024s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.3898,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What is the term for the set of all unconnected graphs related to this decision problem?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199483, Requested 2565. Please try again in 14m44.736s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "config": "public_benchmark",
+    "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+    "reference_answer": null,
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199481, Requested 2563. Please try again in 14m43.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.811,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199483, Requested 1906. Please try again in 10m0.048s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.4999,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What process classifies problems that can and cannot be solved with approximately unlimited resources?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199481, Requested 2563. Please try again in 14m43.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "config": "public_benchmark",
+    "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+    "reference_answer": null,
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "e050f3abeef2",
+      "f774328c6597",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199480, Requested 2565. Please try again in 14m43.44s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.836,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199481, Requested 1908. Please try again in 10m0.048s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5221,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What can be viewed as a limited collection of instances together with a solution for every instance?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199480, Requested 2565. Please try again in 14m43.44s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "config": "public_benchmark",
+    "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+    "reference_answer": null,
+    "generated_answer": "",
+    "intent": "factual",
+    "complexity_score": 0.3,
+    "retry_count": 0,
+    "docs_retrieved": 3,
+    "docs_after_validation": 3,
+    "retrieved_chunk_ids": [
+      "f774328c6597",
+      "e050f3abeef2",
+      "9bbcd94ecec9"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": "Generator failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199478, Requested 2562. Please try again in 14m41.28s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "latency_seconds": 0.846,
+    "metrics": {
+      "faithfulness": 0.0,
+      "answer_relevance": 0.0,
+      "completeness": 0.0,
+      "context_utilisation": 0.0,
+      "composite": 0.0
+    },
+    "token_usage": null,
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "failed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199479, Requested 1905. Please try again in 9m57.888s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.3,
+          "intent": "factual",
+          "k": 4,
+          "fetch_k": 12,
+          "lambda_mult": 0.7,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "shallow",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+          "k": 4,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 3
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "requirements_in": 1,
+          "total_coverage": 0.5603,
+          "validation_passed": true,
+          "missing_req_ids": []
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 3,
+          "docs_after_dedup": 3,
+          "docs_final": 3,
+          "context_chars": 6127,
+          "compressed": false
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "failed",
+        "details": {
+          "query": "What are two fields of theoretical computer science that closely mirror computational simplicity theory?",
+          "context_chars": 6127,
+          "is_repair": false,
+          "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kj34p0hkexrbf66gr2tqpgj1` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199478, Requested 2562. Please try again in 14m41.28s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+        }
+      }
+    ]
+  }
+]

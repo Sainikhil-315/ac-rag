@@ -1,0 +1,6 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+126,baseline_rag,Why does the model use multiple attention heads instead of a single attention function over the full model dimension?,analytical,0.4,0,6,6,,16.599,,0.002176,5,0.6379,0.8133,1.0,0.1667,0.2319,0.57
+127,baseline_rag,Why is the scaling factor 1/sqrt(d_k) applied in the dot-product attention computation?,analytical,0.4,0,4,4,,13.933,,0.001644,5,0.5581,0.7888,0.8,0.25,0.2712,0.5336
+128,baseline_rag,"What is the purpose of positional encoding in the Transformer, and what functions are used to generate it?",analytical,0.4,0,5,5,,15.191,,0.002027,5,0.4754,0.8141,1.0,0.2,0.358,0.5695
+129,baseline_rag,What are the three distinct ways attention is used within the Transformer's encoder-decoder architecture?,factual,0.4,0,4,4,,6.803,,0.001004,3,0.1629,0.1149,0.2,0.0,0.0392,0.1034
+130,baseline_rag,"What inference-time decoding settings did the authors use, and why did they apply a length penalty?",analytical,0.4,0,6,6,,11.457,,0.00191,5,0.456,0.6665,1.0,0.1667,0.2444,0.5067

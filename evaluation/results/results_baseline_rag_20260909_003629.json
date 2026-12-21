@@ -1,0 +1,158 @@
+[
+  {
+    "id": 61,
+    "config": "baseline_rag",
+    "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+    "reference_answer": "The paper's comparison marks RAG (2020) as not supporting adaptive retrieval, while AC-RAG supports it.",
+    "generated_answer": "AC-RAG differs from the RAG (2020) system in that it supports adaptive retrieval, while RAG does not. In the comparative analysis, AC-RAG is marked with a \u2713 for adaptive retrieval, indicating that it meets this criterion, whereas RAG is marked with a \u2717, indicating it does not support adaptive retrieval .",
+    "intent": "comparative",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 8,
+    "docs_after_validation": 8,
+    "retrieved_chunk_ids": [
+      "e5fc0e19f9ac",
+      "101f3f510b61",
+      "f67590292091",
+      "80171d4f06bf",
+      "5bf2cef05fde",
+      "95acc3daee82",
+      "b43527759d1d",
+      "cfd253ba7472"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 16.04,
+    "metrics": {
+      "faithfulness": 0.6159,
+      "answer_relevance": 0.8388,
+      "completeness": 0.6,
+      "context_utilisation": 0.125,
+      "rouge_l": 0.2985,
+      "composite": 0.4956
+    },
+    "token_usage": {
+      "total_tokens": 12564,
+      "prompt_tokens": 11836,
+      "completion_tokens": 728,
+      "total_cost_usd": 0.001492,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "rewritten_query": "How does the AC-RAG system differ from the RAG (2020) system in terms of adaptive retrieval?",
+          "intent": "comparative",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires comparing two systems, which involves identifying specific differences in their adaptive retrieval mechanisms.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "comparative",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "all",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "How does the AC-RAG system differ from the RAG (2020) system in terms of adaptive retrieval?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "all",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 8
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 8,
+          "requirements_in": 3
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 8,
+          "ablation_skip": true,
+          "context_chars": 12089
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "How does AC-RAG differ from the RAG (2020) system in adaptive retrieval?",
+          "context_chars": 12089,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 308,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 305,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 8,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 8,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ]
+  }
+]

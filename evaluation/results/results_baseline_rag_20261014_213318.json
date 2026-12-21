@@ -1,0 +1,1488 @@
+[
+  {
+    "id": 126,
+    "config": "baseline_rag",
+    "query": "Why does the model use multiple attention heads instead of a single attention function over the full model dimension?",
+    "reference_answer": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions simultaneously. A single attention head, with its averaging, would inhibit this, since one head alone would have to compromise across all these different types of relationships at once, whereas multiple heads let the model capture different kinds of relationships in parallel.",
+    "generated_answer": "The model uses multiple attention heads instead of a single attention function because it is beneficial to linearly project the queries, keys, and values multiple times with different, learned linear projections. This allows the model to perform the attention function in parallel on these projected versions, yielding a more sophisticated representation of the input data. This approach helps in capturing different aspects of the relationships between tokens in the sequence, which a single attention function might not fully exploit .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 6,
+    "docs_after_validation": 6,
+    "retrieved_chunk_ids": [
+      "74721fce322b",
+      "6cc84f45eeba",
+      "ccc4bfedda13",
+      "14c422142cf5",
+      "c859994e52d9",
+      "a6cd243389e8"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 16.599,
+    "metrics": {
+      "faithfulness": 0.6379,
+      "answer_relevance": 0.8133,
+      "completeness": 1.0,
+      "context_utilisation": 0.1667,
+      "rouge_l": 0.2319,
+      "composite": 0.57
+    },
+    "token_usage": {
+      "total_tokens": 12101,
+      "prompt_tokens": 11298,
+      "completion_tokens": 803,
+      "total_cost_usd": 0.002176,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "Why does the model use multiple attention heads instead of a single attention function over the full model dimension?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Why does the model use multiple attention heads instead of a single attention function over the full model dimension?",
+          "rewritten_query": "Why does the transformer model use multiple attention heads instead of a single attention function over the entire model dimension?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the benefits of using multiple attention heads in transformer models, which involves some reasoning about model architecture.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Why does the transformer model use multiple attention heads instead of a single attention function over the entire model dimension?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 6
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 6,
+          "requirements_in": 3
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 6,
+          "ablation_skip": true,
+          "context_chars": 10459
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "Why does the model use multiple attention heads instead of a single attention function over the full model dimension?",
+          "context_chars": 10459,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 540,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 537,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 6,
+          "total_claims": 4,
+          "supported_claims": 4
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 6,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Explain the concept of multiple attention heads in transformer models.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "multiple attention heads",
+          "transformer models",
+          "attention mechanism"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Describe the advantages of using multiple attention heads over a single attention function.",
+        "requirement_type": "comparison",
+        "priority": "critical",
+        "keywords": [
+          "advantages of multiple attention heads",
+          "single attention function",
+          "transformer architecture"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Provide examples of tasks or scenarios where multiple attention heads improve performance.",
+        "requirement_type": "summary",
+        "priority": "medium",
+        "keywords": [
+          "tasks",
+          "scenarios",
+          "multiple attention heads",
+          "performance improvement"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The model uses multiple attention heads instead of a single attention function because it is beneficial to linearly project the queries, keys, and values multiple times with different, learned linear projections.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "Using multiple attention heads allows the model to perform the attention function in parallel on projected versions of the input data.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The use of multiple attention heads helps in capturing different aspects of the relationships between tokens in the sequence.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "A single attention function might not fully exploit the relationships between tokens in the sequence.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that using multiple attention heads is beneficial for linearly projecting the queries, keys, and values."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that multiple attention heads allow the attention function to be performed in parallel on projected versions of the input data."
+      },
+      {
+        "claim_id": "C3",
+        "status": "PARTIALLY_SUPPORTED",
+        "support_score": 0.8,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ],
+        "reason": "The evidence suggests that multiple attention heads can capture different aspects, but does not explicitly state this benefit."
+      },
+      {
+        "claim_id": "C4",
+        "status": "PARTIALLY_SUPPORTED",
+        "support_score": 0.7,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ],
+        "reason": "The evidence implies that a single attention function may not fully exploit relationships, but does not directly state this limitation."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=3 | section=Multi-Head Attention | chunk=74721fce322b | score=1.000 | modality=text]\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n\u221adk .\n3.2.2\nMulti-Head Attention\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q \u00b7 k = Pdk\ni=1 qiki, has mean 0 and variance dk.\n4\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=5 | section=Why Self-Attention | chunk=6cc84f45eeba | score=1.000 | modality=text]\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi \u2208Rd, such as a hidden\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=5 | section=Layer Type | chunk=ccc4bfedda13 | score=1.000 | modality=text]\nTable 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.\nLayer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 \u00b7 d)\nO(1)\nO(1)\nRecurrent\nO(n \u00b7 d2)\nO(n)\nO(n)\nConvolutional\nO(k \u00b7 n \u00b7 d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r \u00b7 n \u00b7 d)\nO(1)\nO(n/r)\n3.5\nPositional Encoding\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\nIn this work, we use sine and cosine functions of different frequencies:\nPE(pos,2i) = sin(pos/100002i/dmodel)\nPE(pos,2i+1) = cos(pos/100002i/dmodel)\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2\u03c0 to 10000 \u00b7 2\u03c0. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=8 | section=Pdrop | chunk=14c422142cf5 | score=1.000 | modality=text]\nTable 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Listed\nperplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to\nper-word perplexities.\nN\ndmodel\ndff\nh\ndk\ndv\nPdrop\n\u03f5ls\ntrain\nPPL\nBLEU\nparams\nsteps\n(dev)\n(dev)\n\u00d7106\nbase\n6\n512\n2048\n8\n64\n64\n0.1\n0.1\n100K\n4.92\n25.8\n65\n(A)\n1\n512\n512\n5.29\n24.9\n4\n128\n128\n5.00\n25.5\n16\n32\n32\n4.91\n25.8\n32\n16\n16\n5.01\n25.4\n(B)\n16\n5.16\n25.1\n58\n32\n5.01\n25.4\n60\n(C)\n2\n6.11\n23.7\n36\n4\n5.19\n25.3\n50\n8\n4.88\n25.5\n80\n256\n32\n32\n5.75\n24.5\n28\n1024\n128\n128\n4.66\n26.0\n168\n1024\n5.12\n25.4\n53\n4096\n4.75\n26.2\n90\n(D)\n0.0\n5.77\n24.6\n0.2\n4.95\n25.5\n0.0\n4.67\n25.3\n0.2\n5.47\n25.7\n(E)\npositional embedding instead of sinusoids\n4.92\n25.7\nbig\n6\n1024\n4096\n16\n0.3\n300K\n4.33\n26.4\n213\ndevelopment set, newstest2013. We used beam search as described in the previous section, but no\ncheckpoint averaging. We present these results in Table 3.\nIn Table 3 rows (A), we vary the number of attention heads and the attention key and value dimensions,\nkeeping the amount of computation constant, as described in Section 3.2.2. While single-head\nattention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.\nIn Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This\nsuggests that determining compatibility is not easy and that a more sophisticated compatibility\nfunction than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected,\nbigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical\nresults to the base model.\n6.3\nEnglish Constituency Parsing\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\n\n---\n\n[SOURCE 5 | file=attention_is_all_you_need.pdf | page=1 | section=Background | chunk=c859994e52d9 | score=1.000 | modality=text]\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n2\nBackground\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n[16], ByteNet [18] and ConvS2S [9], all of which use convolutional neural networks as basic building\nblock, computing hidden representations in parallel for all input and output positions. In these models,\nthe number of operations required to relate signals from two arbitrary input or output positions grows\nin the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nreduced to a constant number of operations, albeit at the cost of reduced effective resolution due\nto averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as\ndescribed in section 3.2.\nSelf-attention, sometimes called intra-attention is an attention mechanism relating different positions\nof a single sequence in order to compute a representation of the sequence. Self-attention has been\nused successfully in a variety of tasks including reading comprehension, abstractive summarization,\ntextual entailment and learning task-independent sentence representations [4, 27, 28, 22].\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurrence and have been shown to perform well on simple-language question answering and\nlanguage modeling tasks [34].\nTo the best of our knowledge, however, the Transformer is the first transduction model relying\nentirely on self-attention to compute representations of its input and output without using sequence-\naligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\n\n---\n\n[SOURCE 6 | file=attention_is_all_you_need.pdf | page=8 | section=English Constituency Parsing | chunk=a6cd243389e8 | score=1.000 | modality=text]\nresults to the base model.\n6.3\nEnglish Constituency Parsing\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].\nWe trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.\nWe performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we\n9"
+  },
+  {
+    "id": 127,
+    "config": "baseline_rag",
+    "query": "Why is the scaling factor 1/sqrt(d_k) applied in the dot-product attention computation?",
+    "reference_answer": "The scaling factor 1/sqrt(d_k) is used because for large values of d_k, the dot products between queries and keys grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients. Scaling by 1/sqrt(d_k) counteracts this effect, keeping the softmax in a range with more useful gradients for training.",
+    "generated_answer": "The scaling factor 1/\u221adk is applied in the dot-product attention computation to counteract the effect of extremely small gradients. This is necessary because, when the components of the queries (q) and keys (k) are independent random variables with mean 0 and variance 1, their dot product can become large, leading to issues in the training process .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "6cc84f45eeba",
+      "02a9ed578df0",
+      "74721fce322b",
+      "c42c10e53caf"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 13.933,
+    "metrics": {
+      "faithfulness": 0.5581,
+      "answer_relevance": 0.7888,
+      "completeness": 0.8,
+      "context_utilisation": 0.25,
+      "rouge_l": 0.2712,
+      "composite": 0.5336
+    },
+    "token_usage": {
+      "total_tokens": 8959,
+      "prompt_tokens": 8121,
+      "completion_tokens": 838,
+      "total_cost_usd": 0.001644,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "Why is the scaling factor 1/sqrt(d_k) applied in the dot-product attention computation?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "Why is the scaling factor 1/sqrt(d_k) applied in the dot-product attention computation?",
+          "rewritten_query": "Why is the scaling factor of 1/sqrt(d_k) applied in the computation of dot-product attention?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of a specific concept in the context of attention mechanisms in neural networks.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "Why is the scaling factor of 1/sqrt(d_k) applied in the computation of dot-product attention?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 3
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "ablation_skip": true,
+          "context_chars": 7133
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "Why is the scaling factor 1/sqrt(d_k) applied in the dot-product attention computation?",
+          "context_chars": 7133,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            3
+          ],
+          "answer_chars": 354,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 351,
+          "num_claims": 5
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 5,
+          "docs_count": 4,
+          "total_claims": 5,
+          "supported_claims": 5
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Explain the purpose of the scaling factor in dot-product attention.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "scaling factor",
+          "dot-product attention",
+          "purpose"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Define what d_k represents in the context of dot-product attention.",
+        "requirement_type": "definition",
+        "priority": "high",
+        "keywords": [
+          "d_k",
+          "dot-product attention",
+          "definition"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Describe how the scaling factor affects the attention scores in the computation.",
+        "requirement_type": "relationship",
+        "priority": "medium",
+        "keywords": [
+          "scaling factor",
+          "attention scores",
+          "effect"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The scaling factor 1/\u221ad_k is applied in the dot-product attention computation.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The purpose of the scaling factor is to counteract the effect of extremely small gradients.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "When the components of the queries (q) and keys (k) are independent random variables with mean 0 and variance 1, their dot product can become large.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R3"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "The scaling factor is necessary to address issues in the training process caused by large dot products.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C5",
+        "text": "d_k represents the dimensionality of the keys in the context of dot-product attention.",
+        "claim_type": "definitional",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence explicitly states that the dot products are scaled by 1/\u221ad_k."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence confirms that the purpose of the scaling factor is to counteract the effect of extremely small gradients."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence explains that the dot product of independent random variables can have large variance, indicating it can become large."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence implies that the scaling factor is necessary to address issues caused by large dot products."
+      },
+      {
+        "claim_id": "C5",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence indicates that d_k represents the dimensionality of the keys in the context of dot-product attention."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=5 | section=Why Self-Attention | chunk=6cc84f45eeba | score=1.000 | modality=text]\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi \u2208Rd, such as a hidden\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=6 | section=Training | chunk=02a9ed578df0 | score=1.000 | modality=text]\nlength n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k \u00b7 n \u00b7 d + n \u00b7 d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=3 | section=Multi-Head Attention | chunk=74721fce322b | score=1.000 | modality=text]\nextremely small gradients 4. To counteract this effect, we scale the dot products by\n1\n\u221adk .\n3.2.2\nMulti-Head Attention\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries,\nwe found it beneficial to linearly project the queries, keys and values h times with different, learned\nlinear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of\nqueries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n4To illustrate why the dot products get large, assume that the components of q and k are independent random\nvariables with mean 0 and variance 1. Then their dot product, q \u00b7 k = Pdk\ni=1 qiki, has mean 0 and variance dk.\n4\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=1 | section=Introduction | chunk=c42c10e53caf | score=1.000 | modality=text]\n1\nIntroduction\nRecurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state of the art approaches in sequence modeling and\ntransduction problems such as language modeling and machine translation [35, 2, 5]. Numerous\nefforts have since continued to push the boundaries of recurrent language models and encoder-decoder\narchitectures [38, 24, 15].\nRecurrent models typically factor computation along the symbol positions of the input and output\nsequences. Aligning the positions to steps in computation time, they generate a sequence of hidden\nstates ht, as a function of the previous hidden state ht\u22121 and the input for position t. This inherently\nsequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\nsignificant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.\nAttention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n2\nBackground\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU"
+  },
+  {
+    "id": 128,
+    "config": "baseline_rag",
+    "query": "What is the purpose of positional encoding in the Transformer, and what functions are used to generate it?",
+    "reference_answer": "Since the Transformer contains no recurrence or convolution, positional encodings are added to the input embeddings to give the model information about the relative or absolute position of tokens in the sequence. The paper uses sine and cosine functions of different frequencies for this purpose, chosen because they allow the model to extrapolate to sequence lengths longer than those seen during training and let the model easily learn to attend by relative position.",
+    "generated_answer": "The purpose of positional encoding in the Transformer is to inject information about the relative or absolute position of the tokens in the sequence, as the model contains no recurrence and no convolution. This allows the model to make use of the order of the sequence. The positional encodings are generated using sine and cosine functions of different frequencies, defined as follows: PE(pos,2i) = sin(pos/10000^(2i/dmodel)) PE(pos,2i+1) = cos(pos/10000^(2i/dmodel)), where pos is the position and i is the dimension .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 5,
+    "docs_after_validation": 5,
+    "retrieved_chunk_ids": [
+      "ccc4bfedda13",
+      "07933990adb0",
+      "a6cd243389e8",
+      "37c62e169acf",
+      "68f89749d8a8"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 15.191,
+    "metrics": {
+      "faithfulness": 0.4754,
+      "answer_relevance": 0.8141,
+      "completeness": 1.0,
+      "context_utilisation": 0.2,
+      "rouge_l": 0.358,
+      "composite": 0.5695
+    },
+    "token_usage": {
+      "total_tokens": 10463,
+      "prompt_tokens": 9446,
+      "completion_tokens": 1017,
+      "total_cost_usd": 0.002027,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What is the purpose of positional encoding in the Transformer, and what functions are used to generate it?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What is the purpose of positional encoding in the Transformer, and what functions are used to generate it?",
+          "rewritten_query": "What is the purpose of positional encoding in the Transformer model, and which functions are used to generate it?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of the purpose of positional encoding and the functions involved in its generation, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.35,
+          "dense_weight": 0.65
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What is the purpose of positional encoding in the Transformer model, and which functions are used to generate it?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 5
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 5,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 5,
+          "ablation_skip": true,
+          "context_chars": 7899
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What is the purpose of positional encoding in the Transformer, and what functions are used to generate it?",
+          "context_chars": 7899,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            1
+          ],
+          "answer_chars": 529,
+          "attributed_sentences": 3
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 520,
+          "num_claims": 7
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 7,
+          "docs_count": 5,
+          "total_claims": 7,
+          "supported_claims": 7
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 5,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Explain the purpose of positional encoding in the Transformer model.",
+        "requirement_type": "definition",
+        "priority": "critical",
+        "keywords": [
+          "positional encoding",
+          "Transformer",
+          "purpose"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Identify the functions used to generate positional encoding in the Transformer model.",
+        "requirement_type": "procedure",
+        "priority": "critical",
+        "keywords": [
+          "functions",
+          "generate",
+          "positional encoding",
+          "Transformer"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The purpose of positional encoding in the Transformer is to inject information about the relative or absolute position of the tokens in the sequence.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The Transformer model contains no recurrence and no convolution.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "Positional encoding allows the model to make use of the order of the sequence.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "Positional encodings are generated using sine and cosine functions of different frequencies.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C5",
+        "text": "The formula for positional encoding at even indices is PE(pos,2i) = sin(pos/10000^(2i/dmodel)).",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C6",
+        "text": "The formula for positional encoding at odd indices is PE(pos,2i+1) = cos(pos/10000^(2i/dmodel)).",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C7",
+        "text": "In the formulas for positional encoding, pos is the position and i is the dimension.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly states that positional encodings are added to inject information about the relative or absolute position of the tokens."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence confirms that the model contains no recurrence and no convolution."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that positional encoding allows the model to make use of the order of the sequence."
+      },
+      {
+        "claim_id": "C4",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence explicitly describes that positional encodings are generated using sine and cosine functions of different frequencies."
+      },
+      {
+        "claim_id": "C5",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence provides the exact formula for positional encoding at even indices."
+      },
+      {
+        "claim_id": "C6",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence provides the exact formula for positional encoding at odd indices."
+      },
+      {
+        "claim_id": "C7",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "The evidence states that in the formulas for positional encoding, pos is the position and i is the dimension."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.35,
+      "dense_weight": 0.65
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=5 | section=Layer Type | chunk=ccc4bfedda13 | score=1.000 | modality=text]\nTable 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\nsize of convolutions and r the size of the neighborhood in restricted self-attention.\nLayer Type\nComplexity per Layer\nSequential\nMaximum Path Length\nOperations\nSelf-Attention\nO(n2 \u00b7 d)\nO(1)\nO(1)\nRecurrent\nO(n \u00b7 d2)\nO(n)\nO(n)\nConvolutional\nO(k \u00b7 n \u00b7 d2)\nO(1)\nO(logk(n))\nSelf-Attention (restricted)\nO(r \u00b7 n \u00b7 d)\nO(1)\nO(n/r)\n3.5\nPositional Encoding\nSince our model contains no recurrence and no convolution, in order for the model to make use of the\norder of the sequence, we must inject some information about the relative or absolute position of the\ntokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas the embeddings, so that the two can be summed. There are many choices of positional encodings,\nlearned and fixed [9].\nIn this work, we use sine and cosine functions of different frequencies:\nPE(pos,2i) = sin(pos/100002i/dmodel)\nPE(pos,2i+1) = cos(pos/100002i/dmodel)\nwhere pos is the position and i is the dimension. That is, each dimension of the positional encoding\ncorresponds to a sinusoid. The wavelengths form a geometric progression from 2\u03c0 to 10000 \u00b7 2\u03c0. We\nchose this function because we hypothesized it would allow the model to easily learn to attend by\nrelative positions, since for any fixed offset k, PEpos+k can be represented as a linear function of\nPEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=6 | section=Hardware and Schedule | chunk=07933990adb0 | score=1.000 | modality=text]\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece\nvocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training\nbatch contained a set of sentence pairs containing approximately 25000 source tokens and 25000\ntarget tokens.\n5.2\nHardware and Schedule\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the\nbottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps\n(3.5 days).\n5.3\nOptimizer\nWe used the Adam optimizer [20] with \u03b21 = 0.9, \u03b22 = 0.98 and \u03f5 = 10\u22129. We varied the learning\nrate over the course of training, according to the formula:\nlrate = d\u22120.5\nmodel \u00b7 min(step_num\u22120.5, step_num \u00b7 warmup_steps\u22121.5)\n(3)\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.\n5.4\nRegularization\nWe employ three types of regularization during training:\n7\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=8 | section=English Constituency Parsing | chunk=a6cd243389e8 | score=1.000 | modality=text]\nresults to the base model.\n6.3\nEnglish Constituency Parsing\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English\nconstituency parsing. This task presents specific challenges: the output is subject to strong structural\nconstraints and is significantly longer than the input. Furthermore, RNN sequence-to-sequence\nmodels have not been able to attain state-of-the-art results in small-data regimes [37].\nWe trained a 4-layer transformer with dmodel = 1024 on the Wall Street Journal (WSJ) portion of the\nPenn Treebank [25], about 40K training sentences. We also trained it in a semi-supervised setting,\nusing the larger high-confidence and BerkleyParser corpora from with approximately 17M sentences\n[37]. We used a vocabulary of 16K tokens for the WSJ only setting and a vocabulary of 32K tokens\nfor the semi-supervised setting.\nWe performed only a small number of experiments to select the dropout, both attention and residual\n(section 5.4), learning rates and beam size on the Section 22 development set, all other parameters\nremained unchanged from the English-to-German base translation model. During inference, we\n9\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=0 | section=Provided proper attribution is provided, Google hereby grants permission to | chunk=37c62e169acf | score=1.000 | modality=text]\nProvided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217\u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser\u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217\u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\n\n---\n\n[SOURCE 5 | file=attention_is_all_you_need.pdf | page=1 | section=Model Architecture | chunk=68f89749d8a8 | score=1.000 | modality=text]\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n2"
+  },
+  {
+    "id": 129,
+    "config": "baseline_rag",
+    "query": "What are the three distinct ways attention is used within the Transformer's encoder-decoder architecture?",
+    "reference_answer": "Attention is used in three ways: (1) encoder self-attention, where each position in the encoder attends to all positions in the previous encoder layer; (2) decoder self-attention, where each position attends to all positions in the decoder up to and including that position (masked to preserve the auto-regressive property); and (3) encoder-decoder attention, where queries come from the decoder layer and the keys and values come from the encoder's output, allowing every position in the decoder to attend over all positions in the input sequence.",
+    "generated_answer": "The provided documents do not contain sufficient information to answer this question.",
+    "intent": "factual",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 4,
+    "docs_after_validation": 4,
+    "retrieved_chunk_ids": [
+      "37c62e169acf",
+      "68f89749d8a8",
+      "c42c10e53caf",
+      "02a9ed578df0"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 6.803,
+    "metrics": {
+      "faithfulness": 0.1629,
+      "answer_relevance": 0.1149,
+      "completeness": 0.2,
+      "context_utilisation": 0.0,
+      "rouge_l": 0.0392,
+      "composite": 0.1034
+    },
+    "token_usage": {
+      "total_tokens": 5869,
+      "prompt_tokens": 5594,
+      "completion_tokens": 275,
+      "total_cost_usd": 0.001004,
+      "llm_calls": 3
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What are the three distinct ways attention is used within the Transformer's encoder-decoder architecture?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What are the three distinct ways attention is used within the Transformer's encoder-decoder architecture?",
+          "rewritten_query": "What are the three distinct ways that attention is used within the Transformer architecture's encoder-decoder model?",
+          "intent": "factual",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires identifying specific methods of attention in a defined architecture, which involves synthesizing information from multiple sources.",
+          "num_sub_queries": 0,
+          "num_requirements": 3
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "factual",
+          "k": 6,
+          "fetch_k": 18,
+          "lambda_mult": 0.5,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What are the three distinct ways that attention is used within the Transformer architecture's encoder-decoder model?",
+          "k": 6,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 4
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 4,
+          "requirements_in": 3
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 4,
+          "ablation_skip": true,
+          "context_chars": 7232
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What are the three distinct ways attention is used within the Transformer's encoder-decoder architecture?",
+          "context_chars": 7232,
+          "is_repair": false,
+          "is_answerable": false,
+          "confidence": 0.0,
+          "key_sources": [],
+          "answer_chars": 85,
+          "attributed_sentences": 1
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 85,
+          "num_claims": 0
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 0,
+          "docs_count": 4,
+          "skipped": true
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 4,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the first way attention is used in the Transformer's encoder-decoder architecture.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "attention",
+          "Transformer",
+          "encoder-decoder"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Identify the second way attention is used in the Transformer's encoder-decoder architecture.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "attention",
+          "Transformer",
+          "encoder-decoder"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "requirement": "Identify the third way attention is used in the Transformer's encoder-decoder architecture.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "attention",
+          "Transformer",
+          "encoder-decoder"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [],
+    "claim_verifications": [],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 6,
+      "fetch_k": 18,
+      "lambda_mult": 0.5,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=0 | section=Provided proper attribution is provided, Google hereby grants permission to | chunk=37c62e169acf | score=1.000 | modality=text]\nProvided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217\u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser\u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217\u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=1 | section=Model Architecture | chunk=68f89749d8a8 | score=1.000 | modality=text]\nself-attention and discuss its advantages over models such as [17, 18] and [9].\n3\nModel Architecture\nMost competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35].\nHere, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence (y1, ..., ym) of symbols one element at a time. At each step the model is auto-regressive\n[10], consuming the previously generated symbols as additional input when generating the next.\n2\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=1 | section=Introduction | chunk=c42c10e53caf | score=1.000 | modality=text]\n1\nIntroduction\nRecurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks\nin particular, have been firmly established as state of the art approaches in sequence modeling and\ntransduction problems such as language modeling and machine translation [35, 2, 5]. Numerous\nefforts have since continued to push the boundaries of recurrent language models and encoder-decoder\narchitectures [38, 24, 15].\nRecurrent models typically factor computation along the symbol positions of the input and output\nsequences. Aligning the positions to steps in computation time, they generate a sequence of hidden\nstates ht, as a function of the previous hidden state ht\u22121 and the input for position t. This inherently\nsequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\nsignificant improvements in computational efficiency through factorization tricks [21] and conditional\ncomputation [32], while also improving model performance in case of the latter. The fundamental\nconstraint of sequential computation, however, remains.\nAttention mechanisms have become an integral part of compelling sequence modeling and transduc-\ntion models in various tasks, allowing modeling of dependencies without regard to their distance in\nthe input or output sequences [2, 19]. In all but a few cases [27], however, such attention mechanisms\nare used in conjunction with a recurrent network.\nIn this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Transformer allows for significantly more parallelization and can reach a new state of the art in\ntranslation quality after being trained for as little as twelve hours on eight P100 GPUs.\n2\nBackground\nThe goal of reducing sequential computation also forms the foundation of the Extended Neural GPU\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=6 | section=Training | chunk=02a9ed578df0 | score=1.000 | modality=text]\nlength n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38] and byte-pair [31] representations. To improve computational performance for tasks involving\nvery long sequences, self-attention could be restricted to considering only a neighborhood of size r in\nthe input sequence centered around the respective output position. This would increase the maximum\npath length to O(n/r). We plan to investigate this approach further in future work.\nA single convolutional layer with kernel width k < n does not connect all pairs of input and output\npositions. Doing so requires a stack of O(n/k) convolutional layers in the case of contiguous kernels,\nor O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecurrent layers, by a factor of k. Separable convolutions [6], however, decrease the complexity\nconsiderably, to O(k \u00b7 n \u00b7 d + n \u00b7 d2). Even with k = n, however, the complexity of a separable\nconvolution is equal to the combination of a self-attention layer and a point-wise feed-forward layer,\nthe approach we take in our model.\nAs side benefit, self-attention could yield more interpretable models. We inspect attention distributions\nfrom our models and present and discuss examples in the appendix. Not only do individual attention\nheads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic\nand semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT"
+  },
+  {
+    "id": 130,
+    "config": "baseline_rag",
+    "query": "What inference-time decoding settings did the authors use, and why did they apply a length penalty?",
+    "reference_answer": "At inference time, the authors used beam search with a beam size of 4 and a length penalty with alpha = 0.6. The length penalty was applied to prevent the beam search from favoring disproportionately short translations, since without it the search would tend to terminate sequences too early.",
+    "generated_answer": "The authors set the maximum output length during inference to the input length plus 50, but they also terminated early when possible . They applied a length penalty with a value of \u03b1 = 0.6 during beam search to improve the translation quality .",
+    "intent": "analytical",
+    "complexity_score": 0.4,
+    "retry_count": 0,
+    "docs_retrieved": 6,
+    "docs_after_validation": 6,
+    "retrieved_chunk_ids": [
+      "07933990adb0",
+      "6cc84f45eeba",
+      "21a7e810320c",
+      "37c62e169acf",
+      "03f53dd829db",
+      "aea7205cf4f6"
+    ],
+    "relevant_chunk_ids": null,
+    "critic_scores": {},
+    "critic_passed": null,
+    "error": null,
+    "latency_seconds": 11.457,
+    "metrics": {
+      "faithfulness": 0.456,
+      "answer_relevance": 0.6665,
+      "completeness": 1.0,
+      "context_utilisation": 0.1667,
+      "rouge_l": 0.2444,
+      "composite": 0.5067
+    },
+    "token_usage": {
+      "total_tokens": 11338,
+      "prompt_tokens": 10703,
+      "completion_tokens": 635,
+      "total_cost_usd": 0.00191,
+      "llm_calls": 5
+    },
+    "stage_logs": [
+      {
+        "stage": "entry_router",
+        "status": "completed",
+        "details": {
+          "query": "What inference-time decoding settings did the authors use, and why did they apply a length penalty?",
+          "route": "rag"
+        }
+      },
+      {
+        "stage": "query_analyzer",
+        "status": "completed",
+        "details": {
+          "query": "What inference-time decoding settings did the authors use, and why did they apply a length penalty?",
+          "rewritten_query": "What inference-time decoding settings did the authors use, and what was the reason for applying a length penalty?",
+          "intent": "analytical",
+          "complexity_score": 0.4,
+          "complexity_reason": "The query requires an explanation of specific settings and the rationale behind the use of a length penalty, which involves some reasoning.",
+          "num_sub_queries": 0,
+          "num_requirements": 2
+        }
+      },
+      {
+        "stage": "retrieval_planner",
+        "status": "completed",
+        "details": {
+          "complexity": 0.4,
+          "intent": "analytical",
+          "k": 8,
+          "fetch_k": 24,
+          "lambda_mult": 0.4,
+          "modality_filter": "text",
+          "use_multi_query": false,
+          "retrieval_depth": "standard",
+          "strategy": "hybrid",
+          "lexical_weight": 0.5,
+          "dense_weight": 0.5
+        }
+      },
+      {
+        "stage": "retriever",
+        "status": "completed",
+        "details": {
+          "query": "What inference-time decoding settings did the authors use, and what was the reason for applying a length penalty?",
+          "k": 8,
+          "strategy": "hybrid",
+          "modality": "text",
+          "multi_query": false,
+          "num_sub_queries": 0,
+          "retry_count": 0,
+          "docs_retrieved": 6
+        }
+      },
+      {
+        "stage": "validator",
+        "status": "started",
+        "details": {
+          "docs_in": 6,
+          "requirements_in": 2
+        }
+      },
+      {
+        "stage": "context_refiner",
+        "status": "completed",
+        "details": {
+          "docs_in": 6,
+          "ablation_skip": true,
+          "context_chars": 9979
+        }
+      },
+      {
+        "stage": "generator",
+        "status": "completed",
+        "details": {
+          "query": "What inference-time decoding settings did the authors use, and why did they apply a length penalty?",
+          "context_chars": 9979,
+          "is_repair": false,
+          "is_answerable": true,
+          "confidence": 1.0,
+          "key_sources": [
+            3
+          ],
+          "answer_chars": 250,
+          "attributed_sentences": 2
+        }
+      },
+      {
+        "stage": "claim_extractor",
+        "status": "completed",
+        "details": {
+          "answer_chars": 244,
+          "num_claims": 4
+        }
+      },
+      {
+        "stage": "claim_verifier",
+        "status": "completed",
+        "details": {
+          "claims_count": 4,
+          "docs_count": 6,
+          "total_claims": 4,
+          "supported_claims": 3
+        }
+      },
+      {
+        "stage": "contradiction_detector",
+        "status": "completed",
+        "details": {
+          "docs_count": 6,
+          "num_contradictions": 0,
+          "contradictions": []
+        }
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "id": "R1",
+        "requirement": "Identify the inference-time decoding settings used by the authors.",
+        "requirement_type": "fact",
+        "priority": "critical",
+        "keywords": [
+          "inference-time decoding settings",
+          "authors"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "requirement": "Explain the reason for applying a length penalty in the context of the authors' work.",
+        "requirement_type": "analytical",
+        "priority": "critical",
+        "keywords": [
+          "length penalty",
+          "reason",
+          "authors"
+        ],
+        "expected_modality": "text",
+        "status": "MISSING",
+        "support_score": 0.0,
+        "supporting_evidence_ids": []
+      }
+    ],
+    "evidence_coverage": null,
+    "missing_requirements": [],
+    "retry_reason": null,
+    "critic_feedback": null,
+    "abstained": null,
+    "evidence_confidence": null,
+    "retrieval_attempts": 1,
+    "repair_attempts": 0,
+    "total_control_steps": 0,
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The authors set the maximum output length during inference to the input length plus 50.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C2",
+        "text": "The authors terminated early when possible during inference.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R1"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C3",
+        "text": "The authors applied a length penalty with a value of \u03b1 = 0.6 during beam search.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      },
+      {
+        "id": "C4",
+        "text": "The length penalty was applied to improve the translation quality.",
+        "claim_type": "factual",
+        "requirement_ids": [
+          "R2"
+        ],
+        "citation_ids": []
+      }
+    ],
+    "claim_verifications": [
+      {
+        "claim_id": "C1",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence explicitly states that the maximum output length during inference is set to input length plus 50."
+      },
+      {
+        "claim_id": "C2",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence confirms that the authors terminated early when possible during inference."
+      },
+      {
+        "claim_id": "C3",
+        "status": "SUPPORTED",
+        "support_score": 1.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "The evidence explicitly mentions that a length penalty with a value of \u03b1 = 0.6 was used during beam search."
+      },
+      {
+        "claim_id": "C4",
+        "status": "UNSUPPORTED",
+        "support_score": 0.0,
+        "contradiction_score": 0.0,
+        "evidence_ids": [],
+        "reason": "The evidence does not provide information regarding the purpose of applying the length penalty."
+      }
+    ],
+    "contradictions": [],
+    "evidence_trace": null,
+    "retrieval_plan": {
+      "k": 8,
+      "fetch_k": 24,
+      "lambda_mult": 0.4,
+      "modality_filter": "text",
+      "use_multi_query": false,
+      "retrieval_depth": "standard",
+      "strategy": "hybrid",
+      "lexical_weight": 0.5,
+      "dense_weight": 0.5
+    },
+    "total_coverage": null,
+    "refined_context": "[SOURCE 1 | file=attention_is_all_you_need.pdf | page=6 | section=Hardware and Schedule | chunk=07933990adb0 | score=1.000 | modality=text]\nsentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared source-\ntarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT\n2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece\nvocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training\nbatch contained a set of sentence pairs containing approximately 25000 source tokens and 25000\ntarget tokens.\n5.2\nHardware and Schedule\nWe trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the base models for a total of 100,000 steps or 12 hours. For our big models,(described on the\nbottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps\n(3.5 days).\n5.3\nOptimizer\nWe used the Adam optimizer [20] with \u03b21 = 0.9, \u03b22 = 0.98 and \u03f5 = 10\u22129. We varied the learning\nrate over the course of training, according to the formula:\nlrate = d\u22120.5\nmodel \u00b7 min(step_num\u22120.5, step_num \u00b7 warmup_steps\u22121.5)\n(3)\nThis corresponds to increasing the learning rate linearly for the first warmup_steps training steps,\nand decreasing it thereafter proportionally to the inverse square root of the step number. We used\nwarmup_steps = 4000.\n5.4\nRegularization\nWe employ three types of regularization during training:\n7\n\n---\n\n[SOURCE 2 | file=attention_is_all_you_need.pdf | page=5 | section=Why Self-Attention | chunk=6cc84f45eeba | score=1.000 | modality=text]\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal version\nbecause it may allow the model to extrapolate to sequence lengths longer than the ones encountered\nduring training.\n4\nWhy Self-Attention\nIn this section we compare various aspects of self-attention layers to the recurrent and convolu-\ntional layers commonly used for mapping one variable-length sequence of symbol representations\n(x1, ..., xn) to another sequence of equal length (z1, ..., zn), with xi, zi \u2208Rd, such as a hidden\nlayer in a typical sequence transduction encoder or decoder. Motivating our use of self-attention we\nconsider three desiderata.\nOne is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is the path length between long-range dependencies in the network. Learning long-range\ndependencies is a key challenge in many sequence transduction tasks. One key factor affecting the\nability to learn such dependencies is the length of the paths forward and backward signals have to\ntraverse in the network. The shorter these paths between any combination of positions in the input\nand output sequences, the easier it is to learn long-range dependencies [12]. Hence we also compare\nthe maximum path length between any two input and output positions in networks composed of the\ndifferent layer types.\nAs noted in Table 1, a self-attention layer connects all positions with a constant number of sequentially\nexecuted operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6\n\n---\n\n[SOURCE 3 | file=attention_is_all_you_need.pdf | page=7 | section=Model Variations | chunk=21a7e810320c | score=1.000 | modality=text]\noutperforming all of the previously published single models, at less than 1/4 the training cost of the\nprevious state-of-the-art model. The Transformer (big) model trained for English-to-French used\ndropout rate Pdrop = 0.1, instead of 0.3.\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which\nwere written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We\nused beam search with a beam size of 4 and length penalty \u03b1 = 0.6 [38]. These hyperparameters\nwere chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].\nTable 2 summarizes our results and compares our translation quality and training costs to other model\narchitectures from the literature. We estimate the number of floating point operations used to train a\nmodel by multiplying the training time, the number of GPUs used, and an estimate of the sustained\nsingle-precision floating-point capacity of each GPU 5.\n6.2\nModel Variations\nTo evaluate the importance of different components of the Transformer, we varied our base model\nin different ways, measuring the change in performance on English-to-German translation on the\n5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively.\n8\n\n---\n\n[SOURCE 4 | file=attention_is_all_you_need.pdf | page=0 | section=Provided proper attribution is provided, Google hereby grants permission to | chunk=37c62e169acf | score=1.000 | modality=text]\nProvided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani\u2217\nGoogle Brain\navaswani@google.com\nNoam Shazeer\u2217\nGoogle Brain\nnoam@google.com\nNiki Parmar\u2217\nGoogle Research\nnikip@google.com\nJakob Uszkoreit\u2217\nGoogle Research\nusz@google.com\nLlion Jones\u2217\nGoogle Research\nllion@google.com\nAidan N. Gomez\u2217\u2020\nUniversity of Toronto\naidan@cs.toronto.edu\n\u0141ukasz Kaiser\u2217\nGoogle Brain\nlukaszkaiser@google.com\nIllia Polosukhin\u2217\u2021\nillia.polosukhin@gmail.com\nAbstract\nThe dominant sequence transduction models are based on complex recurrent or\nconvolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine translation tasks show these models to\nbe superior in quality while being more parallelizable and requiring significantly\nless time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-\nto-German translation task, improving over the existing best results, including\nensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task,\nour model establishes a new single-model state-of-the-art BLEU score of 41.8 after\ntraining for 3.5 days on eight GPUs, a small fraction of the training costs of the\nbest models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\n\n---\n\n[SOURCE 5 | file=attention_is_all_you_need.pdf | page=0 | section=Unknown | chunk=03f53dd829db | score=1.000 | modality=text]\nlarge and limited training data.\n\u2217Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started\nthe effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and\nhas been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head\nattention and the parameter-free position representation and became the other person involved in nearly every\ndetail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and\ntensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and\nefficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and\nimplementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating\nour research.\n\u2020Work performed while at Google Brain.\n\u2021Work performed while at Google Research.\n31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.\narXiv:1706.03762v7  [cs.CL]  2 Aug 2023\n\n---\n\n[SOURCE 6 | file=attention_is_all_you_need.pdf | page=11 | section=Unknown | chunk=aea7205cf4f6 | score=1.000 | modality=text]\nnetworks. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors,\nAdvances in Neural Information Processing Systems 28, pages 2440\u20132448. Curran Associates,\nInc., 2015.\n[35] Ilya Sutskever, Oriol Vinyals, and Quoc VV Le. Sequence to sequence learning with neural\nnetworks. In Advances in Neural Information Processing Systems, pages 3104\u20133112, 2014.\n[36] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jonathon Shlens, and Zbigniew Wojna.\nRethinking the inception architecture for computer vision. CoRR, abs/1512.00567, 2015.\n[37] Vinyals & Kaiser, Koo, Petrov, Sutskever, and Hinton. Grammar as a foreign language. In\nAdvances in Neural Information Processing Systems, 2015.\n[38] Yonghui Wu, Mike Schuster, Zhifeng Chen, Quoc V Le, Mohammad Norouzi, Wolfgang\nMacherey, Maxim Krikun, Yuan Cao, Qin Gao, Klaus Macherey, et al. Google\u2019s neural machine\ntranslation system: Bridging the gap between human and machine translation. arXiv preprint\narXiv:1609.08144, 2016.\n[39] Jie Zhou, Ying Cao, Xuguang Wang, Peng Li, and Wei Xu. Deep recurrent models with\nfast-forward connections for neural machine translation. CoRR, abs/1606.04199, 2016.\n[40] Muhua Zhu, Yue Zhang, Wenliang Chen, Min Zhang, and Jingbo Zhu. Fast and accurate\nshift-reduce constituent parsing. In Proceedings of the 51st Annual Meeting of the ACL (Volume\n1: Long Papers), pages 434\u2013443. ACL, August 2013.\n12"
+  }
+]

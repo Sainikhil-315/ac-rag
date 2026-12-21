@@ -1,0 +1,5 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+12,smoke_test,Why is evidence validation important in AC-RAG?,analytical,0.4,1,12,12,True,46.784,,0.005839,18,0.7537,0.8141,0.8,0.25,0.1579,0.5551,5,5,5,5,5,5.0
+18,smoke_test,What happens when content-related issues are detected in self-reflection?,analytical,0.4,1,12,12,True,37.821,,0.004291,19,0.7648,0.6946,0.8,0.25,0.254,0.5527,5,5,5,5,4,4.8
+41,smoke_test,How does AC-RAG's architecture compare to the original RAG (2020) system across the eight evaluated dimensions?,comparative,0.6,1,12,12,False,68.023,Max retries exhausted without a passing answer.,0.008218,24,0.6932,0.8233,0.6,0.0833,0.3725,0.5145,3,4,5,5,4,4.2
+46,smoke_test,How does ReAct (2023) compare to AC-RAG in terms of adaptive retrieval support?,comparative,0.4,0,8,8,True,18.37,,0.002152,7,0.5246,0.843,1.0,0.25,0.35,0.5935,5,5,5,5,5,5.0

@@ -1,0 +1,2 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+1,baseline_rag,What is the main architecture proposed in the paper?,factual,0.3,0,4,4,True,19.022,,0.001893,7,0.6146,0.6037,0.8,0.25,0.913,0.6363,5,5,5,5,5,5.0

@@ -1,0 +1,21 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+121,baseline_rag,What type of visualizations are used to illustrate the attention mechanism?,factual,0.4,0,4,4,,8.307,,0.001036,3,0.1396,0.1137,0.2,0.0,0.1212,0.1149
+122,baseline_rag,What does the term 'anaphora resolution' refer to in the context of the attention heads?,factual,0.4,0,4,4,,5.983,,0.001076,3,0.149,0.0806,0.2,0.0,0.1026,0.1064
+123,baseline_rag,How are the attentions for head 5 and head 6 depicted in Figure 4?,factual,0.4,0,5,5,,15.401,,0.002117,5,0.5717,0.6783,0.6,0.2,0.5135,0.5127
+124,baseline_rag,What does the excerpt suggest about the effectiveness of the attention heads for the word 'its'?,analytical,0.4,0,5,5,,11.832,,0.00192,5,0.454,0.7372,0.8,0.2,0.2619,0.4906
+125,baseline_rag,What is the significance of the phrase 'making...moredifficult' in the context of attention heads?,analytical,0.4,0,6,6,,12.334,,0.002326,5,0.5493,0.6993,1.0,0.1667,0.1368,0.5104
+126,baseline_rag,What layer of the encoder is being discussed in the provided excerpt?,factual,0.3,0,2,2,,4.503,,0.000768,3,0.1628,0.1935,0.2,0.0,0.1,0.1313
+127,baseline_rag,What does the term 'attention heads' refer to?,factual,0.3,0,2,2,,4.163,,0.000698,3,0.1111,0.0584,0.2,0.0,0.0625,0.0864
+128,baseline_rag,What visual representation is used to show the attention mechanism in the excerpt?,factual,0.3,0,4,4,,11.186,,0.001561,5,0.7609,0.7168,1.0,0.5,0.1684,0.6292
+129,baseline_rag,What is the main function of the attention mechanism as described in the excerpt?,factual,0.3,0,2,2,,12.564,,0.001311,5,0.5781,0.6698,1.0,0.5,0.2857,0.6067
+130,baseline_rag,What does the excerpt imply about the complexity of the attention mechanism?,analytical,0.4,0,5,5,,12.082,,0.001976,5,0.6482,0.6525,1.0,0.4,0.1964,0.5794
+131,baseline_rag,What is the role of colors in the attention visualizations?,factual,0.3,0,2,2,,4.307,,0.000586,3,0.1304,0.0756,0.2,0.0,0.0714,0.0955
+132,baseline_rag,What does the excerpt reveal about the attention mechanism's ability to handle dependencies?,analytical,0.4,0,5,5,,10.75,,0.001968,5,0.7054,0.707,1.0,0.2,0.3125,0.585
+133,baseline_rag,What is the significance of the word 'making' in the attention visualization?,analytical,0.4,0,5,5,,5.644,,0.00129,3,0.1467,0.0736,0.2,0.0,0.0588,0.0958
+134,baseline_rag,What is the focus of the examples provided in Figure 5?,factual,0.3,0,4,4,,8.1,,0.001332,5,0.576,0.5145,0.8,0.25,0.5294,0.534
+135,baseline_rag,How many layers are mentioned in the context of the encoder self-attention?,factual,0.3,0,4,4,,6.972,,0.001359,5,0.5145,0.5569,0.4,0.25,0.24,0.3923
+136,baseline_rag,What is the specific layer number from which the attention heads are taken in the examples?,factual,0.3,0,3,3,,4.232,,0.000769,3,0.1469,0.1508,0.2,0.0,0.0909,0.1177
+137,baseline_rag,What do the attention heads in layer 5 of the encoder self-attention seem to learn?,analytical,0.4,0,5,5,,10.636,,0.001985,5,0.5862,0.7578,0.8,0.2,0.4889,0.5666
+138,baseline_rag,What type of behavior do many of the attention heads exhibit?,factual,0.4,0,4,4,,10.029,,0.00156,5,0.4317,0.6388,0.6,0.25,0.8485,0.5538
+139,baseline_rag,How many different heads are mentioned in the examples from the encoder self-attention?,factual,0.3,0,4,4,,5.789,,0.000801,3,0.1424,0.1338,0.2,0.0,0.08,0.1112
+140,baseline_rag,What is the relationship between the attention heads and the tasks they perform?,analytical,0.4,0,6,6,,10.367,,0.002136,5,0.5058,0.6445,0.6,0.1667,0.3721,0.4578

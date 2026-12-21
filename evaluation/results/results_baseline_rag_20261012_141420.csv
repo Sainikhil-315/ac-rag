@@ -1,0 +1,21 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite
+101,baseline_rag,In which conference was the paper 'Effective approaches to attention-based neural machine translation' presented?,factual,0.3,0,4,4,,13.538,,0.001709,5,0.5894,0.8088,1.0,0.25,0.3429,0.5982
+102,baseline_rag,What is the publication year of the paper 'Gradient flow in recurrent nets: the difficulty of learning long-term depende,factual,0.1,0,4,4,,8.939,,0.00158,5,0.3768,0.8984,1.0,0.25,0.3077,0.5666
+103,baseline_rag,What is the main contribution of the paper 'Deep residual learning for image recognition'?,factual,0.3,0,3,3,,6.134,,0.000999,3,0.1628,0.053,0.2,0.0,0.0769,0.0985
+104,baseline_rag,What is the dropout rate mentioned in the paper by Nitish Srivastava et al.?,factual,0.3,0,4,4,,10.686,,0.001705,5,0.2712,0.8505,0.4,0.5,0.3846,0.4813
+105,baseline_rag,How many pages does the paper 'Building a large annotated corpus of English: The Penn Treebank' span?,factual,0.3,0,4,4,,4.703,,0.001053,3,0.1628,0.166,0.2,0.0,0.1111,0.128
+106,baseline_rag,What is the title of the paper that discusses 'Neural GPUs learn algorithms'?,factual,0.3,0,4,4,,11.407,,0.001515,5,0.5081,0.8663,1.0,0.25,0.35,0.5949
+107,baseline_rag,Which paper discusses the concept of 'self-training PCFG grammars with latent annotations across languages'?,factual,0.3,0,3,3,,11.709,,0.001401,5,0.434,0.7982,0.8,0.3333,0.4082,0.5547
+108,baseline_rag,What is the focus of the paper 'A deep reinforced model for abstractive summarization'?,factual,0.3,0,4,4,,4.651,,0.001009,3,0.163,0.0963,0.2,0.0,0.0769,0.1072
+109,baseline_rag,Compare the publication years of 'Long short-term memory' and 'Gradient flow in recurrent nets'.,comparative,0.4,0,6,6,,9.182,,0.002116,5,0.4516,0.8725,1.0,0.3333,0.7895,0.6894
+110,baseline_rag,What is the main topic of the paper 'Exploring the limits of language modeling'?,factual,0.3,0,4,4,,5.024,,0.001064,3,0.1585,0.1221,0.2,0.0,0.0741,0.1109
+111,baseline_rag,What is the significance of the paper 'Using the output embedding to improve language models'?,analytical,0.4,0,7,7,,5.658,,0.001188,3,0.1585,0.088,0.2,0.0,0.1481,0.1189
+112,baseline_rag,What does the paper 'Neural machine translation in linear time' focus on?,summarization,0.3,0,4,4,,4.565,,0.000955,3,0.1628,0.0649,0.2,0.0,0.0,0.0855
+113,baseline_rag,What is the main contribution of the paper 'A structured self-attentive sentence embedding'?,factual,0.3,0,4,4,,4.374,,0.00098,3,0.163,0.0863,0.2,0.0,0.0741,0.1047
+114,baseline_rag,What is the primary method discussed in the paper by Oleksii Kuchaiev and Boris Ginsburg?,factual,0.3,0,4,4,,8.83,,0.001585,5,0.4769,0.6664,0.6,0.25,0.6452,0.5277
+115,baseline_rag,What is the focus of the attention mechanism in layer 5 of the encoder?,factual,0.3,0,2,2,,5.812,,0.000772,3,0.139,0.1288,0.2,0.0,0.1081,0.1152
+116,baseline_rag,How many attention heads are mentioned in the excerpt?,factual,0.3,0,4,4,,5.002,,0.001039,3,0.3701,0.6161,0.6,0.25,0.2078,0.4088
+117,baseline_rag,What does the different color in the attention visualizations represent?,factual,0.3,0,2,2,,4.541,,0.000705,3,0.1311,0.0944,0.2,0.0,0.0909,0.1033
+118,baseline_rag,What is the purpose of the attention heads shown in Figure 4?,factual,0.4,0,6,6,,8.01,,0.001677,5,0.616,0.6471,0.6,0.1667,0.6,0.526
+119,baseline_rag,What is indicated by the sharp attentions for the word 'its'?,analytical,0.4,0,5,5,,6.862,,0.001242,3,0.1642,0.0764,0.2,0.0,0.1212,0.1124
+120,baseline_rag,What is the relationship between the verb 'making' and the phrase 'making...moredifficult'?,analytical,0.4,0,5,5,,5.285,,0.001172,3,0.1396,0.0672,0.2,0.0,0.0714,0.0956

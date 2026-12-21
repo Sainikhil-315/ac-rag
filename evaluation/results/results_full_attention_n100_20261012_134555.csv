@@ -1,0 +1,104 @@
+id,config,query,intent,complexity,retry_count,docs_retrieved,docs_validated,critic_passed,latency_s,error,cost_usd,llm_calls,metric_faithfulness,metric_answer_relevance,metric_completeness,metric_context_utilisation,metric_rouge_l,metric_composite,critic_faithfulness,critic_completeness,critic_table_accuracy,critic_figure_accuracy,critic_conciseness,critic_overall
+1,full,What is the main architecture proposed in the paper?,factual,0.3,0,4,4,True,14.049,,0.001892,7,0.6146,0.6037,0.8,0.25,0.913,0.6363,5,5,5,5,5,5.0
+2,full,What BLEU score did the model achieve on the WMT 2014 English-to-German translation task?,factual,0.3,0,4,4,True,13.774,,0.002086,7,0.6006,0.863,1.0,0.25,1.0,0.7427,5,5,5,5,5,5.0
+3,full,How does the Transformer model improve computational efficiency compared to recurrent models?,comparative,0.6,0,6,6,True,21.87,,0.002596,7,0.6197,0.8028,1.0,0.3333,0.3862,0.6284,5,5,5,5,4,4.8
+4,full,What is self-attention?,factual,0.3,0,2,2,True,14.814,,0.001622,7,0.6498,0.7955,0.8,0.5,0.2018,0.5894,5,5,5,5,4,4.8
+5,full,What is the advantage of using attention mechanisms in sequence modeling?,analytical,0.4,0,7,7,True,15.982,,0.002234,7,0.5682,0.8324,1.0,0.2857,0.3585,0.609,5,5,5,5,4,4.8
+6,full,What is the training duration for the Transformer model to achieve state-of-the-art results?,factual,0.3,0,4,4,True,11.525,,0.00171,7,0.6367,0.7971,0.8,0.25,0.56,0.6088,5,5,5,5,5,5.0
+7,full,What is the significance of the number 41.8 in the context of the paper?,factual,0.3,0,4,4,True,14.046,,0.002247,7,0.7147,0.364,1.0,0.5,0.6,0.6357,5,5,5,5,5,5.0
+8,full,How does the Transformer model compare to traditional recurrent models in terms of training time?,comparative,0.4,0,8,8,True,16.752,,0.00228,7,0.735,0.6747,0.8,0.25,0.2683,0.5456,5,5,5,5,4,4.8
+9,full,What are the two machine translation tasks mentioned in the paper?,factual,0.3,0,4,4,True,12.338,,0.002036,7,0.4256,0.8003,1.0,0.25,0.8261,0.6604,5,5,5,5,5,5.0
+10,full,What is the role of Multi-Head Attention in the Transformer model?,factual,0.3,0,2,2,True,14.466,,0.001711,7,0.5566,0.8005,0.6,0.5,0.5075,0.5929,5,4,5,5,5,4.8
+11,full,What is the main limitation of recurrent models mentioned in the excerpt?,factual,0.3,0,4,4,True,12.753,,0.00229,7,0.4279,0.8136,1.0,0.25,0.7458,0.6475,5,5,5,5,5,5.0
+12,full,What is the contribution of Jakob Uszkoreit to the Transformer model?,factual,0.3,0,3,3,True,12.496,,0.001444,7,0.6537,0.7442,0.6,0.6667,0.8,0.6929,5,5,5,5,5,5.0
+13,full,What is the training cost comparison between the Transformer and the best models from the literature?,comparative,0.6,0,8,8,True,19.684,,0.002758,7,0.7397,0.6791,1.0,0.25,0.2254,0.5788,5,5,5,5,4,4.8
+14,full,What is the purpose of the attention mechanism in the context of the Transformer?,factual,0.3,0,3,3,True,13.74,,0.001663,7,0.6212,0.8455,0.8,0.6667,0.3636,0.6594,5,5,5,5,5,5.0
+15,full,What are the benefits of using the Transformer model for tasks beyond machine translation?,analytical,0.4,0,6,6,True,19.262,,0.002601,7,0.6402,0.6965,0.8,0.5,0.1613,0.5596,5,5,5,5,4,4.8
+16,full,What is the relationship between the number of operations in the Transformer and the distance between positions?,analytical,0.6,0,6,6,True,18.661,,0.002171,7,0.5522,0.644,1.0,0.3333,0.4815,0.6022,5,5,5,5,5,5.0
+17,full,What is the significance of the term 'state-of-the-art' in the context of the paper?,analytical,0.4,0,5,5,True,16.941,,0.002679,7,0.5956,0.6413,1.0,0.4,0.3252,0.5924,5,5,5,5,5,5.0
+18,full,What is the main focus of the experiments conducted in the paper?,factual,0.3,0,4,4,True,19.086,,0.002188,7,0.718,0.4825,1.0,0.5,0.3301,0.6061,5,5,5,5,4,4.8
+19,full,What is the main advantage of the Transformer over models like ByteNet and ConvS2S?,comparative,0.4,0,6,6,True,20.574,,0.002823,7,0.5741,0.8411,1.0,0.1667,0.3093,0.5782,5,5,5,5,5,5.0
+20,full,What is the number of identical layers in the encoder of the Transformer model?,factual,0.0,0,6,6,True,7.402,,0.001426,4,0.1424,0.1083,0.2,0.0,0.0833,0.1068,,,,,,
+21,full,What are the two sub-layers in each encoder layer?,factual,0.3,0,4,4,True,15.095,,0.002215,7,0.5296,0.7351,1.0,0.25,0.5,0.6029,5,5,5,5,5,5.0
+22,full,What dimension do all sub-layers and embedding layers produce outputs of?,factual,0.3,0,4,4,True,8.294,,0.00112,4,0.1279,0.1069,0.2,0.0,0.0,0.087,,,,,,
+23,full,How many identical layers does the decoder have?,factual,0.3,0,4,4,True,6.959,,0.000944,4,0.1424,0.1257,0.2,0.0,0.08,0.1096,,,,,,
+24,full,What additional sub-layer does the decoder include compared to the encoder?,comparative,0.4,0,7,7,True,15.102,,0.002193,7,0.5365,0.7095,1.0,0.2857,0.4483,0.596,5,5,5,5,5,5.0
+25,full,What is the purpose of the masking in the decoder's self-attention sub-layer?,factual,0.4,0,5,5,True,9.62,,0.001273,4,0.163,0.1313,0.2,0.0,0.1053,0.1199,,,,,,
+26,full,What is the output of the attention function computed as?,factual,0.3,0,2,2,True,7.073,,0.000661,4,0.1423,0.136,0.2,0.0,0.093,0.1143,,,,,,
+27,full,What is the name of the attention mechanism described in the text?,factual,0.3,0,4,4,True,11.027,,0.002042,7,0.4687,0.7695,1.0,0.25,0.4615,0.5899,5,5,5,5,5,5.0
+28,full,What is the formula for computing the attention function?,factual,0.3,0,4,4,True,8.491,,0.00095,4,0.139,0.1211,0.2,0.0,0.08,0.108,,,,,,
+29,full,What dimensions do the queries and keys have in Scaled Dot-Product Attention?,factual,0.3,1,6,6,True,22.935,,0.003562,14,0.6784,0.7466,0.8,0.1667,0.48,0.5743,5,4,5,5,5,4.8
+30,full,What is the scaling factor used in the dot-product attention?,factual,0.3,0,4,4,True,52.436,,0.002776,15,0.6033,0.8001,0.8,0.25,0.6364,0.618,5,5,5,5,5,5.0
+31,full,How does additive attention differ from dot-product attention?,comparative,0.4,0,5,5,True,10.892,,0.000993,4,0.1491,0.1012,0.2,0.0,0.05,0.1001,,,,,,
+32,full,What is the main advantage of dot-product attention over additive attention?,comparative,0.4,0,6,6,True,11.248,,0.001143,4,0.1491,0.0717,0.2,0.0,0.0,0.0842,,,,,,
+33,full,What happens to the dot products for large values of d_k?,analytical,0.4,0,7,7,True,16.36,,0.002393,7,0.5289,0.6516,0.8,0.1429,0.4,0.5047,5,5,5,5,5,5.0
+34,full,What is the benefit of using Multi-Head Attention?,factual,0.4,0,5,5,True,31.463,,0.003842,12,0.7071,0.8421,1.0,0.4,0.4262,0.6751,5,5,5,5,4,4.8
+35,full,"What dimensions are the projected versions of queries, keys, and values in Multi-Head Attention?",factual,0.3,0,4,4,True,13.952,,0.001832,7,0.7658,0.8092,0.8,0.25,0.55,0.635,5,5,5,5,5,5.0
+36,full,What is the output of the Multi-Head Attention mechanism?,factual,0.3,0,2,2,True,8.502,,0.000645,4,0.1274,0.1106,0.2,0.0,0.0571,0.099,,,,,,
+37,full,What is the relationship between the mean and variance of the dot product of q and k?,analytical,0.6,0,5,5,True,15.902,,0.002026,7,0.4245,0.7972,0.8,0.2,0.3488,0.5141,5,5,5,5,5,5.0
+38,full,What is the purpose of the residual connections in the encoder and decoder?,analytical,0.4,1,8,8,True,23.866,,0.003468,11,0.163,0.1066,0.2,0.0,0.1463,0.1232,2,3,5,5,4,3.8
+39,full,What is the purpose of multi-head attention in the Transformer model?,factual,0.3,0,3,3,True,14.641,,0.001595,7,0.6269,0.8343,1.0,0.6667,0.233,0.6722,5,5,5,5,4,4.8
+40,full,"How many parallel attention layers, or heads, are employed in the model?",factual,0.3,1,6,6,False,81.375,Max retries exhausted without a passing answer.,0.012324,44,0.5378,0.8083,1.0,0.1667,0.8235,0.6673,5,5,5,5,5,5.0
+41,full,What is the dimensionality of the input and output in the feed-forward networks?,factual,0.3,0,4,4,False,105.664,Max retries exhausted without a passing answer.,0.010872,47,0.4356,0.675,0.6,0.25,0.5652,0.5052,3,3,5,5,4,4.0
+42,full,What is the inner-layer dimensionality in the feed-forward networks?,factual,0.3,0,4,4,True,6.911,,0.001116,4,0.1387,0.0933,0.2,0.0,0.08,0.1024,,,,,,
+43,full,What type of activation function is used in the feed-forward networks?,factual,0.3,0,4,4,True,7.58,,0.000982,4,0.1423,0.0788,0.2,0.0,0.0769,0.0996,,,,,,
+44,full,What is the complexity per layer for self-attention?,factual,0.4,0,4,4,True,14.708,,0.00172,7,0.591,0.8329,0.8,0.25,1.0,0.6948,5,5,5,5,5,5.0
+45,full,What is the maximum path length for self-attention layers?,factual,0.3,0,4,4,True,11.626,,0.001677,7,0.6038,0.8361,0.4,0.25,1.0,0.618,5,5,5,5,5,5.0
+46,full,How does the encoder-decoder attention mechanism function?,analytical,0.4,0,4,4,True,9.415,,0.000917,4,0.1628,0.1142,0.2,0.0,0.0755,0.1105,,,,,,
+47,full,What is the purpose of positional encodings in the Transformer model?,factual,0.3,0,4,4,True,16.843,,0.002435,7,0.5263,0.8556,1.0,0.25,0.3894,0.6043,5,5,5,5,4,4.8
+48,full,What mathematical functions are used for positional encodings in this work?,factual,0.3,0,4,4,True,15.539,,0.002287,7,0.4223,0.6675,1.0,0.25,0.5526,0.5785,5,5,5,5,5,5.0
+49,full,"What is the dimensionality of the projections WQ, WK, and WV in multi-head attention?",factual,0.3,0,4,4,True,15.957,,0.001765,7,0.7686,0.8148,0.8,0.25,0.2727,0.5812,5,5,5,5,5,5.0
+50,full,What is the relationship between the number of heads and the dimensionality of each head in multi-head attention?,analytical,0.4,0,5,5,True,21.689,,0.002253,7,0.6301,0.7955,1.0,0.2,0.2718,0.5795,5,5,5,5,5,5.0
+51,full,What is the complexity per layer for recurrent layers?,factual,0.4,0,6,6,True,14.836,,0.002086,7,0.4299,0.8125,0.4,0.1667,1.0,0.5618,5,5,5,5,5,5.0
+52,full,What is the minimum number of sequential operations for self-attention?,factual,0.3,0,4,4,True,13.065,,0.001846,7,0.6094,0.8354,0.4,0.25,1.0,0.619,5,5,5,5,5,5.0
+53,full,How are the weights used in the embedding layers of the model?,analytical,0.4,0,5,5,True,10.043,,0.001035,4,0.149,0.1202,0.2,0.0,0.05,0.1038,,,,,,
+54,full,What is the maximum path length for convolutional layers?,factual,0.3,0,4,4,True,12.56,,0.001742,7,0.3664,0.7909,0.4,0.25,0.625,0.4865,5,5,5,5,5,5.0
+55,full,What is the significance of the sinusoidal positional encoding function?,factual,0.4,0,3,3,True,13.757,,0.001937,7,0.4879,0.8277,0.8,0.3333,0.5421,0.5982,5,5,5,5,5,5.0
+56,full,What is the complexity per layer for convolutional layers?,factual,0.4,0,6,6,True,15.488,,0.002391,7,0.43,0.734,0.6,0.1667,0.5854,0.5032,5,5,5,5,5,5.0
+57,full,What is the effect of masking in the decoder's self-attention layers?,analytical,0.4,0,5,5,True,8.982,,0.000981,4,0.1628,0.1066,0.2,0.0,0.125,0.1189,,,,,,
+58,full,What is the size of the shared source-target vocabulary used for the English-German dataset?,factual,0.3,1,6,6,True,23.101,,0.003818,14,0.4321,0.9169,1.0,0.3333,0.8824,0.7129,5,5,5,5,5,5.0
+59,full,How many sentence pairs were used in the WMT 2014 English-German dataset?,factual,0.3,2,8,8,False,34.436,Max retries exhausted without a passing answer.,0.006252,21,0.4895,0.8113,1.0,0.25,1.0,0.7102,5,5,5,5,5,5.0
+60,full,What is the dropout rate used for the basemodel?,factual,0.3,0,4,4,True,10.037,,0.001696,7,0.383,0.8023,1.0,0.5,0.7826,0.6936,5,5,5,5,5,5.0
+61,full,What is the maximum output length set during inference?,factual,0.3,0,4,4,True,11.283,,0.00153,7,0.3371,0.8105,0.8,0.25,0.7742,0.5944,5,5,5,5,5,5.0
+62,full,How long did it take to train the big models?,factual,0.3,0,4,4,True,10.221,,0.00167,7,0.4253,0.7756,0.6,0.25,0.8571,0.5816,5,5,5,5,5,5.0
+63,full,What is the BLEU score achieved by the big transformer model on the English-to-German task?,factual,0.3,0,4,4,False,82.671,Max retries exhausted without a passing answer.,0.012283,47,0.7334,0.8582,0.8,0.25,0.9714,0.7226,5,5,5,5,5,5.0
+64,full,What is the learning rate formula used during training?,factual,0.3,0,4,4,True,13.841,,0.001955,7,0.3349,0.688,0.8,0.25,0.4762,0.5098,5,5,5,5,5,5.0
+65,full,What type of optimizer was used for training the models?,factual,0.3,0,4,4,True,10.481,,0.001691,7,0.511,0.6661,1.0,0.25,0.6207,0.6096,5,5,5,5,5,5.0
+66,full,How many GPUs were used to train the models?,factual,0.3,0,4,4,True,10.856,,0.001926,7,0.5204,0.6905,1.0,0.25,0.75,0.6422,5,5,5,5,5,5.0
+67,full,What is the training cost in FLOPs for the Transformer (big) model on the English-to-French task?,factual,0.4,0,6,6,True,13.93,,0.002474,7,0.6735,0.9175,0.6,0.1667,0.9767,0.6669,5,5,5,5,5,5.0
+68,full,Compare the BLEU scores of the Transformer (basemodel) and the Transformer (big) model on the English-to-French task.,comparative,0.4,0,8,8,False,104.574,Max retries exhausted without a passing answer.,0.01501,47,0.7546,0.8049,0.8,0.125,0.678,0.6325,5,5,5,5,5,5.0
+69,full,What is the effect of label smoothing on model performance?,analytical,0.4,0,6,6,True,15.169,,0.00211,7,0.4232,0.564,0.6,0.1667,0.4082,0.4324,5,5,5,5,5,5.0
+70,full,What is the complexity of a separable convolution compared to a self-attention layer and a point-wise feed-forward layer,comparative,0.6,0,6,6,True,88.872,,0.009792,27,0.4683,0.8917,0.8,0.1667,0.4571,0.5568,4,4,5,5,4,4.4
+71,full,What is the purpose of restricting self-attention to a neighborhood of size r?,analytical,0.4,2,8,8,False,66.408,Max retries exhausted without a passing answer.,0.008495,21,0.5426,0.8551,0.8,0.125,0.4524,0.555,5,5,5,5,5,5.0
+72,full,What is the training step time for the basemodel?,factual,0.3,0,4,4,True,10.181,,0.001656,7,0.4777,0.7686,0.6,0.25,0.6667,0.5526,5,5,5,5,5,5.0
+73,full,What is the value of β1 used in the Adam optimizer?,factual,0.3,0,4,4,True,10.498,,0.00207,7,0.3419,0.8363,0.4,0.25,1.0,0.5656,5,5,5,5,5,5.0
+74,full,What is the significance of using beam search with a beam size of 4?,analytical,0.4,0,7,7,True,16.602,,0.002848,7,0.4316,0.8571,0.8,0.1429,0.3409,0.5145,5,5,5,5,5,5.0
+75,full,What is the total number of training steps for the basemodel?,factual,0.3,0,4,4,True,10.578,,0.001557,7,0.5085,0.7921,1.0,0.25,0.48,0.6061,5,5,5,5,5,5.0
+76,full,What is the dropout rate used for the big model?,factual,0.3,0,4,4,True,7.19,,0.001007,4,0.1379,0.1045,0.2,0.0,0.069,0.1023,,,,,,
+77,full,What is the base model's BLEU score on the English-to-German translation development set?,factual,0.3,0,4,4,True,10.716,,0.001828,7,0.5962,0.9198,1.0,0.25,0.6923,0.6917,5,5,5,5,5,5.0
+78,full,How many layers does the Transformer model have in the English constituency parsing experiments?,factual,0.3,0,4,4,True,10.151,,0.001657,7,0.6282,0.8203,1.0,0.5,0.72,0.7337,5,5,5,5,5,5.0
+79,full,What is the dropout rate used in the base model?,factual,0.3,0,4,4,True,10.311,,0.001575,7,0.3794,0.8394,1.0,0.5,0.9565,0.7351,5,5,5,5,5,5.0
+80,full,What is the number of parameters in the 'big' model?,factual,0.0,0,6,6,True,11.095,,0.002157,7,0.4361,0.8245,1.0,0.1667,0.5556,0.5966,5,5,5,5,5,5.0
+81,full,"In Table 3, what happens to model quality when reducing the attention key size?",factual,0.4,1,5,5,,7.52,Max retries exhausted without a passing answer.,0.000288,2,0.0,0.0903,0.2,0.0,0.093,0.0767,,,,,,
+82,full,What is the maximum output length set to during inference for the WSJ constituency parsing?,factual,0.3,0,4,4,False,80.131,Max retries exhausted without a passing answer.,0.009933,47,0.4961,0.9007,1.0,0.25,0.6429,0.6579,5,5,5,5,5,5.0
+83,full,What is the F1 score of the Transformer model trained only on the WSJ dataset?,factual,0.3,0,4,4,True,17.944,,0.002167,7,0.5589,0.9199,0.4,0.25,1.0,0.6258,5,5,5,5,5,5.0
+84,full,How does the performance of the Transformer compare to RNN sequence-to-sequence models?,comparative,0.6,1,12,12,True,52.678,,0.006781,20,0.7707,0.7232,0.8,0.1667,0.4878,0.5897,5,4,5,5,5,4.8
+85,full,What is the vocabulary size used for the WSJ only setting?,factual,0.3,0,4,4,True,10.428,,0.001735,7,0.4063,0.871,1.0,0.25,1.0,0.7055,5,5,5,5,5,5.0
+86,full,What is the effect of dropout on model performance according to the results?,analytical,0.4,1,12,12,True,33.85,,0.004691,17,0.7483,0.6983,0.2,0.0,0.1935,0.368,2,3,5,5,4,3.8
+87,full,What type of positional encoding is used in row (E) of Table 3?,factual,0.3,0,3,3,True,11.497,,0.001618,7,0.4493,0.8295,1.0,0.3333,0.4828,0.619,5,5,5,5,5,5.0
+88,full,What is the BLEU score of the 'big' model on the English-to-German translation development set?,factual,0.3,2,8,8,True,35.254,,0.006267,21,0.6194,0.9226,1.0,0.125,0.6429,0.662,5,5,5,5,5,5.0
+89,full,What is the learning rate schedule constant used in the base model?,factual,0.3,1,6,6,True,21.953,,0.00387,14,0.4498,0.7485,1.0,0.1667,0.52,0.577,5,5,5,5,5,5.0
+90,full,What is the F1 score of the best-performing semi-supervised model listed in Table 4?,factual,0.3,0,4,4,True,7.915,,0.000861,4,0.1422,0.1588,0.2,0.0,0.069,0.114,,,,,,
+91,full,What does the Transformer replace in traditional encoder-decoder architectures?,factual,0.3,0,4,4,True,10.836,,0.00192,7,0.6486,0.7828,1.0,0.5,0.9444,0.7752,5,5,5,5,5,5.0
+92,full,What is the effect of using too many attention heads according to the results?,analytical,0.4,1,9,9,True,38.603,,0.005931,18,0.8494,0.7125,0.8,0.2222,0.3455,0.5859,5,5,5,5,4,4.8
+93,full,What is the number of training steps for the base model?,factual,0.0,0,6,6,True,10.623,,0.002148,7,0.4841,0.8779,1.0,0.1667,0.8333,0.6724,5,5,5,5,5,5.0
+94,full,What is the F1 score of the Transformer model in the semi-supervised setting?,factual,0.3,0,4,4,True,12.229,,0.002021,7,0.5381,0.9116,0.4,0.25,1.0,0.6199,5,5,5,5,5,5.0
+95,full,What is the beam size used during inference for both WSJ only and semi-supervised settings?,factual,0.4,2,12,12,True,49.808,,0.008153,26,0.8883,0.9016,1.0,0.0833,0.7857,0.7318,5,5,5,5,5,5.0
+96,full,Who are the authors of the paper titled 'Learning phrase representations using rnn encoder-decoder for statistical machi,factual,0.3,0,4,4,True,18.067,,0.00263,7,0.6369,0.8416,1.0,1.0,0.6939,0.8345,5,5,5,5,5,5.0
+97,full,What year was the paper 'Xception: Deep learning with depthwise separable convolutions' published?,factual,0.1,0,4,4,True,10.642,,0.002053,7,0.4223,0.8904,1.0,0.25,0.6316,0.6389,5,5,5,5,5,5.0
+98,full,How many authors contributed to the paper 'Neural machine translation of rare words with subword units'?,factual,0.3,0,4,4,True,8.096,,0.001131,4,0.163,0.117,0.2,0.0,0.0,0.096,,,,,,
+99,full,"What is the main focus of the paper by Ilya Sutskever, Oriol Vinyals, and Quoc V. Le?",factual,0.3,0,4,4,True,12.103,,0.002117,7,0.561,0.8215,0.6,0.25,0.5106,0.5486,5,5,5,5,5,5.0
+100,full,What is the title of the paper authored by Diederik Kingma and Jimmy Ba?,factual,0.0,0,6,6,True,14.915,,0.002585,7,0.416,0.7933,1.0,0.1667,0.6429,0.6038,5,5,5,5,5,5.0
+101,full,In which conference was the paper 'Effective approaches to attention-based neural machine translation' presented?,factual,0.3,0,4,4,True,21.496,,0.0022,7,0.5894,0.8088,1.0,0.25,0.3429,0.5982,5,5,5,5,5,5.0
+102,full,What is the publication year of the paper 'Gradient flow in recurrent nets: the difficulty of learning long-term depende,factual,0.1,0,4,4,True,11.014,,0.001805,7,0.3768,0.8984,1.0,0.25,0.3077,0.5666,5,5,5,5,5,5.0
+103,full,What is the main contribution of the paper 'Deep residual learning for image recognition'?,factual,0.3,0,4,4,True,7.62,,0.00111,4,0.1628,0.053,0.2,0.0,0.0769,0.0985,,,,,,

@@ -1,40 +1,52 @@
-\documentclass[conference]{IEEEtran}
+% Springer LNNS format (SmartCom 2027). Class file svproc.cls must sit next to main.tex.
+% Compiler: pdfLaTeX.
+\documentclass{svproc}
 \usepackage{cite}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{url}
+\def\UrlFont{\rmfamily}
 \usepackage[hidelinks]{hyperref}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,backgrounds}
-\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
-\setlength{\floatsep}{14pt plus 3pt minus 3pt}
-\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+
+% Allow long typewriter identifiers (e.g. MAX_TOTAL_CONTROL_STEPS) to break after "_"
+\renewcommand{\_}{\textunderscore\allowbreak}
+\emergencystretch=2em
+% Smallest figure lettering: 6 pt (Springer minimum)
+\newcommand{\figsmall}{\fontsize{6}{7}\selectfont}
+
+% Let tall figures share a page with text; wider table columns
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\tabcolsep}{6pt}
 
 \begin{document}
+\mainmatter
 
 \title{AC-RAG: Evidence-Driven Adaptive Retrieval-Augmented Generation with Control-Step Budgeting}
+\titlerunning{AC-RAG}
 
-\author{
-\IEEEauthorblockN{
-S. Suryanarayana Raju\IEEEauthorrefmark{1},
-Mullapudi Sai Nikhil\IEEEauthorrefmark{1},
-Pasam Venkata Brahmendra\IEEEauthorrefmark{1},\\
-Mandadapu Lokesh\IEEEauthorrefmark{1},
-Medicharla Adi V Narasimha Sai Krishna\IEEEauthorrefmark{1},
-Obulapuram Sai\IEEEauthorrefmark{1}
-}
-\IEEEauthorblockA{
-\IEEEauthorrefmark{1}Department of Information Technology,
+% Corresponding author: Springer wants an envelope mark next to that name. Add
+% \usepackage{marvosym} above and put $^{(\textrm{\Letter})}$ after the chosen name.
+\author{S. Suryanarayana Raju \and Mullapudi Sai Nikhil \and
+Pasam Venkata Brahmendra \and Mandadapu Lokesh \and
+Medicharla Adi V Narasimha Sai Krishna \and Obulapuram Sai}
+\authorrunning{S. Suryanarayana Raju et al.}
+\tocauthor{S. Suryanarayana Raju, Mullapudi Sai Nikhil, Pasam Venkata Brahmendra,
+Mandadapu Lokesh, Medicharla Adi V Narasimha Sai Krishna, Obulapuram Sai}
+
+\institute{Department of Information Technology,
 Sagi Rama Krishnam Raju Engineering College (Autonomous),\\
 Bhimavaram -- 534202, Andhra Pradesh, India\\
-sainikhilmullapudi1604@gmail.com,
-pasamvenkatabrahmendra@gmail.com,
-lokeshmandadapu96@gmail.com,\\
-aadimedicharla44@gmail.com,
-saiobulapuram9112@gmail.com
-}
-}
+\email{sainikhilmullapudi1604@gmail.com},
+\email{pasamvenkatabrahmendra@gmail.com},\\
+\email{lokeshmandadapu96@gmail.com},
+\email{aadimedicharla44@gmail.com},\\
+\email{saiobulapuram9112@gmail.com}}
 
 \maketitle
 
@@ -48,7 +60,7 @@ before deciding to answer or abstain, all under a fixed control-step budget. We
 tested it against a naive single-pass baseline on 120 questions over a technical
 paper, across eight ablation configurations. The headline result surprised us: the
 full pipeline does not beat the baseline on aggregate composite quality (0.483 vs.
-0.492), and it is far slower (20.6s vs. 8.5s per query) and more expensive to run.
+0.492), and it is far slower (20.6\,s vs. 8.5\,s per query) and more expensive to run.
 It does win on faithfulness (0.448 vs. 0.444), and, more usefully, it fails in ways
 we can actually diagnose. Digging into the results, five questions (4\% of the set)
 account for most of the composite gap, and in every one of them the pipeline had
@@ -64,12 +76,11 @@ being asked. Our conclusion is correspondingly narrow: evidence-driven control
 genuinely helps faithfulness and failure diagnosability, it is not yet a uniform
 win over naive RAG, and the fix is probably selective activation rather than
 running the full pipeline on everything, which we lay out as future work.
-\end{abstract}
 
-\begin{IEEEkeywords}
-retrieval-augmented generation, LLM self-reflection, claim verification, adaptive
-retrieval, control-step budgeting, LangGraph, agentic RAG
-\end{IEEEkeywords}
+\keywords{Retrieval-augmented generation $\cdot$ LLM self-reflection $\cdot$
+Claim verification $\cdot$ Adaptive retrieval $\cdot$ Control-step budgeting $\cdot$
+LangGraph $\cdot$ Agentic RAG}
+\end{abstract}
 
 \section{Introduction}
 
@@ -140,7 +151,7 @@ covers the evaluation setup. Section~\ref{sec:results} reports results: the head
 comparison, the full ablation, the forensic false-abstention analysis, and the
 question-type sensitivity probes. Section~\ref{sec:discussion} discusses what these
 results mean for deploying this class of architecture. Section~\ref{sec:limitations}
-states limitations plainly, and Section~\ref{sec:conclusion} closes with directions
+states limitations plainly, and Sect.~\ref{sec:conclusion} closes with directions
 for future work.
 
 \section{Related Work}
@@ -232,7 +243,7 @@ this class of system skip.
 Let $D$ denote a document collection and $q$ a user query. The standard RAG objective
 is to produce an answer $a$ using evidence $R(q, D)$ retrieved from $D$:
 \begin{equation}
-a = \arg\max_a \; P(a \mid q, R(q, D))
+a = \arg\max_a \; P(a \mid q, R(q, D)) \;.
 \end{equation}
 Here $R(q, D)$ is computed once, by a single fixed retrieval operation, and generation
 has no way to signal back that it was not enough. A natural fix is to additionally
@@ -240,7 +251,7 @@ require the generated answer be faithful to its evidence, i.e.\
 $\mathrm{Faith}(a, R(q, D)) \geq \tau$ for some acceptance threshold $\tau$, and to let
 $R(q, D)$ be revised when that condition fails:
 \begin{equation}
-a^{*} = \arg\max_a \; P(a \mid q, R_t(q, D)) \;\; \text{s.t.}\;\; \mathrm{Faith}(a, R_t(q, D)) \geq \tau
+a^{*} = \arg\max_a \; P(a \mid q, R_t(q, D)) \;\; \text{s.t.}\;\; \mathrm{Faith}(a, R_t(q, D)) \geq \tau \;,
 \end{equation}
 where $R_t$ is the evidence set after $t$ rounds of retrieval, bounded by a control-step
 budget $T_{\max}$. AC-RAG implements this procedurally: the query analyzer decides what
@@ -248,7 +259,7 @@ $R(q, D)$ needs to contain (the evidence requirements), the validator checks whe
 $R_t(q, D)$ currently satisfies those requirements, and the control loop either
 increments $t$ (targeted retrieval) or repairs $a$ (regeneration) when it does not,
 until the condition is met, the budget $T_{\max}$ runs out, or the system abstains. One
-honest gap, flagged again in Section~\ref{sec:limitations}: in the actual
+honest gap, flagged again in Sect.~\ref{sec:limitations}: in the actual
 implementation, the acceptance gate is the critic's categorical five-dimension score,
 not a direct numerical check against $\tau$. We state the intended formal objective
 here and report that gap plainly rather than quietly papering over it.
@@ -258,31 +269,31 @@ here and report that gap plainly rather than quietly papering over it.
 
 AC-RAG is a directed graph of nodes over a shared state object, orchestrated with
 LangGraph, routing conditionally between stages based on the current state.
-Fig.~\ref{fig:retrieval-side} is the retrieval-side flow: the query becomes evidence
+Figure~\ref{fig:retrieval-side} is the retrieval-side flow: the query becomes evidence
 requirements, evidence gets retrieved, coverage is checked against those requirements,
 and targeted retrieval fires if something important is still missing.
-Fig.~\ref{fig:answer-side} is the answer-side flow: the generated response is broken
+Figure~\ref{fig:answer-side} is the answer-side flow: the generated response is broken
 into claims, those claims are checked against the retrieved evidence, and a bounded
 repair loop kicks in when a check fails, routing to targeted re-retrieval,
 regeneration, or re-planning depending on why it failed.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
-  node distance=8mm and 8mm,
+  node distance=5.5mm and 8mm,
   box/.style={rectangle, draw, rounded corners, align=center, minimum height=8mm,
-              font=\scriptsize, fill=blue!6, inner sep=3pt},
+              font=\sffamily\scriptsize, line width=0.5pt, fill=blue!6, inner sep=3pt},
   decision/.style={rectangle, draw, rounded corners, align=center, minimum height=8mm,
-                   font=\scriptsize, fill=gray!10, inner sep=3pt},
+                   font=\sffamily\scriptsize, line width=0.5pt, fill=gray!10, inner sep=3pt},
   term/.style={rectangle, draw, rounded corners, align=center, minimum height=7mm,
-               font=\scriptsize, inner sep=3pt},
+               font=\sffamily\scriptsize, line width=0.5pt, inner sep=3pt},
   arr/.style={-{Stealth[length=2mm]}, thick}
 ]
 \node[term] (query) {User Query};
-\node[box, below=of query] (req) {Evidence Requirements\\[1pt]\tiny type, priority, modality, keywords};
+\node[box, below=of query] (req) {Evidence Requirements\\[1pt]\figsmall type, priority, modality, keywords};
 \node[box, below=of req, xshift=-16mm] (dense) {Dense Search};
 \node[box, below=of req, xshift=16mm] (bm25) {BM25 Search};
-\node[decision, below=18mm of req] (fuse) {Reciprocal Rank Fusion};
+\node[decision, below=17mm of req] (fuse) {Reciprocal Rank Fusion};
 \node[decision, below=of fuse] (cov) {Evidence Coverage Check};
 \node[term, below=of cov, xshift=-16mm] (targeted) {Targeted Retrieval};
 \node[term, below=of cov, xshift=16mm] (suff) {Evidence-Sufficient\\Context};
@@ -293,55 +304,55 @@ regeneration, or re-planning depending on why it failed.
 \draw[arr] (dense) -- (fuse);
 \draw[arr] (bm25) -- (fuse);
 \draw[arr] (fuse) -- (cov);
-\draw[arr] (cov) -- node[left, font=\tiny] {missing} (targeted);
-\draw[arr] (cov) -- node[right, font=\tiny] {sufficient} (suff);
-\draw[arr] (targeted.west) .. controls +(-14mm,6mm) and +(-14mm,-6mm) .. node[left,font=\tiny,xshift=-2mm] {new evidence} (dense.west);
+\draw[arr] (cov) -- node[left, font=\sffamily\figsmall] {missing} (targeted);
+\draw[arr] (cov) -- node[right, font=\sffamily\figsmall] {sufficient} (suff);
+\draw[arr] (targeted.west) .. controls +(-14mm,6mm) and +(-14mm,-6mm) .. node[left,font=\sffamily\figsmall,xshift=-2mm] {new evidence} (dense.west);
 \end{tikzpicture}
 \caption{Evidence-driven adaptive retrieval: query-derived requirements, hybrid
 dense+lexical search with reciprocal rank fusion, requirement-level coverage checking,
-and targeted re-retrieval on missing coverage.}
+and targeted re-retrieval on missing coverage}
 \label{fig:retrieval-side}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
-  node distance=7mm and 8mm,
+  node distance=5mm and 8mm,
   box/.style={rectangle, draw, rounded corners, align=center, minimum height=8mm,
-              font=\scriptsize, fill=orange!8, inner sep=3pt},
+              font=\sffamily\scriptsize, line width=0.5pt, fill=orange!8, inner sep=3pt},
   decision/.style={rectangle, draw, rounded corners, align=center, minimum height=13mm,
-                   font=\scriptsize, fill=gray!10, inner sep=3pt},
+                   font=\sffamily\scriptsize, line width=0.5pt, fill=gray!10, inner sep=3pt},
   term/.style={rectangle, draw, rounded corners, align=center, minimum height=8mm,
-               font=\scriptsize, inner sep=3pt},
+               font=\sffamily\scriptsize, line width=0.5pt, inner sep=3pt},
   arr/.style={-{Stealth[length=2mm]}, thick}
 ]
 \node[term] (ans) {Generated Answer};
 \node[box, below=of ans] (extract) {Claim Extraction};
-\node[box, below=of extract] (verify) {Claim Verification\\[1pt]\tiny vs.\ retrieved evidence};
+\node[box, below=of extract] (verify) {Claim Verification\\[1pt]\figsmall vs.\ retrieved evidence};
 \node[box, below=of verify] (critic) {Contradiction Check + Critic};
-\node[decision, below=of critic] (dec) {Bounded Control Decision\\[1pt]\tiny PASS $\to$ accept\\[1pt]\tiny FAIL $\to$ repair while budget remains};
-\node[term, below=of dec, xshift=-18mm] (retr) {Targeted\\Re-retrieval};
-\node[term, below=of dec, xshift=18mm] (regen) {Answer\\Regeneration};
+\node[decision, below=of critic] (dec) {Bounded Control Decision\\[1pt]\figsmall PASS $\to$ accept\\[1pt]\figsmall FAIL $\to$ repair while budget remains};
+\node[term, below=7mm of dec, xshift=-20mm] (retr) {Targeted\\Re-retrieval};
+\node[term, below=7mm of dec, xshift=20mm] (regen) {Answer\\Regeneration};
 \node[term, below=20mm of dec] (final) {Final Answer};
 
 \draw[arr] (ans) -- (extract);
 \draw[arr] (extract) -- (verify);
 \draw[arr] (verify) -- (critic);
 \draw[arr] (critic) -- (dec);
-\draw[arr] (dec) -- node[left,font=\tiny] {evidence issue} (retr);
-\draw[arr] (dec) -- node[right,font=\tiny] {answer issue} (regen);
-\draw[arr] (dec) -- node[font=\tiny, xshift=10mm] {PASS} (final);
-\draw[arr] (regen.east) .. controls +(14mm,-4mm) and +(14mm,4mm) .. node[right,font=\tiny,xshift=2mm] {verify repaired answer} (extract.east);
+\draw[arr] (dec) -- node[left,font=\sffamily\figsmall] {evidence issue} (retr);
+\draw[arr] (dec) -- node[right,font=\sffamily\figsmall] {answer issue} (regen);
+\draw[arr] (dec) -- node[right, font=\sffamily\figsmall] {PASS} (final);
+\draw[arr] (regen.east) .. controls +(14mm,-4mm) and +(14mm,4mm) .. node[right,font=\sffamily\figsmall,xshift=2mm] {verify repaired answer} (extract.east);
 \draw[arr] (retr) |- (final);
 \end{tikzpicture}
 \caption{Claim-level verification and bounded repair: extracted claims are checked
 against retrieved evidence and cross-checked for internal contradictions; the critic's
 pass/fail decision routes to targeted re-retrieval, regeneration, or acceptance, bounded
-by the remaining control-step budget.}
+by the remaining control-step budget}
 \label{fig:answer-side}
 \end{figure}
 
-\subsection{Pipeline stages}
+\subsection{Pipeline Stages}
 
 The pipeline consists of the following stages, executed in order with conditional
 back-edges for repair:
@@ -399,7 +410,7 @@ re-retrieval, or query re-analysis, depending on the failure reason), or abstain
 evidence is still judged insufficient after repair attempts run out.
 \end{enumerate}
 
-\subsection{Control-step budgeting}
+\subsection{Control-Step Budgeting}
 
 Every loop in the pipeline, retrieval re-rounds and generation repairs alike,
 increments a shared \texttt{total\_control\_steps} counter. The router enforces three
@@ -420,17 +431,17 @@ loop was gated only by the retrieval-round cap and the global step cap. Retrieva
 count usually stayed well under its own cap of 3 while repair attempts kept climbing,
 so \texttt{repair\_attempts} reached 7--8 on affected questions, nearly four times the
 intended cap of 2, before the global ceiling of 8 finally stopped it. Per-query latency
-on those questions went from an expected $\sim$20s to over 180s. The defect matters
+on those questions went from an expected $\sim$20\,s to over 180\,s. The defect matters
 beyond its direct performance hit: a control loop bounded in aggregate
 (\texttt{MAX\_TOTAL\_CONTROL\_STEPS}) can still quietly blow through its own
 more specific sub-budgets, and the aggregate bound alone does not prove each individual
-loop type is behaving as designed. Every result in Section~\ref{sec:results} reflects
+loop type is behaving as designed. Every result in Sect.~\ref{sec:results} reflects
 the corrected routing logic.
 
 \section{Evaluation Setup}
 \label{sec:setup}
 
-\subsection{Corpus and test set}
+\subsection{Corpus and Test Set}
 \label{sec:corpus}
 
 An earlier phase of this project used a 100-question subset that had been deliberately
@@ -451,19 +462,19 @@ between configurations as the signal that matters, and treat absolute score magn
 as weaker, not something to compare directly against scores from other systems on
 other corpora. We also ran AC-RAG against a smaller, secondary SQuAD v2.0-derived
 benchmark to check generalization beyond this single-document corpus; that result is
-reported qualitatively in Section~\ref{sec:limitations} rather than as a primary
+reported qualitatively in Sect.~\ref{sec:limitations} rather than as a primary
 result, given its small sample size.
 
 \subsection{Metrics}
 
 Each generated answer $a$ is scored on five automated metrics against a reference
-answer $a_{ref}$ and its retrieved context $C = \{c_1, \dots, c_n\}$.
+answer $a_{\mathrm{ref}}$ and its retrieved context $C = \{c_1, \dots, c_n\}$.
 
 \textbf{Faithfulness.} The answer is split into sentences $\{s_1,\dots,s_m\}$; each
 sentence's grounding is its maximum cosine similarity to any retrieved passage, and
 faithfulness is the mean over sentences:
 \begin{equation}
-\mathrm{Faith}(a, C) = \frac{1}{m}\sum_{i=1}^{m} \max_{c_j \in C} \cos\!\big(\mathrm{emb}(s_i), \mathrm{emb}(c_j)\big)
+\mathrm{Faith}(a, C) = \frac{1}{m}\sum_{i=1}^{m} \max_{c_j \in C} \cos\!\big(\mathrm{emb}(s_i), \mathrm{emb}(c_j)\big) \;.
 \end{equation}
 
 \textbf{Answer relevance.} Cosine similarity between the query embedding and the full
@@ -473,26 +484,26 @@ answer embedding: $\mathrm{Rel}(q, a) = \cos(\mathrm{emb}(q), \mathrm{emb}(a))$.
 answer (via inline $[N]$ markers), falling back to a semantic-overlap count
 (cosine similarity $>0.35$ to the full answer) when no citations are present:
 \begin{equation}
-\mathrm{CU}(a, C) = \frac{|\{c \in C : c \text{ is cited by or semantically present in } a\}|}{|C|}
+\mathrm{CU}(a, C) = \frac{|\{c \in C : c \text{ is cited by or semantically present in } a\}|}{|C|} \;.
 \end{equation}
 
 \textbf{ROUGE-L} is the standard longest-common-subsequence F1 between $a$ and
-$a_{ref}$, and \textbf{completeness} is a model-judged coverage score of the reference
+$a_{\mathrm{ref}}$, and \textbf{completeness} is a model-judged coverage score of the reference
 answer's required information content in $a$.
 
 \textbf{Composite.} The five scores are combined by unweighted arithmetic mean:
 \begin{equation}
-\mathrm{Composite} = \tfrac{1}{5}\big(\mathrm{Faith} + \mathrm{Rel} + \mathrm{Comp} + \mathrm{CU} + \mathrm{ROUGE\text{-}L}\big)
+\mathrm{Composite} = \tfrac{1}{5}\big(\mathrm{Faith} + \mathrm{Rel} + \mathrm{Comp} + \mathrm{CU} + \mathrm{ROUGE\text{-}L}\big) \;.
 \end{equation}
 
 We did not touch any of these five formulas mid-study, on purpose, to avoid post-hoc
 metric-shopping. Two known proxy-metric weaknesses are disclosed directly in
-Section~\ref{sec:limitations} instead: $\mathrm{CU}$ mechanically penalizes a concise,
+Sect.~\ref{sec:limitations} instead: $\mathrm{CU}$ mechanically penalizes a concise,
 correctly-targeted answer that cites only a few of many retrieved passages, regardless
 of whether the answer is right, and ROUGE-L penalizes a correct paraphrase of
-$a_{ref}$.
+$a_{\mathrm{ref}}$.
 
-\subsection{Configurations and hyperparameters}
+\subsection{Configurations and Hyperparameters}
 
 Table~\ref{tab:params} lists the main pipeline hyperparameters for this evaluation. We
 run eight configurations on the full 120-question set: \texttt{baseline\_rag} (naive
@@ -506,7 +517,7 @@ deduplication, raw retrieved passages go straight to the generator), \texttt{no\
 \texttt{low\_k} (fixed $k=4$ regardless of query complexity), and \texttt{high\_k}
 (fixed $k=12$ regardless of query complexity).
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Pipeline hyperparameters for the N=120 evaluation}
 \label{tab:params}
@@ -543,7 +554,7 @@ seeing final composite scores.
 \section{Results}
 \label{sec:results}
 
-\subsection{Headline comparison: baseline vs.\ full, N=120}
+\subsection{Headline Comparison: Baseline vs.\ Full, N=120}
 
 Table~\ref{tab:headline} is the primary result. \texttt{full} improves faithfulness by
 0.0045 over \texttt{baseline\_rag}, but it is worse on composite ($-0.0090$), answer
@@ -551,7 +562,7 @@ relevance ($-0.0108$), and context utilisation ($-0.0427$). It also racks up 11 
 failures (``max retries exhausted'') against zero for the baseline, at 2.4$\times$ the
 latency and roughly 1.9$\times$ the cost per query.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Headline comparison, N=120}
 \label{tab:headline}
@@ -572,7 +583,7 @@ Avg.\ cost (USD/query) & \textbf{0.00147} & 0.00280 \\
 \end{tabular}
 \end{table}
 
-\subsection{Full ablation, N=120}
+\subsection{Full Ablation, N=120}
 
 Table~\ref{tab:ablation} covers all eight configurations. \texttt{no\_critic} has the
 lowest error rate of any non-baseline configuration (1/120), and a composite close to
@@ -591,7 +602,7 @@ sharply increases claim-verification failures too, and that eats most of the
 faithfulness gain in aggregate. \texttt{low\_k} sits close to the baseline on composite
 (0.4870) but is worse on faithfulness (0.4289), the lowest of any configuration.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Full ablation, N=120}
 \label{tab:ablation}
@@ -611,7 +622,7 @@ high\_k & 0.4821 & \textbf{0.5149} & 20 & 0.421 \\
 \end{tabular}
 \end{table}
 
-\subsection{Forensic analysis: false abstentions drive the aggregate gap}
+\subsection{Forensic Analysis: False Abstentions Drive the Aggregate Gap}
 
 Of the 120 questions, 29 triggered an abstention (``the provided documents do not
 contain sufficient information to answer this question'') under \texttt{full}. Five of
@@ -619,7 +630,7 @@ those are \emph{false} abstentions: retrieval and validation had already succeed
 each case (4--8 passages retrieved and validated, evidence confidence $\geq$0.52), and
 \texttt{baseline\_rag} answered the identical question correctly from the same corpus.
 One example: ``What is the dropout rate used for the big model?'', which the baseline
-answered correctly as $P_{drop}=0.1$, while \texttt{full} abstained despite the correct
+answered correctly as $P_{\mathrm{drop}}=0.1$, while \texttt{full} abstained despite the correct
 passage sitting right there in its own validated context. These 5 cases alone account
 for $-2.138$ of the total composite-delta sum of $-1.080$ across all 120 questions,
 which means the remaining 115 questions actually sum to $+1.058$, a net
@@ -631,7 +642,7 @@ validated, generation/critic still refusing to use it, rather than diffuse acros
 questions. That points to a targeted fix in the generator/critic interaction, not a
 wholesale redesign of retrieval or validation.
 
-\subsection{Query-complexity-dependent effects}
+\subsection{Query-Complexity-Dependent Effects}
 
 Splitting the 120-question set into complexity terciles by the query analyzer's own
 complexity score, \texttt{full} underperforms \texttt{baseline\_rag} on low-complexity
@@ -653,7 +664,7 @@ negative on well-contained single-passage questions, and is close to a wash, sma
 faithfulness wins offset by cost and occasional errors, on questions that need evidence
 assembled from multiple sections of the source document.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Question-type sensitivity probes (n=5 each, full vs.\ baseline)}
 \label{tab:probes}
@@ -705,7 +716,7 @@ running it on everything.
 \section{Limitations}
 \label{sec:limitations}
 
-\textbf{Formal threshold not enforced.} Section~\ref{sec:problem} specifies a
+\textbf{Formal threshold not enforced.} Sect.~\ref{sec:problem} specifies a
 faithfulness acceptance threshold $\tau$. The corresponding setting
 (\texttt{FAITHFULNESS\_THRESHOLD}) exists in configuration but is never read or
 numerically compared against anywhere in the implementation. The actual accept/reject
@@ -722,7 +733,7 @@ metric got changed mid-study in response to observed results, on purpose, to avo
 post-hoc metric-shopping. Both are disclosed here as known proxy-metric weaknesses, not
 treated as unqualified ground truth.
 
-\textbf{Corpus pretraining confound.} As noted in Section~\ref{sec:corpus}, the
+\textbf{Corpus pretraining confound.} As noted in Sect.~\ref{sec:corpus}, the
 evaluation corpus is a well-known paper the generating LLM likely saw during
 pretraining, which may inflate absolute faithfulness and composite scores for all
 eight configurations equally. We lean on the relative comparison between
@@ -734,7 +745,7 @@ on other corpora.
 v2.0-derived set (20 answerable, 5 adversarial/unanswerable with subtly altered
 wording) showed \texttt{full} correctly abstaining on 3 of 5 adversarial questions
 versus 1 of 5 for the baseline, before the critical-requirement coverage threshold
-recalibration described in Section~\ref{sec:setup}. After recalibration, that dropped
+recalibration described in Sect.~\ref{sec:setup}. After recalibration, that dropped
 to 1 of 5 for \texttt{full} as well, matching the baseline. That is a real but
 statistically underpowered ($n=5$) tradeoff between reducing false abstentions on
 answerable questions and reducing correct abstentions on genuinely unanswerable ones.
@@ -784,7 +795,7 @@ the point of failure but does not identify or preserve already-validated partial
 from earlier in the same loop, which leaves latency on the table for multi-round repair
 cases. We also want a larger, independently sampled evaluation corpus not derived from
 a single well-known paper, to remove the pretraining confound disclosed in
-Section~\ref{sec:limitations}, and a paired statistical significance analysis across
+Sect.~\ref{sec:limitations}, and a paired statistical significance analysis across
 all eight configurations once a larger, non-selection-biased question set exists.
 
 The main lesson here is that adding control to RAG is not unconditionally beneficial,
@@ -795,108 +806,107 @@ false-abstention case, to a specific, narrow, fixable interaction between two
 components. That legibility, more than the aggregate composite score on any single
 evaluation, is this architecture's most durable contribution.
 
-\begin{thebibliography}{99}
-
-\bibitem{vaswani2017attention}
-A. Vaswani \emph{et al.}, ``Attention Is All You Need,'' in \emph{Advances in Neural
-Information Processing Systems}, vol. 30, 2017.
-
-\bibitem{lewis2020rag}
-P. Lewis \emph{et al.}, ``Retrieval-Augmented Generation for Knowledge-Intensive NLP
-Tasks,'' in \emph{Advances in Neural Information Processing Systems}, vol. 33, 2020,
-pp. 9459--9474.
-
-\bibitem{karpukhin2020dpr}
-V. Karpukhin, B. Oguz, S. Min, \emph{et al.}, ``Dense Passage Retrieval for Open-Domain
-Question Answering,'' in \emph{Proc. EMNLP}, 2020, pp. 6769--6781.
-
-\bibitem{izacard2021fid}
-G. Izacard and E. Grave, ``Leveraging Passage Retrieval with Generative Models for Open
-Domain Question Answering,'' in \emph{Proc. EACL}, 2021, pp. 874--880.
-
-\bibitem{maynez2020faithfulness}
-J. Maynez, S. Narayan, B. Bohnet, and R. McDonald, ``On Faithfulness and Factuality in
-Abstractive Summarization,'' in \emph{Proc. ACL}, 2020, pp. 1906--1919.
-
-\bibitem{kryscinski2020factcc}
-W. Kry\'sci\'nski, B. McCann, C. Xiong, and R. Socher, ``Evaluating the Factual
-Consistency of Abstractive Text Summarization,'' in \emph{Proc. EMNLP}, 2020,
-pp. 9332--9346.
-
-\bibitem{pagnoni2021frank}
-A. Pagnoni, V. Balachandran, and Y. Tsvetkov, ``Understanding Factuality in Abstractive
-Summarization with FRANK: A Benchmark for Factuality Metrics,'' in \emph{Proc.
-NAACL-HLT}, 2021, pp. 4812--4829.
-
-\bibitem{yao2023react}
-S. Yao, J. Zhao, D. Yu, \emph{et al.}, ``ReAct: Synergizing Reasoning and Acting in
-Language Models,'' in \emph{Proc. ICLR}, 2023.
-
-\bibitem{shinn2023reflexion}
-N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao, ``Reflexion: Language
-Agents with Verbal Reinforcement Learning,'' in \emph{Advances in Neural Information
-Processing Systems}, vol. 36, 2023, pp. 8634--8652.
+\begin{thebibliography}{22}
 
 \bibitem{selfrag}
-A. Asai, Z. Wu, Y. Wang, A. Sil, and H. Hajishirzi, ``Self-RAG: Learning to Retrieve,
-Generate, and Critique through Self-Reflection,'' in \emph{Proc. ICLR}, 2024.
-
-\bibitem{crag}
-S. Yan \emph{et al.}, ``Corrective Retrieval Augmented Generation,'' \emph{arXiv
-preprint arXiv:2401.15884}, 2024.
+Asai, A., Wu, Z., Wang, Y., Sil, A., Hajishirzi, H.: Self-RAG: Learning to Retrieve,
+Generate, and Critique through Self-Reflection. In: Proc. ICLR (2024)
 
 \bibitem{es2024ragas}
-S. Es, J. James, L. Espinosa-Anke, and S. Schockaert, ``RAGAS: Automated Evaluation of
-Retrieval Augmented Generation,'' in \emph{Proc. EACL: System Demonstrations}, 2024,
-pp. 150--158.
+Es, S., James, J., Espinosa-Anke, L., Schockaert, S.: RAGAS: Automated Evaluation of
+Retrieval Augmented Generation. In: Proc. EACL: System Demonstrations, pp. 150--158 (2024)
 
-\bibitem{singh2025agenticrag}
-A. Singh, A. Ehtesham, S. Kumar, and T. Talaei Khoei, ``Agentic Retrieval-Augmented
-Generation: A Survey on Agentic RAG,'' \emph{arXiv preprint arXiv:2501.09136}, 2025.
-
-\bibitem{ru2024ragchecker}
-D. Ru, L. Qiu, X. Hu, \emph{et al.}, ``RAGChecker: A Fine-grained Framework for
-Diagnosing Retrieval-Augmented Generation,'' \emph{arXiv preprint arXiv:2408.08067},
-2024.
-
-\bibitem{li2025ragreasoning}
-Y. Li, W. Zhang, Y. Yang, \emph{et al.}, ``A Survey of RAG-Reasoning Systems in Large
-Language Models,'' in \emph{Findings of EMNLP}, 2025, pp. 12120--12145.
-
-\bibitem{moskvoretskii2025adaptive}
-V. Moskvoretskii, M. Marina, M. Salnikov, \emph{et al.}, ``Adaptive Retrieval Without
-Self-Knowledge? Bringing Uncertainty Back Home,'' in \emph{Proc. ACL}, 2025,
-pp. 6355--6384.
-
-\bibitem{wang2025ragplus}
-Y. Wang, S. Zhao, Z. Wang, \emph{et al.}, ``RAG+: Enhancing Retrieval-Augmented
-Generation with Application-Aware Reasoning,'' in \emph{Proc. EMNLP}, 2025,
-pp. 32013--32037.
-
-\bibitem{mishra2026sokagentic}
-S. Mishra, S. Niroula, U. Yadav, \emph{et al.}, ``SoK: Agentic Retrieval-Augmented
-Generation (RAG): Taxonomy, Architectures, Evaluation, and Research Directions,''
-\emph{arXiv preprint arXiv:2603.07379}, 2026.
-
-\bibitem{liu2025ctrla}
-H. Liu, H. Zhang, Z. Guo, \emph{et al.}, ``CtrlA: Adaptive Retrieval-Augmented
-Generation via Inherent Control,'' in \emph{Findings of ACL}, 2025, pp. 12592--12618.
-
-\bibitem{ju2025crux}
-J.-H. Ju, S. Verberne, M. de Rijke, and A. Yates, ``Controlled Retrieval-augmented
-Context Evaluation for Long-form RAG,'' in \emph{Findings of EMNLP}, 2025,
-pp. 21102--21121.
-
-\bibitem{yuan2026adakg}
-M. Yuan, T. Wang, and Y. Qian, ``AdaKG-RAG: Adaptive KG-guided Retrieval-Augmented
-Generation with Hypothesis-and-Verification Retrieval for Multi-hop Question
-Answering,'' \emph{Journal of King Saud University -- Computer and Information
-Sciences}, vol. 38, p. 605, 2026.
+\bibitem{izacard2021fid}
+Izacard, G., Grave, E.: Leveraging Passage Retrieval with Generative Models for Open
+Domain Question Answering. In: Proc. EACL, pp. 874--880 (2021)
 
 \bibitem{jiao2026doctorrag}
-S. Jiao, C. Huang, S. Qi, X. Wang, Y. Li, and L. Yao, ``Doctor-RAG: Failure-Aware
-Repair for Agentic Retrieval-Augmented Generation,'' \emph{arXiv preprint
-arXiv:2604.00865}, 2026.
+Jiao, S., Huang, C., Qi, S., Wang, X., Li, Y., Yao, L.: Doctor-RAG: Failure-Aware
+Repair for Agentic Retrieval-Augmented Generation. arXiv preprint
+arXiv:2604.00865 (2026)
+
+\bibitem{ju2025crux}
+Ju, J.-H., Verberne, S., de~Rijke, M., Yates, A.: Controlled Retrieval-augmented
+Context Evaluation for Long-form RAG. In: Findings of EMNLP,
+pp. 21102--21121 (2025)
+
+\bibitem{karpukhin2020dpr}
+Karpukhin, V., Oguz, B., Min, S., et al.: Dense Passage Retrieval for Open-Domain
+Question Answering. In: Proc. EMNLP, pp. 6769--6781 (2020)
+
+\bibitem{kryscinski2020factcc}
+Kry\'sci\'nski, W., McCann, B., Xiong, C., Socher, R.: Evaluating the Factual
+Consistency of Abstractive Text Summarization. In: Proc. EMNLP,
+pp. 9332--9346 (2020)
+
+\bibitem{lewis2020rag}
+Lewis, P., et al.: Retrieval-Augmented Generation for Knowledge-Intensive NLP
+Tasks. In: Advances in Neural Information Processing Systems, vol. 33,
+pp. 9459--9474 (2020)
+
+\bibitem{li2025ragreasoning}
+Li, Y., Zhang, W., Yang, Y., et al.: A Survey of RAG-Reasoning Systems in Large
+Language Models. In: Findings of EMNLP, pp. 12120--12145 (2025)
+
+\bibitem{liu2025ctrla}
+Liu, H., Zhang, H., Guo, Z., et al.: CtrlA: Adaptive Retrieval-Augmented
+Generation via Inherent Control. In: Findings of ACL, pp. 12592--12618 (2025)
+
+\bibitem{maynez2020faithfulness}
+Maynez, J., Narayan, S., Bohnet, B., McDonald, R.: On Faithfulness and Factuality in
+Abstractive Summarization. In: Proc. ACL, pp. 1906--1919 (2020)
+
+\bibitem{mishra2026sokagentic}
+Mishra, S., Niroula, S., Yadav, U., et al.: SoK: Agentic Retrieval-Augmented
+Generation (RAG): Taxonomy, Architectures, Evaluation, and Research Directions.
+arXiv preprint arXiv:2603.07379 (2026)
+
+\bibitem{moskvoretskii2025adaptive}
+Moskvoretskii, V., Marina, M., Salnikov, M., et al.: Adaptive Retrieval Without
+Self-Knowledge? Bringing Uncertainty Back Home. In: Proc. ACL,
+pp. 6355--6384 (2025)
+
+\bibitem{pagnoni2021frank}
+Pagnoni, A., Balachandran, V., Tsvetkov, Y.: Understanding Factuality in Abstractive
+Summarization with FRANK: A Benchmark for Factuality Metrics. In: Proc.
+NAACL-HLT, pp. 4812--4829 (2021)
+
+\bibitem{ru2024ragchecker}
+Ru, D., Qiu, L., Hu, X., et al.: RAGChecker: A Fine-grained Framework for
+Diagnosing Retrieval-Augmented Generation. arXiv preprint arXiv:2408.08067
+(2024)
+
+\bibitem{shinn2023reflexion}
+Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., Yao, S.: Reflexion: Language
+Agents with Verbal Reinforcement Learning. In: Advances in Neural Information
+Processing Systems, vol. 36, pp. 8634--8652 (2023)
+
+\bibitem{singh2025agenticrag}
+Singh, A., Ehtesham, A., Kumar, S., Talaei~Khoei, T.: Agentic Retrieval-Augmented
+Generation: A Survey on Agentic RAG. arXiv preprint arXiv:2501.09136 (2025)
+
+\bibitem{vaswani2017attention}
+Vaswani, A., et al.: Attention Is All You Need. In: Advances in Neural
+Information Processing Systems, vol. 30 (2017)
+
+\bibitem{wang2025ragplus}
+Wang, Y., Zhao, S., Wang, Z., et al.: RAG+: Enhancing Retrieval-Augmented
+Generation with Application-Aware Reasoning. In: Proc. EMNLP,
+pp. 32013--32037 (2025)
+
+\bibitem{crag}
+Yan, S., et al.: Corrective Retrieval Augmented Generation. arXiv
+preprint arXiv:2401.15884 (2024)
+
+\bibitem{yao2023react}
+Yao, S., Zhao, J., Yu, D., et al.: ReAct: Synergizing Reasoning and Acting in
+Language Models. In: Proc. ICLR (2023)
+
+\bibitem{yuan2026adakg}
+Yuan, M., Wang, T., Qian, Y.: AdaKG-RAG: Adaptive KG-guided Retrieval-Augmented
+Generation with Hypothesis-and-Verification Retrieval for Multi-hop Question
+Answering. Journal of King Saud University -- Computer and Information
+Sciences, vol. 38, p. 605 (2026)
 
 \end{thebibliography}
 
